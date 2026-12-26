@@ -117,3 +117,7 @@
 ## G1 状态（round 17 预审）
 
 **G1 未通过（pre-review）**：S0 go（既有证据）、S1 partial、S2 conditional、S3 partial、S4 初值（非门）、M1 partial；D17/D04 未触发；范围门与 ADR-001/002/003 待用户批准。详见 [G1 预审报告](设计/15-G1-预审报告.md) 与 [G1-STATUS.json](themepack/docs/G1-STATUS.json)。
+
+## 交付状态与交接
+
+见 [设计/16-交付状态与交接.md](设计/16-交付状态与交接.md)（当前状态、证据索引、复跑命令、关键哈希、需用户/G1 决定事项）与 [设计/15-G1-预审报告.md](设计/15-G1-预审报告.md)。**G1 未通过；M1 未完成；S1/S2/S3 未 go。**

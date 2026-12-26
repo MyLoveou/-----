@@ -35,7 +35,8 @@
     "S3": {
       "status": "partial",
       "go": false,
-      "evidence": "themepack/experiments/poc-s3/README.md"
+      "evidence": "themepack/experiments/poc-s3/README.md",
+      "additions": "pet + full layout-edit passed at 150% DPI (144 DPI): pet alpha hit/pass, rectPx 1.5x, preview keeps rev/epoch/offset, commit rev2/epoch2/offset -228,0, post-click target 2->3, cancel restores, clamp within workArea, quit 0. owner/DPICHANGED and real Supervisor still missing."
     },
     "S4": {
       "status": "baseline-recorded-non-gate",
@@ -56,7 +57,16 @@
     "qualityGate": "203 C# / 65 C++ clean",
     "m1Run": "25 PASS / 0 FAIL",
     "contracts": "59 CONTRACTS_OK (round 24: +control channel schemas/examples)",
-    "docsLinks": "97 md, 0 broken",
-    "s2HostSha256": "77b8785bfb62c1d4940ae9f3b5575529d6e145980b521e37e5a3d4ef1463bb3f"
-  }
+    "docsLinks": "100 md, 0 broken (round 26)",
+    "s2HostSha256": "77b8785bfb62c1d4940ae9f3b5575529d6e145980b521e37e5a3d4ef1463bb3f",
+    "evidenceDirs": {
+      "S0": 2,
+      "S1": 24,
+      "S2": 13,
+      "S3": 4,
+      "S4": 1,
+      "M1": 1
+    }
+  },
+  "handoff": "设计/16-交付状态与交接.md"
 }
