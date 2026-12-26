@@ -1,10 +1,10 @@
-# 桌面主题包 · 实现仓库（M0 S0 + hardening + S1 预览切片 + 原始 Weasel 构建 + VM 真实输入基线）
+# 桌面主题包 · 实现仓库（M0 S0 + hardening + S1 预览切片 + 原始 Weasel 构建 + VM 真实输入基线 + 自研候选窗 in-host 接缝）
 
-> **状态：M0 S0 第一批 + hardening；S1 第一切片（自研候选窗渲染器 + 只读预览）+ 原始 WeaselTSF/Server/Deployer x64 构建成功 + VM 真实输入基线（官方 Weasel 与我们的 build-01 TSF 均跑通）；S1 自研 UI 接缝 patch/宿主矩阵未做；S0 仍未全项收口，G1 未评审，不是可发布产品。**
+> **状态：M0 S0 第一批 + hardening；S1 第一切片（自研候选窗渲染器 + 只读预览）+ 原始 WeaselTSF/Server/Deployer x64 构建成功 + VM 真实输入基线 + **自研候选窗首个 in-host 接缝**（ThemePackPanel 替换 WeaselPanel；Aurora 深色候选窗/空格提交/点击选择/Lumen 竖向主题）；完整宿主矩阵/DPI/完整 22 色未做；S0 仍未全项收口，G1 未评审，不是可发布产品。**
 > 2026-12-27 · 对应设计 [00–06 / 11 / 14](../设计/00-设计基线与索引.md)。
 > **2026-12-27 代码质量重构**：已按用户五条要求（一模型一文件、字段/方法注释、工具封装、函数 ≤50 行、目录分层）重构全部实现与测试；规范见 [docs/CODE_STYLE.md](docs/CODE_STYLE.md)，验证与差异审计见 [experiments/refactor-20261227/README.md](experiments/refactor-20261227/README.md)。门禁：`check-quality.py` 0 违规、build 0 warnings、26/26 tests、38/38 harness、12/12 preview（PNG 逐字节一致）。
 
-这是用户要求「进行实现阶段」后建立的实现仓库。当前覆盖 **06 的 M0 S0：fake-worker 控制面原型**，以及 **S1 第一切片：自研候选窗渲染器 + `WeaselThemePreview` 只读 harness**；真实核心（`themec` 编译器、C++ TSF 外壳构建/in-host 候选 UI、mpv 壁纸、WPF widgets/pet、Theme Manager、Studio）尚未实现。
+这是用户要求「进行实现阶段」后建立的实现仓库。当前覆盖 **06 的 M0 S0：fake-worker 控制面原型**，以及 **S1 第一切片：自研候选窗渲染器 + `WeaselThemePreview` 只读 harness**；真实核心（`themec` 编译器、完整宿主矩阵/in-host 候选 UI、mpv 壁纸、WPF widgets/pet、Theme Manager、Studio）尚未实现；首个 in-host 自研候选窗接缝已于 2026-12-27 打通（见下）。
 
 ## 本次能做/已做
 
@@ -21,6 +21,7 @@
 - **S1 第一切片（partial）**：`src/ThemePack.InputPreview`（C++17 + Direct2D 1.0 + DirectWrite + WIC，`/MT`）：把固定候选 `Context` + Weasel 风格样式 JSON 渲染为确定性 PNG；2 主题（水平深色/垂直浅色）× 2 Context × 96/144/192 DPI；**12/12 renders、12/12 checks**，主机 `preview-local-01` 与 VM `preview-vm-01` 均通过，exe SHA256 一致。VM 26300.9457 上以 native exe 运行（无需 SDK），已恢复 clean。**WeaselTSF/CandidateList/IPC/WeaselServer/librime 未构建，未接入 WeaselUI，未验证 in-host/点击/提交/宿主矩阵；不是 S1 go 或 D17 结论**。详见 [S1 README](experiments/poc-s1/README.md)。视觉：[contact sheet](experiments/poc-s1/preview-contact-sheet.png)、[DPI 对照](experiments/poc-s1/preview-dpi-scaling.png)。
 - **S1 原始 Weasel x64 构建（本轮新增）**：在主机 build cache `C:\ThemePackBuild` 从 pin `3c7b5a5f…` 构建成功 `weaselx64.dll`（1,091,072 B）、`WeaselServer.exe`（2,317,824 B）、`WeaselDeployer.exe`（1,218,560 B），x64 Release、0 errors；工具链 MSVC 14.44.35207 / v143 / SDK 10.0.26100 / ATL+MFC（补装到主机 BuildTools）/ Boost **1.88.0** / prebuilt librime **1.19.0**。证据与日志：[evidence/build-01/README.md](experiments/poc-s1/evidence/build-01/README.md)。**仍是上游 WeaselUI；未接自研 renderer，未在 VM 安装/注册/运行，未验证真实输入/候选/提交/宿主矩阵；不是 S1 go 或 D17 结论**。构建在主机（未在主机运行壳层/输入法），与设计“构建工具只在 VM”有偏差，已记录；librime pin mismatch 与 Boost 1.88 需固化。
 - **S1 VM 真实输入基线（本轮新增）**：在隔离 VM 静默安装官方 Weasel **0.18.0**（clean 起点），选中“小狼毫”后，在自建 WinForms 宿主中输入 `nihao` → **宿主进程内候选窗** → 空格提交 `你好`；随后把 64-bit TSF `InprocServer32` 指向我们的 `C:\ThemePack\build-weaselx64.dll`，新宿主实际加载该 DLL（modules 记录）并同样出候选/提交。**候选 UI 仍是上游 WeaselPanel/D2D**，不是自研接缝；只测 1 个 WinForms 宿主 / 100% DPI / 空格提交。证据：[s1-raw-input-01/README.md](experiments/poc-s1/evidence/s1-raw-input-01/README.md)。VM 已恢复 clean 并 probe 核对；官方安装/注册表/任务均移除。
+- **S1 自研候选 UI 首个 in-host 接缝（本轮新增）**：新增 `ThemePackPanel` 替换 `WeaselUI/UIImpl` 的 `WeaselPanel`；`WeaselUI.vcxproj` 加入 `ThemePackPanel.cpp` + InputPreview 19 个 cpp，保留 `weasel::UI` facade/TSF/IPC/server 不变。VM 中自研 TSF（`weaselx64.dll` 1,010,688 B，sha256 `2b003892…`）被宿主加载，`nihao` 显示 **Aurora 深色圆角候选窗**（自研 renderer 绘制）；空格→`你好`；鼠标点击第 3 候选→`逆號`（`mouse.select index=2`）；`THEMEPACK_S1_THEME` 切 Lumen 浅色→竖向窗口 + hover；前景保持 `ThemePack S1 Typing Host`。**仍是部分 S1**：仅 1 个 WinForms 宿主/1920×1080/100% DPI、16 色子集、未做图标/inline preedit/翻页/多宿主/DPI 矩阵；候选窗是 `UpdateLayeredWindow` 弹出窗（非最终 DComp 性能结论）；详见 [s1-custom-ui-01/README.md](experiments/poc-s1/evidence/s1-custom-ui-01/README.md)。
 - 没有改动主机壁纸/输入法/注册表/系统配置；没有改动 `小狼毫皮肤/`；fake worker 只写测试 data root 内的 `external\` 假状态。
 
 ## 快速开始
@@ -55,7 +56,7 @@ dotnet run --project src\ThemePack.S0Harness\ThemePack.S0Harness.csproj -- --out
 | `tests/ThemePack.S0.Tests/` | **26** 个 xUnit（happy path、故障、Profile、并发、三出口、重启、worker 直连、独立 host、Job、自动重启、SafeMode、强杀恢复） |
 | `experiments/poc-s0/` | 证据与完成度对照：[README](experiments/poc-s0/README.md)；`evidence/local-07/`、`evidence/vm-03/`；VM 复跑脚本 [vm/README](experiments/poc-s0/vm/README.md) |
 | `src/ThemePack.InputPreview/` | **S1 切片**：自研候选窗渲染器 + 只读 PNG 预览 harness（C++17 / D2D / DWrite / WIC；无 ATL/Boost） |
-| `experiments/poc-s1/` | S1 第一切片证据/输入/Weasel 接缝研究：[README](experiments/poc-s1/README.md)；`evidence/preview-local-01/`、`evidence/preview-vm-01/`；VM 复跑脚本 [vm/README](experiments/poc-s1/vm/README.md) |
+| `experiments/poc-s1/` | S1 证据/输入/Weasel 接缝研究：[README](experiments/poc-s1/README.md)；`evidence/preview-{local,vm}-01/`、`evidence/build-01/`、`evidence/s1-raw-input-01/`、**`evidence/s1-custom-ui-01..03/`**；`weasel-ui-01/`（ThemePackPanel + patch + build script）；VM 复跑脚本 [vm/README](experiments/poc-s1/vm/README.md) |
 | `scripts/` | `run-s0.ps1`、`dotnet-install.ps1`、`build-s1-preview.ps1`（MSVC）、`run-s1-matrix.ps1`、`check-quality.py`（含常量目录门禁） |
 | `docs/CODE_STYLE.md` | **代码规范**：模型一文件一型、**常量统一放 `Constants/`**、字段/方法注释、工具封装、函数 ≤50 行、目录分层、自动门禁与回归要求 |
 | `experiments/refactor-20261227/` | 代码质量重构验证：`quality-final.txt`、`preview-png-hash-compare.txt`、`verification.txt`、README（五条要求对照 + 行为差异审计） |
@@ -68,7 +69,7 @@ dotnet run --project src\ThemePack.S0Harness\ThemePack.S0Harness.csproj -- --out
 
 - **S0 收尾 / G1**：health watchdog、`recover` fallback（Previous/degrade/SafeMode 完整语义）、运行期 `recover`、真实 ACL/对端 PID+SID 审计、PSS/Job 记账、单进程 fake 对照、preview/Trial、更多 S0 故障矩阵。S0 尚未全项通过；G1 未评审。
 - **真实技术面**：无 `themec` 编译器、无真实 Theme Source/ThemePack；无 C++ TSF 外壳/in-host 候选 UI（`WeaselThemePreview` 仅有只读渲染原型）；无 mpv/Win32 壁纸；无 WPF widgets/pet；无 Theme Manager/Studio/Authoring Service；无真实输入法、librime、安装器。
-- **S1 未完成（更新）**：原始 WeaselTSF/Server/Deployer x64 已构建，VM 中官方 0.18.0 与我们的 build-01 TSF 都跑通基础拼音→候选→提交；但**自研 renderer 尚未接入 WeaselUI/WeaselPanel**（候选窗是上游 UI），未验证自研主题样式、点击选择、焦点/owned、多宿主矩阵/150–200% DPI、卸载/恢复后打字；我们的 WeaselServer/Deployer + 官方 data 未组合测试；librime pin mismatch/Boost 1.88/主机构建偏差待固化；build VM 未建。D17 无结论。
+- **S1 未完成（更新）**：原始 WeaselTSF/Server/Deployer x64 已构建；VM 中官方 0.18.0 与 build-01 TSF 跑通真实输入；**自研 ThemePackPanel + InputPreview 渲染器已在宿主内显示 Aurora 深色候选、空格提交、点击第 3 候选、Lumen 竖向主题/hover**；但仅 1 个 WinForms 宿主 / 1920×1080 / 100% DPI，未做完整 22 色/图标/tips/inline preedit/翻页点击/滚轮实测、多宿主矩阵/150–200% DPI/多屏、owned 正式检查、预览拖动；我们自己的 WeaselServer/Deployer + 官方 data 未组合；librime pin mismatch/Boost 1.88/主机构建偏差待固化；build VM 未建。**D17/S1 go 无结论**。
 - **S2–S4 尚未开始**：本轮按顺序先做 S0 VM 复跑 + hardening + S1 预览切片；S1 完整接缝、S2 mpv、S3 WPF、S4 资源账仍是下一步。
 - **LiveMutation 只做了 `profile.apply`**；`surface.rebuild/retry/setEnabled/degrade` 未作为独立 op；ApplyTransaction 运行期 `recover` 未实现；op 启动恢复已写但未有真实崩溃用例。
 - **指标**：只有 Process 级 CPU/WS/Private/Handles/Threads（单次 Debug）；无 PSS、无 Job 记账、无单进程 fake 对照；不能当性能结论。
@@ -79,6 +80,6 @@ dotnet run --project src\ThemePack.S0Harness\ThemePack.S0Harness.csproj -- --out
 ## 下一步（按 06）
 
 1. **S0 收尾**：health watchdog / recover fallback / ACL 对端校验 / PSS 对照 / 运行期 recover / preview-Trial；完成后再评审 S0。
-2. **S1 续做**：提取共享 renderer + `WeaselUI`/`WeaselPanel` 适配器 patch → 在 VM 验证宿主内**自研候选窗/主题样式**、点击选择/提交、焦点/owned、多宿主矩阵/150–200% DPI → 补测我们的 WeaselServer/Deployer + 官方 data → 固化 pin/构建配方 → go 或 D17 范围门；补完整 22 色/图标/真实阴影与 `themec` 样式产物。
+2. **S1 续做**：补完自研 UI 的 22 色/图标/状态 tips/inline preedit/翻页点击与滚轮实测 → 宿主矩阵（Notepad/浏览器/UWP/管理员）、150/200% DPI、多屏、owned/焦点正式检查 → 补测我们的 WeaselServer/Deployer + 官方 data → 固化 pin/构建配方 → go 或 D17 范围门；把 `UIStyle` 全字段映射进主题模型并补 `themec` 样式产物。
 3. **S2**：目标 build 真实 mpv 壁纸；**S3**：WPF 透明/命中/DPI/覆盖层；**S4**：资源账基线（PSS/Job 记账、单进程 fake 对照、物理机性能另测）。
 4. **M1**：正式契约/schema、`themec` v0、CLI、完整 fake-worker 骨架；把 `surface.degrade`、`UserPreferences`、PreviewSession harness/trial 等纳入。

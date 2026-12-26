@@ -1,0 +1,30 @@
+﻿2026-12-27T05:03:42.4900545+08:00 session=1 theme=C:\ThemePack\themes\aurora-dark.json ui_log=C:\ThemePack\evidence\s1-custom-ui-01\panel.log
+2026-12-27T05:03:44.5153505+08:00 form focused foreground=ThemePack S1 Typing Host
+2026-12-27T05:03:44.6210690+08:00 shot 01-focused.png ok
+2026-12-27T05:03:47.3340858+08:00 after typing edit=[] foreground=ThemePack S1 Typing Host
+2026-12-27T05:03:47.4216652+08:00 shot 02-custom-candidate.png ok
+2026-12-27T05:03:47.4538854+08:00 modules=C:\ThemePack\build-weaselx64-custom-ui-01.dll (1036288)
+2026-12-27T05:03:47.4558903+08:00 panel.log-tail-before-space:
+2026-12-27T05:03:47.4759948+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=463x149 cands=5 preedit_len=5 page=1/1
+2026-12-27T05:03:47.4759948+08:00   [THEMEPACK_UI] panel.move x=134 y=162
+2026-12-27T05:03:47.4759948+08:00   [THEMEPACK_UI] panel.move x=134 y=162
+2026-12-27T05:03:47.4759948+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=383x149 cands=5 preedit_len=6 page=1/1
+2026-12-27T05:03:47.4759948+08:00   [THEMEPACK_UI] panel.move x=134 y=162
+2026-12-27T05:03:47.4759948+08:00   [THEMEPACK_UI] panel.move x=134 y=162
+2026-12-27T05:03:47.4759948+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=443x149 cands=5 preedit_len=7 page=1/1
+2026-12-27T05:03:47.4759948+08:00   [THEMEPACK_UI] panel.move x=134 y=162
+2026-12-27T05:03:49.1352975+08:00 after space edit=[你好] foreground=ThemePack S1 Typing Host
+2026-12-27T05:03:49.2180094+08:00 shot 03-after-space.png ok
+2026-12-27T05:03:49.5332782+08:00 panel.log-tail-final:
+2026-12-27T05:03:49.5350541+08:00   [THEMEPACK_UI] panel.move x=134 y=162
+2026-12-27T05:03:49.5350541+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=363x149 cands=5 preedit_len=3 page=1/1
+2026-12-27T05:03:49.5350541+08:00   [THEMEPACK_UI] panel.move x=134 y=162
+2026-12-27T05:03:49.5350541+08:00   [THEMEPACK_UI] panel.move x=134 y=162
+2026-12-27T05:03:49.5350541+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=463x149 cands=5 preedit_len=5 page=1/1
+2026-12-27T05:03:49.5350541+08:00   [THEMEPACK_UI] panel.move x=134 y=162
+2026-12-27T05:03:49.5350541+08:00   [THEMEPACK_UI] panel.move x=134 y=162
+2026-12-27T05:03:49.5350541+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=383x149 cands=5 preedit_len=6 page=1/1
+2026-12-27T05:03:49.5350541+08:00   [THEMEPACK_UI] panel.move x=134 y=162
+2026-12-27T05:03:49.5350541+08:00   [THEMEPACK_UI] panel.move x=134 y=162
+2026-12-27T05:03:49.5350541+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=443x149 cands=5 preedit_len=7 page=1/1
+2026-12-27T05:03:49.5350541+08:00   [THEMEPACK_UI] panel.move x=134 y=162

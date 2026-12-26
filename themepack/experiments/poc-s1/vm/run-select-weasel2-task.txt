@@ -1,0 +1,10 @@
+﻿2026-12-27T05:01:19.5403320+08:00 session=1
+2026-12-27T05:01:21.2865745+08:00 after dismiss foreground=
+2026-12-27T05:01:21.4636096+08:00 shot 01-after-dismiss.png ok
+2026-12-27T05:01:23.0372381+08:00 menu foreground=Microsoft OneDrive
+2026-12-27T05:01:23.1424234+08:00 shot 02-menu.png ok
+2026-12-27T05:01:24.6780754+08:00 selected foreground=Microsoft OneDrive
+2026-12-27T05:01:24.7890323+08:00 shot 03-after-select.png ok
+2026-12-27T05:01:25.2211072+08:00 shot 04-after-esc.png ok
+
+

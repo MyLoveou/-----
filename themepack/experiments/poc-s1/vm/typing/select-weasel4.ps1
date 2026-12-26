@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Continue'
-$outDir = 'C:\ThemePack\evidence\s1-select-weasel'
+$outDir = 'C:\ThemePack\evidence\s1-select-weasel-ui-04'
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 $log = New-Object System.Collections.Generic.List[string]
 function Log([string]$s) { $log.Add("$(Get-Date -Format o) $s") }
@@ -9,7 +9,7 @@ Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
 using System.Text;
-public static class NSW {
+public static class NSW4 {
     [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
     [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
@@ -27,10 +27,14 @@ function Shot([string]$name) {
     $g.Dispose(); $bmp.Dispose(); Log "shot $name ok"
 }
 Log "session=$((Get-Process -Id $PID).SessionId)"
-[NSW]::Click(1747, 1051); Start-Sleep -Milliseconds 1100
-Log "click indicator foreground=$( [NSW]::FgTitle() )"; Shot '01-menu.png'
-[NSW]::Click(1600, 938); Start-Sleep -Milliseconds 1200
-Log "click weasel foreground=$( [NSW]::FgTitle() )"; Shot '02-after.png'
+Get-Process OneDrive,SystemSettings -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep -Milliseconds 1200
+Log "after kill OneDrive foreground=$( [NSW4]::FgTitle() )"
+[NSW4]::Click(1747, 1051); Start-Sleep -Milliseconds 1100
+Log "menu foreground=$( [NSW4]::FgTitle() )"; Shot '01-menu.png'
+# Click the 小狼毫 row in the keyboard-layout flyout (guest 1920x1080; menu at ~1548..1910 x, row ~870..920 y).
+[NSW4]::Click(1600, 940); Start-Sleep -Milliseconds 1300
+Log "selected foreground=$( [NSW4]::FgTitle() )"; Shot '02-after-select.png'
 [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 300
 Shot '03-after-esc.png'
 $log | Set-Content -LiteralPath (Join-Path $outDir 'log.txt') -Encoding UTF8

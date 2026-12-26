@@ -1,16 +1,16 @@
 # M0 S1 · 输入法 TSF 边界 + 自研候选 UI 接缝（第一切片）
 
-> **状态：S1 第一切片 + 原始 Weasel x64 构建 + VM 真实输入基线（仍 partial）；不是 S1 完成，不是 D17/G1 结论。**
+> **状态：S1 第一切片 + 原始 Weasel x64 构建 + VM 真实输入基线 + 自研候选窗首个 in-host 接缝（仍 partial）；不是 S1 完成，不是 D17/G1 结论。**
 > 2026-12-27 · 对应 [06 §2.2 S1](../../../设计/06-落地方案与验证计划.md) 与 [04 §5 输入法](../../../设计/04-各表面技术方案.md)。
-> 已做：①「**自研候选窗渲染器核心 + `WeaselThemePreview` 只读 harness 可行性**」；②**原始 WeaselTSF / WeaselServer / WeaselDeployer x64 Release 构建成功**（上游 WeaselUI）；③**VM 真实输入基线**：官方 Weasel 0.18.0 与我们的 build-01 `weaselx64.dll` 都被成功加载；选中小狼毫 → 输入 `nihao` → 宿主进程内候选窗 → 空格提交得到 `你好`（仍是**上游 WeaselUI**）。**未做**：自研 renderer 接入 `WeaselUI`/`WeaselPanel` 的接缝 patch、点击选择/焦点/owned、多宿主矩阵/150–200% DPI、`WeaselThemePreview` 接共享 renderer；见 `evidence/build-01/README.md`、`evidence/s1-raw-input-01/README.md`。
+> 已做：①「**自研候选窗渲染器核心 + `WeaselThemePreview` 只读 harness 可行性**」；②**原始 WeaselTSF / WeaselServer / WeaselDeployer x64 Release 构建成功**（上游 WeaselUI）；③**VM 真实输入基线**：官方 Weasel 0.18.0 与我们的 build-01 `weaselx64.dll` 都被成功加载；选中小狼毫 → 输入 `nihao` → 宿主进程内候选窗 → 空格提交得到 `你好`；④**自研候选 UI 接缝（本轮）**：`ThemePackPanel` 替换 `WeaselUI/UIImpl` 的 `WeaselPanel`，在 VM 宿主进程内用 **`ThemePack.InputPreview` 渲染器**显示 Aurora 深色圆角候选窗（`ni hao`/候选），空格提交、鼠标点击第 3 候选提交 `逆號`、切到 Lumen 浅色竖向主题、hover 均可用，前景保持宿主。**未做**：完整 22 色/图标/状态tips/inline preedit、翻页点击/滚轮实测、多宿主矩阵/150–200% DPI、owned 正式检查、`WeaselThemePreview` 接共享 renderer、我们的 WeaselServer/Deployer + 官方 data；见 `evidence/s1-custom-ui-01/README.md`。
 
 ## 1. 结论先行
 
 - **可行（只读预览范围）**：自研 C++17 候选窗渲染器（Direct2D 1.0 + DirectWrite + WIC，无 ATL/WTL/Boost）可以在 **隔离 VM（26300.9457）** 上以只读方式、无 TSF/Server/网络/用户配置访问，稳定渲染固定 `Context` + Weasel 风格样式为 PNG。
 - **已跨过构建门槛（原始 shell）**：`weaselx64.dll`（WeaselTSF+上游 WeaselUI）、`WeaselServer.exe`、`WeaselDeployer.exe` 已从 pin 源码 + Boost 1.88 + prebuilt librime 1.19.0 构建成功（x64 Release，0 errors）；**尚未在 VM 安装/注册/运行**。
-- **已跨过真实输入基线**：VM 内官方 Weasel 0.18.0 与我们构建的 `weaselx64.dll` 都可加载；交互式宿主进程中输入 `nihao` 出现候选窗、空格提交 `你好`；我们构建的 DLL 被测试进程实际加载（`modules=C:\ThemePack\build-weaselx64.dll`）。
-- **未证明（S1 核心接缝）**：尚未把自研渲染器接入 `WeaselUI` 通道/宿主进程内；当前 `weaselx64.dll` 仍是上游 WeaselUI；**D17「接缝是否成立」仍未结论**，不宣称 go。
-- 该预览 **不是** “HTML 假预览”：它是后续要复用的本地 C++ D2D/DWrite 渲染核心的原型；目前仍是独立可执行文件中的原型，尚待提取为共享 renderer 并接入 Weasel。
+- **已跨过真实输入基线**：VM 内官方 Weasel 0.18.0 与我们构建的 `weaselx64.dll` 都可加载；交互式宿主进程中输入 `nihao` 出现候选窗、空格提交 `你好`；我们构建的 DLL 被测试进程实际加载（`modules=C:\ThemePack\build-weaselx64.dll`）。**该基线候选窗是上游 WeaselUI。**
+- **已打通自研候选 UI 第一个 in-host 接缝（本轮）**：`ThemePackPanel` 替换 `WeaselUI/UIImpl` 的 `WeaselPanel`；VM 中加载自研 `weaselx64.dll`（`modules=C:\ThemePack\build-weaselx64-custom-ui-01.dll`），host 进程内出现 **自研 Aurora 深色圆角候选窗**（由 `ThemePack.InputPreview` 的 `TextMeasurer + LayoutEngine + PreviewCanvas + PreviewRenderer` 绘制），空格提交 `你好`；鼠标点击第 3 候选读回 `逆號`（日志 `mouse.down index=2`→`mouse.select index=2`）；切 Lumen 浅色主题得到竖向窗口；输入/点击前后前景保持 `ThemePack S1 Typing Host`。证据 `evidence/s1-custom-ui-01/README.md`。
+- **仍未证明（S1 完成态）**：仅 1 个 WinForms 宿主 / 1920×1080 / 100% DPI；未测 Notepad、浏览器、UWP/打包、管理员宿主、150/200% DPI、多屏；未做完整 22 色/图标/inline preedit、翻页点击/wheel 实测、owned 正式检查、WeaselServer/Deployer 自有构建组合；**D17「接缝是否成立」仍未结论**，不宣称 go。
 
 ## 2. 本次实际运行
 
@@ -18,6 +18,9 @@
 | --- | --- | --- | --- |
 | `preview-local-01` | 主机 BuildTools / Windows；执行渲染 | 12/12 renders，12/12 checks，`PASS` | `evidence/preview-local-01/` |
 | `preview-vm-01` | Hyper-V guest `THEMEPACKLAB`，Windows 11 专业版 26H2，**build 26300.9457**，4 vCPU / 8GB，无真实 GPU；PowerShell Direct | 12/12 renders，12/12 checks，`PASS`；exe SHA256 与主机一致 | `evidence/preview-vm-01/`（+ `vm-context.json`、restore log、after-restore probe） |
+| `build-01` | 主机 VS 2022 BuildTools / MSVC 14.44；x64 Release | 原始 `weaselx64.dll`/`WeaselServer.exe`/`WeaselDeployer.exe` 构建成功（上游 WeaselUI） | `evidence/build-01/` |
+| `s1-raw-input-01` | VM 26300.9457，官方 Weasel 0.18.0 安装 + 自建 TSF 替换（raw 输入基线） | 官方与 build-01 TSF 都被宿主加载；`nihao`→候选窗→空格 `你好`（**上游 WeaselUI**） | `evidence/s1-raw-input-01/` |
+| `s1-custom-ui-01/02/03` | VM 26300.9457；官方 server/data + **自研 UI `weaselx64.dll` sha `2b003892…`**；WinForms 宿主 1920×1080/100% DPI | **自研候选窗**：Aurora 深色横向（空格 `你好`）；点击第 3 候选 `逆號`；Lumen 浅色竖向（hover，空格 `逆號`）；前景保持宿主 | `evidence/s1-custom-ui-01/`（README 含 01/02/03） |
 
 - **构建位置**：本切片用主机 **VS 2022 Build Tools / MSVC 14.44.35207** 构建（`/MT` 静态 CRT，native x64，无 .NET 依赖）；**运行证据在 VM**。完整 Weasel 的 C++ 构建仍必须在合适 build VM/工具链中完成（见 §5）。
 - **VM 复跑**：stage 原生 exe + inputs + matrix 脚本 → guest 运行 `run-s1-matrix.ps1 -RunContext vm` → 拉回 25 文件 → `Restore-VMCheckpoint -Name clean` → probe 核对（`Dotnet: not installed`、C: 空闲 ≈102 GB、IP 回 172.31.174.196、checkpoint 仅 clean）。VM 现为 clean；未改 VM/主机真实配置。
@@ -103,11 +106,20 @@
   4. 补测我们的 `WeaselServer.exe`/`WeaselDeployer.exe` + 官方 data 的组合；固化 pin/构建配方（librime、Boost、MFC、build VM 或主机 build 的偏差）；结论：S1 go 或触发 D17 范围门；在此之前不宣称接缝成立。
 - **本轮不做**：不安装/注册 Weasel 到真实主机、不改主机用户配置/输入法；VM 中的安装/注册/计划任务已随 clean 恢复移除。
 
+### 5.4 自研候选 UI 首个 in-host 接缝（s1-custom-ui-01..03，本轮）
+
+- **改哪里**：保留 `weasel::UI` facade、WeaselTSF、IPC、WeaselServer/data 不变；只把 `WeaselUI/UIImpl` 的 `WeaselPanel` 换成 `ThemePackPanel`（新文件 `ThemePackPanel.{h,cpp}`），并在 `WeaselUI.vcxproj` 加入 `ThemePackPanel.cpp` + `themepack/InputPreview` 的 19 个 `.cpp`（include 路径与 `/utf-8`）。上游 `WeaselPanel.cpp` 等文件保留未删，但 UIImpl 不再使用。
+- **绘制**：`Refresh` 映射 `weasel::Context/Status → ThemePack Context`（preedit/aux、label/text/comment、highlighted、page、ascii/full_shape），用 `TextMeasurer + ComputePreviewLayout + PreviewCanvas + PreviewRenderer` 画到 WIC 32bpp PBGRA，再 `UpdateLayeredWindow` 到 `WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TOPMOST` 弹出窗；保留圆角/逐像素 alpha/4 层近似阴影；`WM_MOUSEACTIVATE → MA_NOACTIVATE`。
+- **主题**：`THEMEPACK_S1_THEME` 指定主题 JSON（缺省 `C:\ThemePack\themes\aurora-dark.json`）；Aurora dark（横向）与 Lumen light（竖向）都验证。**当前样式来自主题 JSON，不是 `UIStyle` 全映射**；加载失败回退 `Style` 默认值。
+- **交互**：键盘仍由 WeaselTSF 处理；鼠标用与 `PreviewRenderer` 相同的 DIP 公式命中：move→hover 回调、down→highlight、up→select 回调、wheel→翻页回调；`SetCapture`。会话日志 `mouse.down index=2`/`mouse.select index=2` 与文本框 `逆號` 对应；前景日志始终 `ThemePack S1 Typing Host`。
+- **可复现构建**：`experiments/poc-s1/weasel-ui-01/build-custom-ui.ps1`（同步 InputPreview→WeaselUI、应用 `weasel-ui.patch`、msbuild WeaselTSF Release x64）；输出 `weaselx64.dll` 1,010,688 B，sha256 **`2b0038924f80b27aba5ce42307f90305a766d7f2dfe32848936b64e9a7c01995`**；重跑 hash 相同；日志 `evidence/s1-custom-ui-01/build.log`。
+- **尚未做/限制**：只测 1 个 WinForms 宿主、1920×1080、100% DPI；未测 Notepad/浏览器/UWP/管理员宿主、150/200% DPI、多屏；主题只消费 16 色子集 + 单 JSON，未映射完整 22 色/四态图标/状态 tips/inline preedit/圆角结构/真实高斯阴影；未画/测分页按钮与滚轮、候选截断、预览拖动；未做正式 owned/焦点矩阵/无障碍；未测自研 WeaselServer/Deployer + 官方 data；未做性能/长稳；**不是 S1 go，不是 D17 结论**。
+
 ## 6. 边界与诚实声明
 
-- 这是 **S1 第一切片 + 原始 Weasel x64 构建**：完成了“自研候选窗渲染器 + 只读预览 harness 可行性”与“原始 WeaselTSF/Server/Deployer 构建”；**没有**完成 in-host 自研 UI 接缝、VM 安装/注册/真实输入、点击提交、宿主矩阵、DPI/焦点验证；**不是 S1 go，不是 D17/G1 结论**。
+- 当前是 **S1 第一切片 + 原始 Weasel x64 构建 + VM 真实输入基线 + 首个 in-host 自研候选 UI 接缝**：完成了“自研候选窗渲染器 + 只读预览 harness”“原始 WeaselTSF/Server/Deployer 构建”“官方/原始构建在 VM 真实输入”“自研 ThemePackPanel 在宿主内绘制候选窗、键盘空格提交、鼠标点击提交、Aurora/Lumen 主题切换、hover”；**没有**完成完整 22 色/图标/inline preedit、翻页交互、宿主矩阵、150/200% DPI、owned/焦点矩阵、自研 server/deployer 组合；**不是 S1 go，不是 D17/G1 结论**。
 - 构建在主机 BuildTools 上进行、运行在隔离 VM；没有修改主机真实壁纸/输入法/注册表/系统配置，没有修改 `小狼毫皮肤/`；VM 已恢复 clean。
-- 未做真实输入法/TSF/librime 测试；没有性能/安全/许可结论；预览 PNG 不是真实候选窗截图，只是同一渲染核心的离屏输出。
+- VM 真实输入/候选窗/点击已测（官方 server/data + 自研 UI DLL）；没有性能/安全/许可结论；`preview-*` PNG 是同一渲染核心的离屏输出，`s1-custom-ui-*` 是真实屏幕截图。
 - 证据/脚本/输入均在本目录；构建产物 `artifacts/s1-preview/` 被 `.gitignore` 忽略，可用 `scripts\build-s1-preview.ps1` 重现（MSVC 14.44；exe SHA256 见 `summary.json`）。
 
 ## 7. 文件索引
@@ -124,6 +136,9 @@
 | `evidence/preview-vm-01/` | VM 渲染证据（同上 + vm-context/restore/probe） |
 | `evidence/build-01/` | **原始 Weasel x64 Release 构建证据**：weaselx64.dll / WeaselServer.exe / WeaselDeployer.exe、哈希、build logs/scripts、pin/toolchain manifest |
 | `evidence/s1-raw-input-01/` | **VM 真实输入基线**：官方 Weasel 0.18.0 + 我们的 build-01 TSF 被加载；候选窗/空格提交 `你好`；截图日志、TSF 路径/哈希、恢复记录；**上游 UI，不是自研接缝** |
+| `evidence/s1-custom-ui-01/README.md` | **自研候选 UI 首个 in-host 接缝**：`ThemePackPanel` + InputPreview 渲染器；Aurora 深色空格 `你好`、点击 `逆號`、Lumen 浅色竖向 hover；build/恢复/限制/复跑 | 
+| `evidence/s1-custom-ui-02/`、`evidence/s1-custom-ui-03/` | 点击选择（`mouse.select index=2` → `逆號`）与 Lumen 浅色竖向主题切换截图/日志 |
+| `weasel-ui-01/` | `ThemePackPanel.{h,cpp}`、`weasel-ui.patch`、`build-custom-ui.ps1`（可复现构建） |
 | `vm/` | stage / guest run / collect 脚本、日志、踩坑 |
 | `preview-contact-sheet.png` / `preview-dpi-scaling.png` | 视觉汇总 |
 | `research/upstream/weasel`（仓库外 research） | 只读研究快照（含 `WeaselUI`/`WeaselIPCData` 源码；不是构建输入） |

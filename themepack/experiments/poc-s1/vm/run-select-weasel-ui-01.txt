@@ -1,0 +1,8 @@
+﻿2026-12-27T05:00:47.6580523+08:00 session=1
+2026-12-27T05:00:49.1101888+08:00 click indicator foreground=新通知
+2026-12-27T05:00:49.2553700+08:00 shot 01-menu.png ok
+2026-12-27T05:00:50.7847727+08:00 click weasel foreground=新通知
+2026-12-27T05:00:50.8798103+08:00 shot 02-after.png ok
+2026-12-27T05:00:51.2923909+08:00 shot 03-after-esc.png ok
+
+

@@ -1,0 +1,227 @@
+﻿diff --git a/WeaselUI/WeaselUI.cpp b/WeaselUI/WeaselUI.cpp
+index f4e0995..9c6d89c 100644
+--- a/WeaselUI/WeaselUI.cpp
++++ b/WeaselUI/WeaselUI.cpp
+@@ -1,11 +1,11 @@
+-#include "WeaselPanel.h"
++#include "ThemePackPanel.h"
+ #include <WeaselUI.h>
+ 
+ namespace weasel {
+ // ----------------------------------------------------------------------------
+ class UIImpl {
+  public:
+-  WeaselPanel panel;
++  ThemePackPanel panel;
+   UIImpl(UI& ui) : panel(ui) {}
+   ~UIImpl() {}
+   bool IsShown() const {
+diff --git a/WeaselUI/WeaselUI.vcxproj b/WeaselUI/WeaselUI.vcxproj
+index ba2819c..0f664d0 100644
+--- a/WeaselUI/WeaselUI.vcxproj
++++ b/WeaselUI/WeaselUI.vcxproj
+@@ -148,7 +148,7 @@
+   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+     <ClCompile>
+       <Optimization>Disabled</Optimization>
+-      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
++      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(SolutionDir)\WeaselUI\themepack\InputPreview;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+       <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <MinimalRebuild>true</MinimalRebuild>
+       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+@@ -156,7 +156,7 @@
+       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+       <WarningLevel>Level3</WarningLevel>
+       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+-      <AdditionalOptions>/Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
++      <AdditionalOptions>/utf-8 /Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
+       <LanguageStandard>stdcpp17</LanguageStandard>
+       <OpenMP>GenerateParallelCode</OpenMP>
+     </ClCompile>
+@@ -164,7 +164,7 @@
+   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">
+     <ClCompile>
+       <Optimization>Disabled</Optimization>
+-      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
++      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(SolutionDir)\WeaselUI\themepack\InputPreview;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+       <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <MinimalRebuild>true</MinimalRebuild>
+       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+@@ -172,7 +172,7 @@
+       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+       <WarningLevel>Level3</WarningLevel>
+       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+-      <AdditionalOptions>/Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
++      <AdditionalOptions>/utf-8 /Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
+       <LanguageStandard>stdcpp17</LanguageStandard>
+       <OpenMP>GenerateParallelCode</OpenMP>
+     </ClCompile>
+@@ -181,14 +181,14 @@
+     <ClCompile>
+       <Optimization>MaxSpeed</Optimization>
+       <IntrinsicFunctions>true</IntrinsicFunctions>
+-      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
++      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(SolutionDir)\WeaselUI\themepack\InputPreview;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+       <FunctionLevelLinking>true</FunctionLevelLinking>
+       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+       <WarningLevel>Level3</WarningLevel>
+       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+-      <AdditionalOptions>/Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
++      <AdditionalOptions>/utf-8 /Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
+       <LanguageStandard>stdcpp17</LanguageStandard>
+       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+       <OpenMP>GenerateParallelCode</OpenMP>
+@@ -198,14 +198,14 @@
+     <ClCompile>
+       <Optimization>MaxSpeed</Optimization>
+       <IntrinsicFunctions>true</IntrinsicFunctions>
+-      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
++      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(SolutionDir)\WeaselUI\themepack\InputPreview;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+       <FunctionLevelLinking>true</FunctionLevelLinking>
+       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+       <WarningLevel>Level3</WarningLevel>
+       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+-      <AdditionalOptions>/Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
++      <AdditionalOptions>/utf-8 /Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
+       <LanguageStandard>stdcpp17</LanguageStandard>
+       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+       <OpenMP>GenerateParallelCode</OpenMP>
+@@ -217,7 +217,7 @@
+     </Midl>
+     <ClCompile>
+       <Optimization>Disabled</Optimization>
+-      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
++      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(SolutionDir)\WeaselUI\themepack\InputPreview;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+       <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <MinimalRebuild>true</MinimalRebuild>
+       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+@@ -225,7 +225,7 @@
+       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+       <WarningLevel>Level3</WarningLevel>
+       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+-      <AdditionalOptions>/Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
++      <AdditionalOptions>/utf-8 /Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
+       <LanguageStandard>stdcpp17</LanguageStandard>
+       <OpenMP>GenerateParallelCode</OpenMP>
+     </ClCompile>
+@@ -234,7 +234,7 @@
+     <Midl />
+     <ClCompile>
+       <Optimization>Disabled</Optimization>
+-      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
++      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(SolutionDir)\WeaselUI\themepack\InputPreview;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+       <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <MinimalRebuild>true</MinimalRebuild>
+       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+@@ -242,7 +242,7 @@
+       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+       <WarningLevel>Level3</WarningLevel>
+       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+-      <AdditionalOptions>/Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
++      <AdditionalOptions>/utf-8 /Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
+       <LanguageStandard>stdcpp17</LanguageStandard>
+       <OpenMP>GenerateParallelCode</OpenMP>
+     </ClCompile>
+@@ -254,14 +254,14 @@
+     <ClCompile>
+       <Optimization>MaxSpeed</Optimization>
+       <IntrinsicFunctions>true</IntrinsicFunctions>
+-      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
++      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(SolutionDir)\WeaselUI\themepack\InputPreview;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+       <FunctionLevelLinking>true</FunctionLevelLinking>
+       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+       <WarningLevel>Level3</WarningLevel>
+       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+-      <AdditionalOptions>/Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
++      <AdditionalOptions>/utf-8 /Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
+       <LanguageStandard>stdcpp17</LanguageStandard>
+       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+       <OpenMP>GenerateParallelCode</OpenMP>
+@@ -272,14 +272,14 @@
+     <ClCompile>
+       <Optimization>MaxSpeed</Optimization>
+       <IntrinsicFunctions>true</IntrinsicFunctions>
+-      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
++      <AdditionalIncludeDirectories>$(SolutionDir)\include;$(SolutionDir)\WeaselUI\themepack\InputPreview;$(BOOST_ROOT);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+       <FunctionLevelLinking>true</FunctionLevelLinking>
+       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+       <WarningLevel>Level3</WarningLevel>
+       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+-      <AdditionalOptions>/Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
++      <AdditionalOptions>/utf-8 /Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
+       <LanguageStandard>stdcpp17</LanguageStandard>
+       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+       <OpenMP>GenerateParallelCode</OpenMP>
+@@ -295,6 +295,26 @@
+     <ClCompile Include="VHorizontalLayout.cpp" />
+     <ClCompile Include="WeaselPanel.cpp" />
+     <ClCompile Include="WeaselUI.cpp" />
++    <ClCompile Include="ThemePackPanel.cpp" />
++    <ClCompile Include="themepack\InputPreview\Json\JsonAccess.cpp" />
++    <ClCompile Include="themepack\InputPreview\Json\JsonParser.cpp" />
++    <ClCompile Include="themepack\InputPreview\Json\JsonValue.cpp" />
++    <ClCompile Include="themepack\InputPreview\Io\FileIo.cpp" />
++    <ClCompile Include="themepack\InputPreview\Io\ThemeLoader.cpp" />
++    <ClCompile Include="themepack\InputPreview\Rendering\LayoutEngine.cpp" />
++    <ClCompile Include="themepack\InputPreview\Rendering\PreviewCanvas.cpp" />
++    <ClCompile Include="themepack\InputPreview\Rendering\PreviewRenderer.cpp" />
++    <ClCompile Include="themepack\InputPreview\Rendering\TextMeasurer.cpp" />
++    <ClCompile Include="themepack\InputPreview\Rendering\Utilities\ComGuard.cpp" />
++    <ClCompile Include="themepack\InputPreview\Rendering\Utilities\HrCheck.cpp" />
++    <ClCompile Include="themepack\InputPreview\Rendering\Utilities\ShapeDrawing.cpp" />
++    <ClCompile Include="themepack\InputPreview\Rendering\Utilities\TextDrawing.cpp" />
++    <ClCompile Include="themepack\InputPreview\Utilities\ColorParser.cpp" />
++    <ClCompile Include="themepack\InputPreview\Utilities\Diagnostics.cpp" />
++    <ClCompile Include="themepack\InputPreview\Utilities\HexFormat.cpp" />
++    <ClCompile Include="themepack\InputPreview\Utilities\PageText.cpp" />
++    <ClCompile Include="themepack\InputPreview\Utilities\StringEscape.cpp" />
++    <ClCompile Include="themepack\InputPreview\Utilities\TextEncoding.cpp" />
+   </ItemGroup>
+   <ItemGroup>
+     <ClInclude Include="d2d.h" />
+@@ -306,6 +326,37 @@
+     <ClInclude Include="VHorizontalLayout.h" />
+     <ClInclude Include="WeaselPanel.h" />
+     <ClInclude Include="..\include\WeaselUI.h" />
++    <ClInclude Include="ThemePackPanel.h" />
++    <ClInclude Include="themepack\InputPreview\Models\Candidate.h" />
++    <ClInclude Include="themepack\InputPreview\Models\Color.h" />
++    <ClInclude Include="themepack\InputPreview\Models\Context.h" />
++    <ClInclude Include="themepack\InputPreview\Models\FontDips.h" />
++    <ClInclude Include="themepack\InputPreview\Models\ItemLayout.h" />
++    <ClInclude Include="themepack\InputPreview\Models\PreviewLayout.h" />
++    <ClInclude Include="themepack\InputPreview\Models\Style.h" />
++    <ClInclude Include="themepack\InputPreview\Models\ThemeDoc.h" />
++    <ClInclude Include="themepack\InputPreview\Constants\RenderConstants.h" />
++    <ClInclude Include="themepack\InputPreview\Json\JsonAccess.h" />
++    <ClInclude Include="themepack\InputPreview\Json\JsonParser.h" />
++    <ClInclude Include="themepack\InputPreview\Json\JsonType.h" />
++    <ClInclude Include="themepack\InputPreview\Json\JsonValue.h" />
++    <ClInclude Include="themepack\InputPreview\Io\FileIo.h" />
++    <ClInclude Include="themepack\InputPreview\Io\ThemeLoader.h" />
++    <ClInclude Include="themepack\InputPreview\Rendering\LayoutEngine.h" />
++    <ClInclude Include="themepack\InputPreview\Rendering\PreviewCanvas.h" />
++    <ClInclude Include="themepack\InputPreview\Rendering\PreviewRenderer.h" />
++    <ClInclude Include="themepack\InputPreview\Rendering\TextMeasurer.h" />
++    <ClInclude Include="themepack\InputPreview\Rendering\Utilities\ComGuard.h" />
++    <ClInclude Include="themepack\InputPreview\Rendering\Utilities\HrCheck.h" />
++    <ClInclude Include="themepack\InputPreview\Rendering\Utilities\ShapeDrawing.h" />
++    <ClInclude Include="themepack\InputPreview\Rendering\Utilities\TextDrawing.h" />
++    <ClInclude Include="themepack\InputPreview\Utilities\ColorParser.h" />
++    <ClInclude Include="themepack\InputPreview\Utilities\Diagnostics.h" />
++    <ClInclude Include="themepack\InputPreview\Utilities\HexFormat.h" />
++    <ClInclude Include="themepack\InputPreview\Utilities\PageText.h" />
++    <ClInclude Include="themepack\InputPreview\Utilities\StringEscape.h" />
++    <ClInclude Include="themepack\InputPreview\Utilities\TextEncoding.h" />
++    <ClInclude Include="themepack\InputPreview\Utilities\Win32Headers.h" />
+   </ItemGroup>
+   <ItemGroup>
+     <None Include="ReadMe.txt" />
