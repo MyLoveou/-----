@@ -1,0 +1,20 @@
+﻿installed sha256: 6EA4B089285EA567F376E6C336D5B5813BA32734A51308188BD0DA17943574D4
+official sha256: E7469CF6B2E1E47755F41EDF8C0C3C5A3E9F68FF4D7D019BD24024E3BA8A67BE
+--- TSF registered?
+
+
+(default) : C:\Windows\system32\weasel.dll
+
+
+
+--- WeaselServer
+
+
+Id             : 900
+Path           : C:\Program Files\Rime\weasel-0.18.0\WeaselServer.exe
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 1bf39afa-68d3-4c1c-b046-11f66194bb59
+
+
+
+

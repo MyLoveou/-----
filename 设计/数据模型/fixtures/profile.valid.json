@@ -1,0 +1,28 @@
+{
+  "profileFormatVersion": 1,
+  "profileId": "default",
+  "themeId": "dev.lumina.aurora",
+  "revision": 8,
+  "presetId": "dark",
+  "overrides": {
+    "widgets.clock-01.show-seconds": false,
+    "wallpaper.playback-rate": 1.5,
+    "widgets.clock-01.geometry": {
+      "displayId": "primary",
+      "anchor": "bottom-right",
+      "offset": { "x": -64, "y": -48, "unit": "px" },
+      "size": { "width": 240, "height": 120, "unit": "px" },
+      "opacity": 0.95
+    },
+    "pet.geometry": {
+      "displayId": "primary",
+      "anchor": "bottom-right",
+      "offset": { "x": -64, "y": -48, "unit": "px" },
+      "scale": 1.0,
+      "opacity": 1.0,
+      "facing": "right"
+    }
+  },
+  "disabledSurfaces": ["input"],
+  "updatedAt": "2026-12-26T10:03:00.000Z"
+}

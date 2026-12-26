@@ -1,0 +1,232 @@
+﻿
+
+TimeCreated      : 2026/12/26 15:43:21
+Id               : 18603
+LevelDisplayName : 警告
+Message          : “ThemePack-Win11-26H2”无法启动操作系统。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 3086
+LevelDisplayName : 信息
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [runtime]：  Finished starting the VM's VMWP
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 3086
+LevelDisplayName : 信息
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [configuration]：  Finished starting the VM's VMWP
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 18500
+LevelDisplayName : 信息
+Message          : “ThemePack-Win11-26H2”成功启动。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 12582
+LevelDisplayName : 信息
+Message          : “ThemePack-Win11-26H2”网络适配器 (3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F)已成功启动。(虚拟机 ID D76A7D0E-D9FC-4E88-A
+                   802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 12597
+LevelDisplayName : 信息
+Message          : “ThemePack-Win11-26H2”网络适配器 (D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524
+                   C7F)已连接到虚拟网络。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 12148
+LevelDisplayName : 信息
+Message          : “ThemePack-Win11-26H2”:  (339B70D6-6CFB-45A3-B322-38598307D4E0)已成功启动。(虚拟机 ID D76A7D0E-D9FC-4E88-A802
+                   -5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:16
+Id               : 3086
+LevelDisplayName : 信息
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [runtime]：  Completed VirtualMachine::InitializeInternal
+
+TimeCreated      : 2026/12/26 15:43:16
+Id               : 3086
+LevelDisplayName : 信息
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [configuration]：  Completed VirtualMachine::InitializeInternal
+
+TimeCreated      : 2026/12/26 15:43:16
+Id               : 18609
+LevelDisplayName : 信息
+Message          : 已成功初始化'ThemePack-Win11-26H2'属性。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328) 
+                   来宾处理器功能： 0x3E1FFBCFE7F7859F, 0xD59800E177383
+                   来宾 xsave 功能： 0x7C058381F
+                   分区创建标志： 0x80000000000
+                   非体系结构核心共享： 1
+                   缓存行刷新大小： 8
+                   地址位宽度： 46
+                   物理地址宽度： 46
+
+TimeCreated      : 2026/12/26 15:43:01
+Id               : 18502
+LevelDisplayName : 信息
+Message          : 无法关闭“ThemePack-Win11-26H2”。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:37:00
+Id               : 18603
+LevelDisplayName : 警告
+Message          : “ThemePack-Win11-26H2”无法启动操作系统。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 3086
+LevelDisplayName : 信息
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [runtime]：  Finished starting the VM's VMWP
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 3086
+LevelDisplayName : 信息
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [configuration]：  Finished starting the VM's VMWP
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 18500
+LevelDisplayName : 信息
+Message          : “ThemePack-Win11-26H2”成功启动。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 12582
+LevelDisplayName : 信息
+Message          : “ThemePack-Win11-26H2”网络适配器 (3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F)已成功启动。(虚拟机 ID D76A7D0E-D9FC-4E88-A
+                   802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 12597
+LevelDisplayName : 信息
+Message          : “ThemePack-Win11-26H2”网络适配器 (D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524
+                   C7F)已连接到虚拟网络。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 12148
+LevelDisplayName : 信息
+Message          : “ThemePack-Win11-26H2”:  (339B70D6-6CFB-45A3-B322-38598307D4E0)已成功启动。(虚拟机 ID D76A7D0E-D9FC-4E88-A802
+                   -5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:36:52
+Id               : 3086
+LevelDisplayName : 信息
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [runtime]：  Completed VirtualMachine::InitializeInternal
+
+TimeCreated      : 2026/12/26 15:36:52
+Id               : 3086
+LevelDisplayName : 信息
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [configuration]：  Completed VirtualMachine::InitializeInternal
+
+TimeCreated      : 2026/12/26 15:36:52
+Id               : 18609
+LevelDisplayName : 信息
+Message          : 已成功初始化'ThemePack-Win11-26H2'属性。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328) 
+                   来宾处理器功能： 0x3E1FFBCFE7F7859F, 0xD59800E177383
+                   来宾 xsave 功能： 0x7C058381F
+                   分区创建标志： 0x80000000000
+                   非体系结构核心共享： 1
+                   缓存行刷新大小： 8
+                   地址位宽度： 46
+                   物理地址宽度： 46
+
+
+
+
+
+
+TimeCreated      : 2026/12/26 15:43:02
+Id               : 15030
+LevelDisplayName : 错误
+Message          : “ThemePack-Win11-26H2”无法修改设置。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:02
+Id               : 12802
+LevelDisplayName : 错误
+Message          : 初始化虚拟 TPM 后，无法修改安全启动模板 ID 属性。
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 12514
+LevelDisplayName : 信息
+Message          : 已找到一个用于服务器身份验证的证书。现在可以对虚拟机进行远程访问。
+
+TimeCreated      : 2026/12/26 15:16:21
+Id               : 16010
+LevelDisplayName : 错误
+Message          : 操作失败。
+
+TimeCreated      : 2026/12/26 15:16:21
+Id               : 19706
+LevelDisplayName : 错误
+Message          : 在未配置有效密钥保护程序的情况下，无法修改虚拟机“ThemePack-Win11-26H2”的选定安全设置。请配置有效的密钥保护程序，然后重试。(虚拟机 ID D76A7D0E-D9FC-4E88-A
+                   802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:16:21
+Id               : 12514
+LevelDisplayName : 信息
+Message          : 已找到一个用于服务器身份验证的证书。现在可以对虚拟机进行远程访问。
+
+TimeCreated      : 2026/12/26 15:16:18
+Id               : 13002
+LevelDisplayName : 信息
+Message          : 已创建新虚拟机“ThemePack-Win11-26H2”。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:16:18
+Id               : 36000
+LevelDisplayName : 信息
+Message          : 'ThemePack-Win11-26H2' runtime 存储库已记录性能摘要 (虚拟机 ID {d76a7d0e-d9fc-4e88-a802-5f2445a2c328}) [Completed
+                    WmiMsvmVirtualSystemManagementService::DefineVirtualSystemInternal]：  
+
+TimeCreated      : 2026/12/26 15:16:18
+Id               : 36000
+LevelDisplayName : 信息
+Message          : 'ThemePack-Win11-26H2' configuration 存储库已记录性能摘要 (虚拟机 ID {d76a7d0e-d9fc-4e88-a802-5f2445a2c328}) [Com
+                   pleted WmiMsvmVirtualSystemManagementService::DefineVirtualSystemInternal]：  
+
+TimeCreated      : 2026/12/26 15:16:18
+Id               : 18304
+LevelDisplayName : 信息
+Message          : 虚拟机“ThemePack-Win11-26H2”已实现。(VMID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)。
+
+TimeCreated      : 2026/12/26 15:16:18
+Id               : 33458
+LevelDisplayName : 信息
+Message          : 复制运行状况限制: 
+                   SupressDeltaReplicationCycleMissWarningAfterIrInHours: 24
+                   DelayInLastAppConsistentRecoveryPointCyclesWarning: 2
+                   NoProgressInIrOrResyncWarningThresholdInMinutes: 30
+                   NoProgressInIrOrResyncCriticalThresholdInMinutes: 60
+
+TimeCreated      : 2026/12/26 15:16:18
+Id               : 33456
+LevelDisplayName : 信息
+Message          : 复制运行状况限制: 
+                   ReplicationHealthWarningCycleFactor: 4
+                   ReplicationHealthCriticalCycleFactor: 8
+                   ReplicationWarning15MinsIntervalThresholdInSeconds: 3600
+                   ReplicationCritical15MinsIntervalThresholdInSeconds: 7200
+
+TimeCreated      : 2026/12/26 15:16:18
+Id               : 33454
+LevelDisplayName : 信息
+Message          : 复制运行状况限制: 
+                   ReplicationHealthWarningCycleFactor: 6
+                   ReplicationHealthCriticalCycleFactor: 12
+                   ReplicationWarning5MinsIntervalThresholdInSeconds: 1800
+                   ReplicationCritical5MinsIntervalThresholdInSeconds: 3600
+
+TimeCreated      : 2026/12/26 15:16:18
+Id               : 33452
+LevelDisplayName : 信息
+Message          : 复制运行状况限制: 
+                   ReplicationHealthWarningCycleFactor: 10
+                   ReplicationHealthCriticalCycleFactor: 20
+                   ReplicationWarning30SecIntervalThresholdInSeconds: 300
+                   ReplicationCritical30SecIntervalThresholdInSeconds: 600
+
+
+
+

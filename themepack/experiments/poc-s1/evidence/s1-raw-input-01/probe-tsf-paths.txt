@@ -1,0 +1,28 @@
+﻿C:\Program Files\Rime\weasel-0.18.0\weaselx64.dll size=1091072 sha=6EA4B089285EA567 ver=
+C:\Program Files\Rime\weasel-0.18.0\weasel.dll size=935424 sha=4AB57A84D3A8CD1C ver=
+C:\Windows\System32\weasel.dll size=1076736 sha=E7469CF6B2E1E477 ver=
+C:\Windows\SysWOW64\weasel.dll size=935424 sha=4AB57A84D3A8CD1C ver=
+C:\Windows\System32\weaselx64.dll MISSING
+--- registry 64
+
+
+(default) : C:\Windows\system32\weasel.dll
+
+
+
+--- registry 32
+
+
+(default) : C:\Windows\SysWow64\weasel.dll
+
+
+
+--- installed file hashes now
+
+Hash                                                             Path                                                      
+----                                                             ----                                                      
+6EA4B089285EA567F376E6C336D5B5813BA32734A51308188BD0DA17943574D4 C:\Program Files\Rime\weasel-0.18.0\weaselx64.dll         
+E7469CF6B2E1E47755F41EDF8C0C3C5A3E9F68FF4D7D019BD24024E3BA8A67BE C:\Program Files\Rime\weasel-0.18.0\weaselx64.official.dll
+
+
+

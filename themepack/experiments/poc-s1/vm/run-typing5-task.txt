@@ -1,0 +1,48 @@
+﻿2026-12-27T04:26:51.5446075+08:00 session=1
+2026-12-27T04:26:52.9221349+08:00 form focused foreground=ThemePack S1 Typing Host
+2026-12-27T04:26:52.9221349+08:00 switcher open foreground=ThemePack S1 Typing Host
+2026-12-27T04:26:53.0100672+08:00 shot 01-switcher.png ok
+2026-12-27T04:26:54.2957652+08:00 after choose weasel foreground=Program Manager
+2026-12-27T04:26:54.3779364+08:00 shot 02-after-choose.png ok
+2026-12-27T04:26:55.3483788+08:00 form refocused foreground=ThemePack S1 Typing Host
+2026-12-27T04:26:55.4290869+08:00 shot 03-form-weasel.png ok
+2026-12-27T04:26:57.3897723+08:00 after typing edit=[nihao] foreground=ThemePack S1 Typing Host
+2026-12-27T04:26:57.4536741+08:00 shot 04-candidate.png ok
+2026-12-27T04:26:58.7053429+08:00 after space edit=[nihao ]
+2026-12-27T04:26:58.7721733+08:00 shot 05-after-space.png ok
+
+
+
+Name           : 01-switcher.png
+Length         : 1806843
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : c1d14c04-869b-4b72-9826-bd648f2ccc6e
+
+Name           : 02-after-choose.png
+Length         : 1802510
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : c1d14c04-869b-4b72-9826-bd648f2ccc6e
+
+Name           : 03-form-weasel.png
+Length         : 1806855
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : c1d14c04-869b-4b72-9826-bd648f2ccc6e
+
+Name           : 04-candidate.png
+Length         : 1807182
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : c1d14c04-869b-4b72-9826-bd648f2ccc6e
+
+Name           : 05-after-space.png
+Length         : 1807198
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : c1d14c04-869b-4b72-9826-bd648f2ccc6e
+
+Name           : typing-log.txt
+Length         : 849
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : c1d14c04-869b-4b72-9826-bd648f2ccc6e
+
+
+
+

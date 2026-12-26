@@ -1,0 +1,8 @@
+﻿
+
+SecureBoot         : Off
+SecureBootTemplate : MicrosoftWindows
+
+
+
+

@@ -1,0 +1,10 @@
+{
+  "surface": "wallpaper",
+  "generation": "sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213",
+  "routeId": "fake",
+  "configDigest": "sha256:9384440334e672aed249e84fe6b459ce8ad26e0b0b21265255614984baaf612f",
+  "themeId": "dev.themepack.s0.lumen",
+  "themeVersion": "1.0.0",
+  "writtenBy": "fake-worker",
+  "writtenAt": "2026-12-26T19:05:31.620Z"
+}

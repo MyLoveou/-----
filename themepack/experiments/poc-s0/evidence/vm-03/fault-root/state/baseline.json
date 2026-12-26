@@ -1,0 +1,29 @@
+{
+  "baselineFormatVersion": 1,
+  "kind": "baseline",
+  "baselineId": "bl-01MASVWX90A5K6HQFC01MF852N",
+  "userSidHash": "sha256:07f42bfa0af8d660d9d5569ab718f59358ce1699cfc1474b5647cc67ebda5925",
+  "capturedAt": "2026-12-26T19:05:33.216Z",
+  "captureComplete": true,
+  "source": "first-takeover",
+  "externalSnapshots": [
+    {
+      "surface": "wallpaper",
+      "providerId": "fake.wallpaper",
+      "kind": "fake-external",
+      "snapshotRef": "state/snapshots/baseline/wallpaper.json",
+      "digest": "sha256:538d7a269a91ce5d71d14df42747ef1dc320e80f8fd7bcfe66ba0825ec5ab7fe",
+      "capturedAt": "2026-12-26T19:05:33.212Z"
+    },
+    {
+      "surface": "widgets",
+      "providerId": "fake.widgets",
+      "kind": "fake-external",
+      "snapshotRef": "state/snapshots/baseline/widgets.json",
+      "digest": "sha256:d9b7151e07c9575ea597be25f88a9f92d0d8673d17b954b5115200abb326bb00",
+      "capturedAt": "2026-12-26T19:05:33.216Z"
+    }
+  ],
+  "externalDigest": "sha256:4e177fa3473ae9fa34c01b7d53a6b994484a0e28134dd032ff1b015c1e1b07fe",
+  "gaps": []
+}

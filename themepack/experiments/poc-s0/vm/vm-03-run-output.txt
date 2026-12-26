@@ -1,0 +1,35 @@
+﻿  姝ｅ湪纭畾瑕佽繕鍘熺殑椤圭洰鈥?
+  鎵€鏈夐」鐩潎鏄渶鏂扮殑锛屾棤娉曡繕鍘熴€?
+  ThemePack.Core -> C:\ThemePack\themepack\src\ThemePack.Core\bin\Debug\net10.0\ThemePack.Core.dll
+  ThemePack.FakeWorker -> C:\ThemePack\themepack\src\ThemePack.FakeWorker\bin\Debug\net10.0-windows\ThemePack.FakeWorker.dll
+  ThemePack.Supervisor -> C:\ThemePack\themepack\src\ThemePack.Supervisor\bin\Debug\net10.0-windows\ThemePack.Supervisor.dll
+  ThemePack.S0Harness -> C:\ThemePack\themepack\src\ThemePack.S0Harness\bin\Debug\net10.0-windows\ThemePack.S0Harness.dll
+  ThemePack.S0.Tests -> C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll
+
+宸叉垚鍔熺敓鎴愩€?
+    0 涓鍛?
+    0 涓敊璇?
+
+宸茬敤鏃堕棿 00:00:02.14
+C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll (.NETCoreApp,Version=v10.0)鐨勬祴璇曡繍琛?
+鎬诲叡 1 涓祴璇曟枃浠朵笌鎸囧畾妯″紡鐩稿尮閰嶃€?
+缁撴灉鏂囦欢: C:\ThemePack\evidence\vm-03\test-results\s0-tests.trx
+
+宸查€氳繃! - 澶辫触:     0锛岄€氳繃:    26锛屽凡璺宠繃:     0锛屾€昏:    26锛屾寔缁椂闂? 10 s - ThemePack.S0.Tests.dll (net10.0)
+S0 harness: 38/38 checks passed; evidence: C:\ThemePack\evidence\vm-03
+S0 run: build OK; tests exit=0; harness exit=0; evidence=C:\ThemePack\evidence\vm-03
+
+
+exitCode       : 0
+evidence       : C:\ThemePack\evidence\vm-03
+consoleLog     : C:\ThemePack\evidence\vm-run-console.txt
+computer       : THEMEPACKLAB
+user           : THEMEPACKLAB\labadmin
+build          : 26300.9457
+time           : 2026-12-27T03:05:35.1387740+08:00
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : b5a0a1ce-8d6b-4fe6-8bbc-77f73b3631ca
+
+
+
+

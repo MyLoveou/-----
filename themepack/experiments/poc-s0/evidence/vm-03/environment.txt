@@ -1,0 +1,8 @@
+runAt=2026-12-27T03:05:14.1678159+08:00
+runContext=vm
+os=Microsoft Windows NT 10.0.26300.0
+build=26300.9457
+machine=THEMEPACKLAB
+dotnet=10.0.405
+sdkPinned=10.0.405
+note=Hyper-V guest run; M0 S0 partial prototype only; NOT full M0/G1 evidence.

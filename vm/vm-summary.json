@@ -1,0 +1,30 @@
+﻿{
+    "recordedAt":  "2026-12-26T16:05:56.3726837+08:00",
+    "vmName":  "ThemePack-Win11-26H2",
+    "state":  "Running",
+    "generation":  2,
+    "processors":  4,
+    "memoryGB":  8,
+    "dynamicMemory":  false,
+    "secureBoot":  "On",
+    "secureBootTemplate":  "MicrosoftWindows",
+    "tpmEnabled":  true,
+    "switch":  "Default Switch",
+    "ipAddresses":  [
+                        "172.31.174.196",
+                        "fe80::d716:2f24:28f4:6a09"
+                    ],
+    "dvds":  [
+
+             ],
+    "vhdx":  "D:\\VMs\\ThemePackLab\\Disks\\ThemePack-Win11-26H2_3FEBF7BD-4665-4BED-9BB7-D8902A78242B.avhdx",
+    "automaticCheckpoints":  false,
+    "checkpoints":  [
+                        {
+                            "name":  "clean",
+                            "type":  "Standard",
+                            "created":  "2026-12-26T16:01:48.1436060+08:00"
+                        }
+                    ],
+    "notes":  "ThemePack Windows 11 clean test lab. Never run shell-modification tests on the host. Use checkpoints; clean baseline is the first checkpoint."
+}

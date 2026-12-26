@@ -1,0 +1,4 @@
+sampledAt,name,pid,surface,generation,kind,cpuTotalMs,workingSetBytes,privateBytes,handles,threads
+2026-12-26T19:05:02.028Z,supervisor,25124,,,supervisor,1406.25,67727360,30564352,327,18
+2026-12-26T19:05:02.033Z,worker,17804,wallpaper,sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0,after-firstframe-fault,140.625,37502976,10919936,266,15
+2026-12-26T19:05:02.036Z,worker,5884,widgets,sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0,after-firstframe-fault,125,37376000,10776576,269,16

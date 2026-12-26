@@ -1,0 +1,13 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  ThemePack.Core -> D:\Project\灵感项目\桌面主题包\themepack\src\ThemePack.Core\bin\Debug\net10.0\ThemePack.Core.dll
+  ThemePack.Supervisor -> D:\Project\灵感项目\桌面主题包\themepack\src\ThemePack.Supervisor\bin\Debug\net10.0-windows\ThemePack.Supervisor.dll
+  ThemePack.FakeWorker -> D:\Project\灵感项目\桌面主题包\themepack\src\ThemePack.FakeWorker\bin\Debug\net10.0-windows\ThemePack.FakeWorker.dll
+  ThemePack.S0.Tests -> D:\Project\灵感项目\桌面主题包\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll
+  ThemePack.S0Harness -> D:\Project\灵感项目\桌面主题包\themepack\src\ThemePack.S0Harness\bin\Debug\net10.0-windows\ThemePack.S0Harness.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.92

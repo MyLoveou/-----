@@ -1,0 +1,50 @@
+﻿成功: 成功创建计划任务 "TP-S1-Typing3"。
+成功: 尝试运行 "TP-S1-Typing3"。
+--- typing log
+2026-12-27T04:23:06.8525875+08:00 user=THEMEPACKLAB\labadmin session=1
+2026-12-27T04:23:08.6662866+08:00 form hwnd=66420 foreground=新通知
+2026-12-27T04:23:08.7302000+08:00 shot 01-form-before.png ok
+2026-12-27T04:23:10.0364903+08:00 after winspace foreground=新通知
+2026-12-27T04:23:10.0841132+08:00 shot 02-winspace.png ok
+2026-12-27T04:23:11.3917993+08:00 after enter foreground=新通知
+2026-12-27T04:23:11.4396379+08:00 shot 03-after-enter.png ok
+2026-12-27T04:23:13.1300341+08:00 after typing edit=[] foreground=新通知
+2026-12-27T04:23:13.1939506+08:00 shot 04-candidate.png ok
+2026-12-27T04:23:14.2466160+08:00 after space edit=[]
+2026-12-27T04:23:14.3035720+08:00 shot 05-after-space.png ok
+
+
+
+Name           : 01-form-before.png
+Length         : 43119
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : cdbcc947-15ad-4efd-b211-8d233baf4675
+
+Name           : 02-winspace.png
+Length         : 43082
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : cdbcc947-15ad-4efd-b211-8d233baf4675
+
+Name           : 03-after-enter.png
+Length         : 45210
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : cdbcc947-15ad-4efd-b211-8d233baf4675
+
+Name           : 04-candidate.png
+Length         : 45238
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : cdbcc947-15ad-4efd-b211-8d233baf4675
+
+Name           : 05-after-space.png
+Length         : 104357
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : cdbcc947-15ad-4efd-b211-8d233baf4675
+
+Name           : typing-log.txt
+Length         : 723
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : cdbcc947-15ad-4efd-b211-8d233baf4675
+
+
+
+

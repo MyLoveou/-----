@@ -1,0 +1,26 @@
+﻿
+Name            Id SessionId MainWindowTitle MainWindowHandle Path                                                                                                     
+----            -- --------- --------------- ---------------- ----                                                                                                     
+Notepad       7292         1                                0 C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2605.34.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+Notepad      11068         1                                0 C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2605.34.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+WeaselServer   900         0                                0 C:\Program Files\Rime\weasel-0.18.0\WeaselServer.exe                                                     
+
+
+--- notepad exe
+
+
+FullName       : C:\Windows\System32\notepad.exe
+Length         : 360448
+LinkType       : HardLink
+Target         : {C:\Windows\notepad.exe, C:\Windows\WinSxS\amd64_microsoft-windows-notepad_31bf3856ad364e35_10.0.26100.9278_none_0af8678a1ff0a8d5\notepad.exe}
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 2ddbb3c7-8446-47d5-98e3-e25d292d24cf
+
+--- appdata local
+Name           : notepad.exe
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 2ddbb3c7-8446-47d5-98e3-e25d292d24cf
+
+
+
+

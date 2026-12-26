@@ -1,0 +1,27 @@
+{
+  "opFormatVersion": 1,
+  "opId": "op-01MASVVW6QA8BJCGFXS6RVM7DM",
+  "kind": "profile.apply",
+  "state": "Verifying",
+  "sessionId": "1",
+  "correlationId": "op-01MASVVW6QA8BJCGFXS6RVM7DM",
+  "trigger": "client",
+  "expectedRevision": 2,
+  "targets": [
+    "wallpaper"
+  ],
+  "requested": {
+    "profileId": "default",
+    "expectedRevision": 2,
+    "changes": [
+      {
+        "optionId": "wallpaper.playback-rate",
+        "value": 1.25
+      }
+    ]
+  },
+  "preSnapshotRef": "state/ops/op-01MASVVW6QA8BJCGFXS6RVM7DM.pre.json",
+  "createdAt": "2026-12-26T19:04:59.358Z",
+  "updatedAt": "2026-12-26T19:04:59.415Z",
+  "recovered": false
+}

@@ -1,0 +1,33 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261226155930
+用户名: DESKTOP-6E6TFQ9\cwt
+RunAs 用户: DESKTOP-6E6TFQ9\cwt
+配置名称: 
+计算机: DESKTOP-6E6TFQ9 (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File D:\Project\灵感项目\桌面主题包\vm\52-set-static-memory.ps1
+进程 ID: 30016
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Shutting down guest cleanly (state=Running)...
+Setting static 8GB memory (dynamic memory off)...
+Setting virtual display to 1920x1080...
+Restarted VM at 2026-12-26T16:00:15.1791520+08:00
+
+
+DynamicMemoryEnabled : False
+Startup              : 8589934592
+Minimum              : 536870912
+Maximum              : 1099511627776
+PS Direct is up; guest visible mem KB=8387476
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261226160026
+**********************

@@ -1,0 +1,27 @@
+{
+  "packFormatVersion": "1",
+  "themeId": "dev.themepack.s0.aurora",
+  "themeVersion": "1.0.0",
+  "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+  "presetId": "dark",
+  "surfaces": [
+    {
+      "surface": "wallpaper",
+      "routeId": "fake",
+      "providerId": "fake.wallpaper",
+      "providerVersion": "0.1.0",
+      "required": true
+    },
+    {
+      "surface": "widgets",
+      "routeId": "fake",
+      "providerId": "fake.widgets",
+      "providerVersion": "0.1.0",
+      "required": true
+    }
+  ],
+  "build": {
+    "compiler": "s0-fake-catalog",
+    "note": "M0 S0 prototype only; not produced by themec"
+  }
+}

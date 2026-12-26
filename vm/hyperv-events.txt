@@ -1,0 +1,642 @@
+﻿
+LogName                                          RecordCount
+-------                                          -----------
+Microsoft-Windows-Hyper-V-Worker-Admin                  1372
+Microsoft-Windows-Hyper-V-VmSwitch-Operational         52967
+Microsoft-Windows-Hyper-V-VMMS-Operational              1567
+Microsoft-Windows-Hyper-V-VMMS-Admin                     496
+Microsoft-Windows-Hyper-V-StorageVSP-Admin                36
+Microsoft-Windows-Hyper-V-Hypervisor-Operational        1161
+Microsoft-Windows-Hyper-V-Hypervisor-Admin               155
+Microsoft-Windows-Hyper-V-Compute-Operational           2722
+Microsoft-Windows-Hyper-V-Compute-Admin                   40
+
+
+
+
+
+TimeCreated      : 2026/12/26 15:44:09
+Id               : 285
+LevelDisplayName : 警告
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : V-Switch 操作 IOCTL_ENUM_SWITCH_COUNT_EX (2241620)完成的时间过长。操作类型: IOCTL。执行时间 0 毫秒。排队时间 0 毫秒。预期执行时间小于 0 毫
+                   秒。   。   。   
+
+TimeCreated      : 2026/12/26 15:43:44
+Id               : 16641
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Hypervisor
+Message          : Hyper-V 已成功41). (分区创建新分区
+
+TimeCreated      : 2026/12/26 15:43:21
+Id               : 18603
+LevelDisplayName : 警告
+ProviderName     : Microsoft-Windows-Hyper-V-Chipset
+Message          : “ThemePack-Win11-26H2”无法启动操作系统。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (已连接 Nic) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0C
+                   EBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on 
+                   switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: 已连接 Nic, Sta
+                   tus: STATUS_SUCCESS
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 0
+LevelDisplayName : 5
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Vmbus Channel Callback Operation End
+                   
+                   ChannelOperation: Channel Resume Completed.,
+                   ChannelIndex: 0,
+                   VM Running State: 2,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch,
+                   delta (100 ns): 57
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (已连接 Nic) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0C
+                   EBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on 
+                   switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: 已连接 Nic, Sta
+                   tus: {驱动器未就绪}
+                   驱动器未就绪；可能未关闭驱动器门。请检查驱动器 %hs 并确定已插入磁盘且驱动器门已关闭。
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 0
+LevelDisplayName : 5
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Vmbus Channel Callback Operation Begin
+                   
+                   ChannelOperation: Started Resuming the Channel,
+                   ChannelIndex: 0,
+                   VM Running State: 2,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 0
+LevelDisplayName : 5
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Vmbus Channel Callback Operation End
+                   
+                   ChannelOperation: Channel Pause completed,
+                   ChannelIndex: 0,
+                   VM Running State: 2,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch,
+                   delta (100 ns): 39
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 0
+LevelDisplayName : 5
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Vmbus Channel Callback Operation Begin
+                   
+                   ChannelOperation: Started Pausing the Channel,
+                   ChannelIndex: 0,
+                   VM Running State: 2,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (卸载更改) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD
+                   5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on swi
+                   tch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: 卸载更改, Status: S
+                   TATUS_SUCCESS
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (禁用 IPSEC) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0
+                   CEBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on
+                    switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: 禁用 IPSEC, S
+                   tatus: STATUS_SUCCESS
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (已连接 Nic) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0C
+                   EBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on 
+                   switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: 已连接 Nic, Sta
+                   tus: STATUS_SUCCESS
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (Nic 已断开) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0C
+                   EBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on 
+                   switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: Nic 已断开, Sta
+                   tus: STATUS_SUCCESS
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 0
+LevelDisplayName : 5
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Vmbus Channel Callback Operation End
+                   
+                   ChannelOperation: Channel Resume Completed.,
+                   ChannelIndex: 0,
+                   VM Running State: 2,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch,
+                   delta (100 ns): 130
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (已连接 Nic) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0C
+                   EBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on 
+                   switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: 已连接 Nic, Sta
+                   tus: {驱动器未就绪}
+                   驱动器未就绪；可能未关闭驱动器门。请检查驱动器 %hs 并确定已插入磁盘且驱动器门已关闭。
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (Nic 已断开) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0C
+                   EBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on 
+                   switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: Nic 已断开, Sta
+                   tus: {驱动器未就绪}
+                   驱动器未就绪；可能未关闭驱动器门。请检查驱动器 %hs 并确定已插入磁盘且驱动器门已关闭。
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 0
+LevelDisplayName : 5
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Vmbus Channel Callback Operation Begin
+                   
+                   ChannelOperation: Started Resuming the Channel,
+                   ChannelIndex: 0,
+                   VM Running State: 2,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 3086
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [runtime]：  Finished starting the VM's VMWP
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 3086
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [configuration]：  Finished starting the VM's VMWP
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 18500
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : “ThemePack-Win11-26H2”成功启动。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 0
+LevelDisplayName : 4
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Guest vDev Operation End
+                   
+                   VmOperation: Completed Resume,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch,
+                   delta (100 ns): 63
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 0
+LevelDisplayName : 4
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Guest vDev Operation End
+                   
+                   VmOperation: Vmbus start completed,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch,
+                   delta (100 ns): 22
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 0
+LevelDisplayName : 4
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Guest vDev Operation Begin
+                   
+                   VmOperation: Vmbus start initiated,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 0
+LevelDisplayName : 4
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Guest vDev Operation Begin
+                   
+                   VmOperation: Started Resume,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 12582
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-SynthNic
+Message          : “ThemePack-Win11-26H2”网络适配器 (3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F)已成功启动。(虚拟机 ID D76A7D0E-D9FC-4E88-A
+                   802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 12597
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-SynthNic
+Message          : “ThemePack-Win11-26H2”网络适配器 (D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524
+                   C7F)已连接到虚拟网络。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (禁用 IPSEC) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0
+                   CEBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on
+                    switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: 禁用 IPSEC, S
+                   tatus: {驱动器未就绪}
+                   驱动器未就绪；可能未关闭驱动器门。请检查驱动器 %hs 并确定已插入磁盘且驱动器门已关闭。
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (卸载更改) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD
+                   5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on swi
+                   tch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: 卸载更改, Status: {
+                   驱动器未就绪}
+                   驱动器未就绪；可能未关闭驱动器门。请检查驱动器 %hs 并确定已插入磁盘且驱动器门已关闭。
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (已连接 Nic) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0C
+                   EBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on 
+                   switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: 已连接 Nic, Sta
+                   tus: {驱动器未就绪}
+                   驱动器未就绪；可能未关闭驱动器门。请检查驱动器 %hs 并确定已插入磁盘且驱动器门已关闭。
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (Nic 已断开) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0C
+                   EBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on 
+                   switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: Nic 已断开, Sta
+                   tus: {驱动器未就绪}
+                   驱动器未就绪；可能未关闭驱动器门。请检查驱动器 %hs 并确定已插入磁盘且驱动器门已关闭。
+
+TimeCreated      : 2026/12/26 15:43:17
+Id               : 12148
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-SynthStor
+Message          : “ThemePack-Win11-26H2”:  (339B70D6-6CFB-45A3-B322-38598307D4E0)已成功启动。(虚拟机 ID D76A7D0E-D9FC-4E88-A802
+                   -5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:16
+Id               : 2008
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Compute
+Message          : [D76A7D0E-D9FC-4E88-A802-5F2445A2C328] 查询计算系统通知，结果 0x00000000，通知 5/0x00000000
+
+TimeCreated      : 2026/12/26 15:43:16
+Id               : 2000
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Compute
+Message          : [D76A7D0E-D9FC-4E88-A802-5F2445A2C328] 创建计算系统，结果 0xC0370103
+
+TimeCreated      : 2026/12/26 15:43:16
+Id               : 2009
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Compute
+Message          : [D76A7D0E-D9FC-4E88-A802-5F2445A2C328] 将系统通知排队: 5/0x00000000
+
+TimeCreated      : 2026/12/26 15:43:16
+Id               : 3086
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [runtime]：  Completed VirtualMachine::InitializeInternal
+
+TimeCreated      : 2026/12/26 15:43:16
+Id               : 3086
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [configuration]：  Completed VirtualMachine::InitializeInternal
+
+TimeCreated      : 2026/12/26 15:43:16
+Id               : 18609
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : 已成功初始化'ThemePack-Win11-26H2'属性。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328) 
+                   来宾处理器功能： 0x3E1FFBCFE7F7859F, 0xD59800E177383
+                   来宾 xsave 功能： 0x7C058381F
+                   分区创建标志： 0x80000000000
+                   非体系结构核心共享： 1
+                   缓存行刷新大小： 8
+                   地址位宽度： 46
+                   物理地址宽度： 46
+
+TimeCreated      : 2026/12/26 15:43:16
+Id               : 2014
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Compute
+Message          : [D76A7D0E-D9FC-4E88-A802-5F2445A2C328] 创建虚拟机
+
+TimeCreated      : 2026/12/26 15:43:14
+Id               : 16642
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Hypervisor
+Message          : Hyper-V 已成功删除分区(分区 40).
+
+TimeCreated      : 2026/12/26 15:43:02
+Id               : 15030
+LevelDisplayName : 错误
+ProviderName     : Microsoft-Windows-Hyper-V-VMMS
+Message          : “ThemePack-Win11-26H2”无法修改设置。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:02
+Id               : 12802
+LevelDisplayName : 错误
+ProviderName     : Microsoft-Windows-Hyper-V-VMMS
+Message          : 初始化虚拟 TPM 后，无法修改安全启动模板 ID 属性。
+
+TimeCreated      : 2026/12/26 15:43:01
+Id               : 2009
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Compute
+Message          : [D76A7D0E-D9FC-4E88-A802-5F2445A2C328] 将系统通知排队: 1/0x00000000
+
+TimeCreated      : 2026/12/26 15:43:01
+Id               : 18502
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : 无法关闭“ThemePack-Win11-26H2”。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:43:01
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (Nic 已断开) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0C
+                   EBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on 
+                   switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: Nic 已断开, Sta
+                   tus: {驱动器未就绪}
+                   驱动器未就绪；可能未关闭驱动器门。请检查驱动器 %hs 并确定已插入磁盘且驱动器门已关闭。
+
+TimeCreated      : 2026/12/26 15:43:01
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (Nic 已断开) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0C
+                   EBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on 
+                   switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: Nic 已断开, Sta
+                   tus: {驱动器未就绪}
+                   驱动器未就绪；可能未关闭驱动器门。请检查驱动器 %hs 并确定已插入磁盘且驱动器门已关闭。
+
+TimeCreated      : 2026/12/26 15:43:01
+Id               : 220
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Status change (禁用 IPSEC) sent to Nic D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0
+                   CEBD5524C7F (Friendly Name: 网络适配器) on port 1A33B8E4-7F30-45A4-BD31-C80743ECD239 (Friendly Name: ) on
+                    switch C08CB7B8-9B3C-408E-8E30-5E16A3AEB444 (Friendly Name: Default Switch). NicStatus: 禁用 IPSEC, S
+                   tatus: {驱动器未就绪}
+                   驱动器未就绪；可能未关闭驱动器门。请检查驱动器 %hs 并确定已插入磁盘且驱动器门已关闭。
+
+TimeCreated      : 2026/12/26 15:43:01
+Id               : 0
+LevelDisplayName : 4
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Guest vDev Operation End
+                   
+                   VmOperation: Completed Pause,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch,
+                   delta (100 ns): 646
+
+TimeCreated      : 2026/12/26 15:43:01
+Id               : 0
+LevelDisplayName : 4
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Guest vDev Operation End
+                   
+                   VmOperation: Vmbus pause completed,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch,
+                   delta (100 ns): 591
+
+TimeCreated      : 2026/12/26 15:43:01
+Id               : 0
+LevelDisplayName : 5
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Vmbus Channel Callback Operation End
+                   
+                   ChannelOperation: Channel Pause completed,
+                   ChannelIndex: 0,
+                   VM Running State: 4,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch,
+                   delta (100 ns): 34
+
+TimeCreated      : 2026/12/26 15:43:01
+Id               : 0
+LevelDisplayName : 5
+ProviderName     : Microsoft-Windows-Hyper-V-VmSwitch
+Message          : Vmbus Channel Callback Operation Begin
+                   
+                   ChannelOperation: Started Pausing the Channel,
+                   ChannelIndex: 0,
+                   VM Running State: 4,
+                   vmName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328,
+                   vmFriendlyName: ThemePack-Win11-26H2,
+                   nicName: D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F,
+                   nicFriendlyName: 网络适配器,
+                   switchName: C08CB7B8-9B3C-408E-8E30-5E16A3AEB444,
+                   switchFriendlyName: Default Switch
+
+TimeCreated      : 2026/12/26 15:37:14
+Id               : 16641
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Hypervisor
+Message          : Hyper-V 已成功40). (分区创建新分区
+
+TimeCreated      : 2026/12/26 15:37:00
+Id               : 18603
+LevelDisplayName : 警告
+ProviderName     : Microsoft-Windows-Hyper-V-Chipset
+Message          : “ThemePack-Win11-26H2”无法启动操作系统。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 3086
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [runtime]：  Finished starting the VM's VMWP
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 3086
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [configuration]：  Finished starting the VM's VMWP
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 18500
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : “ThemePack-Win11-26H2”成功启动。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 12514
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-VMMS
+Message          : 已找到一个用于服务器身份验证的证书。现在可以对虚拟机进行远程访问。
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 12582
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-SynthNic
+Message          : “ThemePack-Win11-26H2”网络适配器 (3E6D4FCD-B361-4CAE-BD68-0CEBD5524C7F)已成功启动。(虚拟机 ID D76A7D0E-D9FC-4E88-A
+                   802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 12597
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-SynthNic
+Message          : “ThemePack-Win11-26H2”网络适配器 (D76A7D0E-D9FC-4E88-A802-5F2445A2C328--3E6D4FCD-B361-4CAE-BD68-0CEBD5524
+                   C7F)已连接到虚拟网络。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:36:56
+Id               : 12148
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-SynthStor
+Message          : “ThemePack-Win11-26H2”:  (339B70D6-6CFB-45A3-B322-38598307D4E0)已成功启动。(虚拟机 ID D76A7D0E-D9FC-4E88-A802
+                   -5F2445A2C328)
+
+TimeCreated      : 2026/12/26 15:36:52
+Id               : 2008
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Compute
+Message          : [D76A7D0E-D9FC-4E88-A802-5F2445A2C328] 查询计算系统通知，结果 0x00000000，通知 5/0x00000000
+
+TimeCreated      : 2026/12/26 15:36:52
+Id               : 2000
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Compute
+Message          : [D76A7D0E-D9FC-4E88-A802-5F2445A2C328] 创建计算系统，结果 0xC0370103
+
+TimeCreated      : 2026/12/26 15:36:52
+Id               : 2009
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Compute
+Message          : [D76A7D0E-D9FC-4E88-A802-5F2445A2C328] 将系统通知排队: 5/0x00000000
+
+TimeCreated      : 2026/12/26 15:36:52
+Id               : 3086
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [runtime]：  Completed VirtualMachine::InitializeInternal
+
+TimeCreated      : 2026/12/26 15:36:52
+Id               : 3086
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : 'ThemePack-Win11-26H2' -D9FC-4E88-A802-5F2445A2C328 存储库已记录性能摘要 (虚拟机 ID {00370044-0036-0041-3700-4400
+                   30004500}) [configuration]：  Completed VirtualMachine::InitializeInternal
+
+TimeCreated      : 2026/12/26 15:36:52
+Id               : 18609
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Worker
+Message          : 已成功初始化'ThemePack-Win11-26H2'属性。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328) 
+                   来宾处理器功能： 0x3E1FFBCFE7F7859F, 0xD59800E177383
+                   来宾 xsave 功能： 0x7C058381F
+                   分区创建标志： 0x80000000000
+                   非体系结构核心共享： 1
+                   缓存行刷新大小： 8
+                   地址位宽度： 46
+                   物理地址宽度： 46
+
+TimeCreated      : 2026/12/26 15:36:51
+Id               : 2504
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Compute
+Message          : 动态内存平衡器计时器已启动。
+
+TimeCreated      : 2026/12/26 15:36:51
+Id               : 2014
+LevelDisplayName : 信息
+ProviderName     : Microsoft-Windows-Hyper-V-Compute
+Message          : [D76A7D0E-D9FC-4E88-A802-5F2445A2C328] 创建虚拟机
+
+
+
+

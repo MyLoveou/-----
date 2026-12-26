@@ -1,0 +1,29 @@
+{
+  "baselineFormatVersion": 1,
+  "kind": "baseline",
+  "baselineId": "bl-01JAF3K8Z6Q2R7T9V1W2X3Y4ZG",
+  "userSidHash": "sha256:1a452e58a0cf3007cd9ea12b1795913e364a5a7d8fe7d017ba592479df9547b6",
+  "capturedAt": "2026-12-21T08:00:00.000Z",
+  "captureComplete": false,
+  "source": "first-takeover",
+  "externalSnapshots": [
+    {
+      "surface": "wallpaper",
+      "providerId": "wallpaper.native",
+      "kind": "wallpaper-native-snapshot",
+      "snapshotRef": "snapshots/20261221T080000Z/wallpaper-primary",
+      "digest": "sha256:177e4757a3b91b348c6102284d08373274df03755c39f825abb3fb117b6109d1",
+      "displayId": "primary",
+      "capturedAt": "2026-12-21T08:00:00.000Z"
+    }
+  ],
+  "externalDigest": null,
+  "gaps": [
+    {
+      "surface": "input",
+      "providerId": "input.weasel",
+      "code": "E_CAP_UNAVAILABLE",
+      "detail": "input.weasel 组件未安装，无法在首次接管前捕获受管输入法配置；restore-baseline 需 allowPartial 或先安装组件"
+    }
+  ]
+}

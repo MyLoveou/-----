@@ -1,0 +1,9 @@
+﻿2026-12-27T04:26:03.7047115+08:00 session=1
+2026-12-27T04:26:05.4583036+08:00 after click 1747 foreground=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+2026-12-27T04:26:05.5409056+08:00 shot click-1747.png ok
+2026-12-27T04:26:06.6519946+08:00 after click 1710 foreground=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+2026-12-27T04:26:06.7168261+08:00 shot click-1710.png ok
+2026-12-27T04:26:07.8330816+08:00 after right-click 1747 foreground=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+2026-12-27T04:26:07.9139246+08:00 shot rclick-1747.png ok
+
+

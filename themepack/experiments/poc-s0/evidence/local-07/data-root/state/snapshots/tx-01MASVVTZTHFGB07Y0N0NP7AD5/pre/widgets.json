@@ -1,0 +1,10 @@
+{
+  "surface": "widgets",
+  "generation": "sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213",
+  "routeId": "fake",
+  "configDigest": "sha256:d1c2a5172d93a826305b5cafba5feffd4cbe43f8053b97e76881d1bc4b9b5dcf",
+  "themeId": "dev.themepack.s0.lumen",
+  "themeVersion": "1.0.0",
+  "writtenBy": "fake-worker",
+  "writtenAt": "2026-12-26T19:04:57.891Z"
+}

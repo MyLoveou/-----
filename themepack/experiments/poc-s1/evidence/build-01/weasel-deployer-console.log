@@ -1,0 +1,169 @@
+适用于 .NET Framework MSBuild 版本 17.14.51+25f168cee
+生成启动时间为 2026/12/27 4:10:11。
+
+     1>项目“C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj”在节点 1 上(Build 个目标)。
+     1>项目“C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj”(1)正在节点 1 上生成“C:\ThemePackBuild\weasel\WeaselIPC\WeaselIPC.vcxproj”(2) (默认目标)。
+     2>PrepareForBuild:
+         已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
+       InitializeBuildStatus:
+         正在创建“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\unsuccessfulbuild”执行 Touch 任务。
+       ClCompile:
+         所有输出均为最新。
+         所有输出均为最新。
+       Lib:
+         所有输出均为最新。
+         WeaselIPC.vcxproj -> C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselIPC.lib
+       FinalizeBuildStatus:
+         正在删除文件“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\unsuccessfulbuild”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\WeaselIPC.lastbuildstate”执行 Touch 任务。
+     2>已完成生成项目“C:\ThemePackBuild\weasel\WeaselIPC\WeaselIPC.vcxproj”(默认目标)的操作。
+     1>项目“C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj”(1)正在节点 2 上生成“C:\ThemePackBuild\weasel\WeaselUI\WeaselUI.vcxproj”(3) (默认目标)。
+     3>PrepareForBuild:
+         已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
+       InitializeBuildStatus:
+         正在创建“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\unsuccessfulbuild”执行 Touch 任务。
+       ClCompile:
+         所有输出均为最新。
+       Lib:
+         所有输出均为最新。
+         WeaselUI.vcxproj -> C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselUI.lib
+       FinalizeBuildStatus:
+         正在删除文件“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\unsuccessfulbuild”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\WeaselUI.lastbuildstate”执行 Touch 任务。
+     3>已完成生成项目“C:\ThemePackBuild\weasel\WeaselUI\WeaselUI.vcxproj”(默认目标)的操作。
+     1>项目“C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj”(1)正在节点 3 上生成“C:\ThemePackBuild\weasel\RimeWithWeasel\RimeWithWeasel.vcxproj”(4) (默认目标)。
+     4>PrepareForBuild:
+         已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
+       InitializeBuildStatus:
+         正在创建“C:\ThemePackBuild\weasel\msbuild\Release\x64\RimeWithWeasel\RimeWithWeasel.tlog\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\RimeWithWeasel\RimeWithWeasel.tlog\unsuccessfulbuild”执行 Touch 任务。
+       ClCompile:
+         所有输出均为最新。
+         所有输出均为最新。
+       Lib:
+         所有输出均为最新。
+         RimeWithWeasel.vcxproj -> C:\ThemePackBuild\weasel\msbuild\Release\x64\RimeWithWeasel.lib
+       FinalizeBuildStatus:
+         正在删除文件“C:\ThemePackBuild\weasel\msbuild\Release\x64\RimeWithWeasel\RimeWithWeasel.tlog\unsuccessfulbuild”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\RimeWithWeasel\RimeWithWeasel.tlog\RimeWithWeasel.lastbuildstate”执行 Touch 任务。
+     4>已完成生成项目“C:\ThemePackBuild\weasel\RimeWithWeasel\RimeWithWeasel.vcxproj”(默认目标)的操作。
+     1>PrepareForBuild:
+         正在创建目录“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\”。
+         已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
+         正在创建目录“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.tlog\”。
+       InitializeBuildStatus:
+         正在创建“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.tlog\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.tlog\unsuccessfulbuild”执行 Touch 任务。
+       ClCompile:
+         C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\CL.exe /c /IC:\ThemePackBuild\weasel\\include /IC:\ThemePackBuild\boost_1_88_0 /IC:\ThemePackBuild\weasel\\librime\include /Zi /nologo /W3 /WX- /diagnostics:column /Od /Oi /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=18 /D VERSION_PATCH=0 /D PRODUCT_VERSION=0.18.0.0 /D FILE_VERSION=0.18.0.0 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.pch" /Fo"C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\\" /Fd"C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\vc143.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+         stdafx.cpp
+         C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\CL.exe /c /IC:\ThemePackBuild\weasel\\include /IC:\ThemePackBuild\boost_1_88_0 /IC:\ThemePackBuild\weasel\\librime\include /Zi /nologo /W3 /WX- /diagnostics:column /Od /Oi /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=18 /D VERSION_PATCH=0 /D PRODUCT_VERSION=0.18.0.0 /D FILE_VERSION=0.18.0.0 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.pch" /Fo"C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\\" /Fd"C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\vc143.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 ..\RimeWithWeasel\WeaselUtility.cpp Configurator.cpp DictManagementDialog.cpp FontSettingDialog.cpp SwitcherSettingsDialog.cpp UIStyleSettings.cpp UIStyleSettingsDialog.cpp WeaselDeployer.cpp
+         WeaselUtility.cpp
+         Configurator.cpp
+         DictManagementDialog.cpp
+     1>C:\ThemePackBuild\weasel\WeaselDeployer\DictManagementDialog.cpp(19,44): warning C4267: “参数”: 从“size_t”转换到“UINT”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         (编译源文件“/DictManagementDialog.cpp”)
+         
+         FontSettingDialog.cpp
+     1>C:\ThemePackBuild\weasel\WeaselDeployer\FontSettingDialog.h(77,7): warning C4244: “参数”: 从“double”转换到“FLOAT”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         (编译源文件“/FontSettingDialog.cpp”)
+         
+     1>C:\ThemePackBuild\weasel\WeaselDeployer\FontSettingDialog.h(171,5): warning C4244: “参数”: 从“float”转换到“UINT32”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         (编译源文件“/FontSettingDialog.cpp”)
+         
+         SwitcherSettingsDialog.cpp
+     1>C:\ThemePackBuild\weasel\WeaselDeployer\SwitcherSettingsDialog.cpp(36,30): warning C4267: “参数”: 从“size_t”转换到“int”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         (编译源文件“/SwitcherSettingsDialog.cpp”)
+         
+     1>C:\ThemePackBuild\weasel\WeaselDeployer\SwitcherSettingsDialog.cpp(37,34): warning C4267: “参数”: 从“size_t”转换到“int”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         (编译源文件“/SwitcherSettingsDialog.cpp”)
+         
+     1>C:\ThemePackBuild\weasel\WeaselDeployer\SwitcherSettingsDialog.cpp(38,36): warning C4267: “参数”: 从“size_t”转换到“int”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         (编译源文件“/SwitcherSettingsDialog.cpp”)
+         
+     1>C:\ThemePackBuild\weasel\WeaselDeployer\SwitcherSettingsDialog.cpp(50,28): warning C4267: “参数”: 从“size_t”转换到“int”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         (编译源文件“/SwitcherSettingsDialog.cpp”)
+         
+     1>C:\ThemePackBuild\weasel\WeaselDeployer\SwitcherSettingsDialog.cpp(51,32): warning C4267: “参数”: 从“size_t”转换到“int”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         (编译源文件“/SwitcherSettingsDialog.cpp”)
+         
+         UIStyleSettings.cpp
+         UIStyleSettingsDialog.cpp
+     1>C:\ThemePackBuild\weasel\WeaselDeployer\FontSettingDialog.h(77,7): warning C4244: “参数”: 从“double”转换到“FLOAT”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         (编译源文件“/UIStyleSettingsDialog.cpp”)
+         
+     1>C:\ThemePackBuild\weasel\WeaselDeployer\FontSettingDialog.h(171,5): warning C4244: “参数”: 从“float”转换到“UINT32”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         (编译源文件“/UIStyleSettingsDialog.cpp”)
+         
+         WeaselDeployer.cpp
+       ResourceCompile:
+         C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=18 /D VERSION_PATCH=0 /D PRODUCT_VERSION=0.18.0.0 /D FILE_VERSION=0.18.0.0 /l"0x0409" /nologo /fo"C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.res" WeaselDeployer.rc 
+     1>WeaselDeployer.rc(142): warning RC2182: duplicate dialog control ID 0 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         
+     1>WeaselDeployer.rc(151): warning RC2182: duplicate dialog control ID 0 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         
+     1>WeaselDeployer.rc(317): warning RC2182: duplicate dialog control ID 0 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         
+     1>WeaselDeployer.rc(326): warning RC2182: duplicate dialog control ID 0 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         
+     1>WeaselDeployer.rc(526): warning RC2182: duplicate dialog control ID 0 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         
+     1>WeaselDeployer.rc(535): warning RC2182: duplicate dialog control ID 0 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         
+       Link:
+         C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\link.exe /ERRORREPORT:QUEUE /OUT:"C:\ThemePackBuild\weasel\output\WeaselDeployer.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:C:\ThemePackBuild\weasel\\lib64 /LIBPATH:C:\ThemePackBuild\boost_1_88_0\stage\lib /LIBPATH:C:\ThemePackBuild\weasel\\librime\build\lib\Release rime.lib dwrite.lib d2d1.lib dcomp.lib dxgi.lib d3d11.lib shcore.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /manifestinput:"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\Include\Manifest\PerMonitorHighDPIAware.manifest" /DEBUG /PDB:"C:\ThemePackBuild\weasel\output\WeaselDeployer.pdb" /SUBSYSTEM:CONSOLE /OPT:REF /OPT:ICF /LTCG:incremental /LTCGOUT:"C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.iobj" /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:\ThemePackBuild\weasel\output\WeaselDeployer.lib" /MACHINE:X64 C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.res
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\WeaselUtility.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\Configurator.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\DictManagementDialog.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\FontSettingDialog.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\stdafx.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\SwitcherSettingsDialog.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\UIStyleSettings.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\UIStyleSettingsDialog.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselIPC.lib
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselUI.lib
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\RimeWithWeasel.lib
+           正在创建库 C:\ThemePackBuild\weasel\output\WeaselDeployer.lib 和对象 C:\ThemePackBuild\weasel\output\WeaselDeployer.exp
+         正在生成代码
+         Previous IPDB not found, fall back to full compilation.
+         All 7743 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+         已完成代码的生成
+         WeaselDeployer.vcxproj -> C:\ThemePackBuild\weasel\output\WeaselDeployer.exe
+       FinalizeBuildStatus:
+         正在删除文件“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.tlog\unsuccessfulbuild”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.tlog\WeaselDeployer.lastbuildstate”执行 Touch 任务。
+     1>已完成生成项目“C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj”(Build 个目标)的操作。
+
+已成功生成。
+
+       “C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj”(Build 目标) (1) ->
+       (ClCompile 目标) -> 
+         C:\ThemePackBuild\weasel\WeaselDeployer\DictManagementDialog.cpp(19,44): warning C4267: “参数”: 从“size_t”转换到“UINT”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         C:\ThemePackBuild\weasel\WeaselDeployer\FontSettingDialog.h(77,7): warning C4244: “参数”: 从“double”转换到“FLOAT”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         C:\ThemePackBuild\weasel\WeaselDeployer\FontSettingDialog.h(171,5): warning C4244: “参数”: 从“float”转换到“UINT32”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         C:\ThemePackBuild\weasel\WeaselDeployer\SwitcherSettingsDialog.cpp(36,30): warning C4267: “参数”: 从“size_t”转换到“int”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         C:\ThemePackBuild\weasel\WeaselDeployer\SwitcherSettingsDialog.cpp(37,34): warning C4267: “参数”: 从“size_t”转换到“int”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         C:\ThemePackBuild\weasel\WeaselDeployer\SwitcherSettingsDialog.cpp(38,36): warning C4267: “参数”: 从“size_t”转换到“int”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         C:\ThemePackBuild\weasel\WeaselDeployer\SwitcherSettingsDialog.cpp(50,28): warning C4267: “参数”: 从“size_t”转换到“int”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         C:\ThemePackBuild\weasel\WeaselDeployer\SwitcherSettingsDialog.cpp(51,32): warning C4267: “参数”: 从“size_t”转换到“int”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         C:\ThemePackBuild\weasel\WeaselDeployer\FontSettingDialog.h(77,7): warning C4244: “参数”: 从“double”转换到“FLOAT”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         C:\ThemePackBuild\weasel\WeaselDeployer\FontSettingDialog.h(171,5): warning C4244: “参数”: 从“float”转换到“UINT32”，可能丢失数据 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+
+
+       “C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj”(Build 目标) (1) ->
+       (ResourceCompile 目标) -> 
+         WeaselDeployer.rc(142): warning RC2182: duplicate dialog control ID 0 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         WeaselDeployer.rc(151): warning RC2182: duplicate dialog control ID 0 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         WeaselDeployer.rc(317): warning RC2182: duplicate dialog control ID 0 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         WeaselDeployer.rc(326): warning RC2182: duplicate dialog control ID 0 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         WeaselDeployer.rc(526): warning RC2182: duplicate dialog control ID 0 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+         WeaselDeployer.rc(535): warning RC2182: duplicate dialog control ID 0 [C:\ThemePackBuild\weasel\WeaselDeployer\WeaselDeployer.vcxproj]
+
+    16 个警告
+    0 个错误
+
+已用时间 00:00:10.37
+EXIT=0 

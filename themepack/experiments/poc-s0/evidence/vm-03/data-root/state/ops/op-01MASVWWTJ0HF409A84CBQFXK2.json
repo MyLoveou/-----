@@ -1,0 +1,36 @@
+{
+  "opFormatVersion": 1,
+  "opId": "op-01MASVWWTJ0HF409A84CBQFXK2",
+  "kind": "profile.apply",
+  "state": "Committed",
+  "sessionId": "1",
+  "correlationId": "op-01MASVWWTJ0HF409A84CBQFXK2",
+  "trigger": "client",
+  "expectedRevision": 2,
+  "targets": [
+    "wallpaper"
+  ],
+  "requested": {
+    "profileId": "default",
+    "expectedRevision": 2,
+    "changes": [
+      {
+        "optionId": "wallpaper.playback-rate",
+        "value": 1.25
+      }
+    ]
+  },
+  "preSnapshotRef": "state/ops/op-01MASVWWTJ0HF409A84CBQFXK2.pre.json",
+  "result": {
+    "profileWritten": true,
+    "profileRevision": 3,
+    "stateEpoch": 6,
+    "configDigests": {
+      "wallpaper": "sha256:18a8841b6116fe2aed31126b54c6d2cda6b5d91e7f51a84147c54adb82d82928"
+    }
+  },
+  "createdAt": "2026-12-26T19:05:32.758Z",
+  "updatedAt": "2026-12-26T19:05:32.828Z",
+  "completedAt": "2026-12-26T19:05:32.828Z",
+  "recovered": false
+}

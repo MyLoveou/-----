@@ -1,0 +1,42 @@
+{
+  "txFormatVersion": 1,
+  "kind": "restore-baseline",
+  "txId": "tx-01JAF3K8Z6Q2R7T9V1W2X3Y4ZE",
+  "sessionId": "1",
+  "state": "Committed",
+  "createdAt": "2026-12-26T11:10:00.000Z",
+  "updatedAt": "2026-12-26T11:10:04.000Z",
+  "completedAt": "2026-12-26T11:10:04.000Z",
+  "target": {
+    "generation": null,
+    "themeId": "dev.lumina.aurora",
+    "themeVersion": "1.2.0",
+    "profileId": "default",
+    "allowOverwriteExternal": false,
+    "allowPartial": true
+  },
+  "preRef": "transactions/tx-01JAF3K8Z6Q2R7T9V1W2X3Y4ZE.pre.json",
+  "restoreGaps": [
+    {
+      "surface": "input",
+      "providerId": "input.weasel",
+      "code": "E_CAP_UNAVAILABLE",
+      "detail": "input.weasel 组件不可用，未能恢复受管输入法配置；保留其当前外观，待组件可用后重试 restore-baseline"
+    }
+  ],
+  "result": {
+    "generation": null,
+    "stateEpoch": null,
+    "profileRevision": null,
+    "restoreComplete": false,
+    "restoreGaps": [
+      {
+        "surface": "input",
+        "providerId": "input.weasel",
+        "code": "E_CAP_UNAVAILABLE",
+        "detail": "input.weasel 组件不可用，未能恢复受管输入法配置；保留其当前外观，待组件可用后重试 restore-baseline"
+      }
+    ],
+    "safeMode": false
+  }
+}

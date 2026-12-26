@@ -1,0 +1,7 @@
+﻿{
+    "vm":  "ThemePack-Win11-26H2",
+    "startedAt":  "2026-12-26T15:50:35.8997830+08:00",
+    "wimIndex":  4,
+    "mode":  "dism-apply-wim",
+    "unattend":  "D:\\VMs\\ThemePackLab\\ISO\\answer\\autounattend.xml"
+}

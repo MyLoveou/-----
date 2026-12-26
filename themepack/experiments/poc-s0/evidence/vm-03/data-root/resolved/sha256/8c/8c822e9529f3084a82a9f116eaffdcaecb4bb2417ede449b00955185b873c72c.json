@@ -1,0 +1,14 @@
+{
+  "themeId": "dev.themepack.s0.aurora",
+  "themeVersion": "1.0.0",
+  "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+  "surface": "widgets",
+  "presetId": "dark",
+  "options": {
+    "widgets.clock-format": "24h",
+    "widgets.theme-font-size": 14
+  },
+  "typography": {
+    "fontSize": 14
+  }
+}

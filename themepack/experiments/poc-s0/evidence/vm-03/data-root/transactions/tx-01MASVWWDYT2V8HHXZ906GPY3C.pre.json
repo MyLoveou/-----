@@ -1,0 +1,168 @@
+{
+  "txFormatVersion": 1,
+  "txId": "tx-01MASVWWDYT2V8HHXZ906GPY3C",
+  "kind": "apply",
+  "sessionId": "1",
+  "capturedAt": "2026-12-26T19:05:32.361Z",
+  "active": {
+    "stateFormatVersion": 1,
+    "kind": "active",
+    "sessionId": "1",
+    "userSidHash": "sha256:07f42bfa0af8d660d9d5569ab718f59358ce1699cfc1474b5647cc67ebda5925",
+    "stateEpoch": 4,
+    "themeId": "dev.themepack.s0.aurora",
+    "themeVersion": "1.0.0",
+    "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+    "profileId": "default",
+    "profileRevision": 2,
+    "presetId": "dark",
+    "resolvedProfileDigest": "sha256:f5fd3c6c1fb435e34e0a5d9f8bdca1db4dba1b9ddffc7d87f09111bbac37bb0a",
+    "enabled": false,
+    "safeMode": false,
+    "disabledSurfaces": [],
+    "bindings": [
+      {
+        "surface": "wallpaper",
+        "routeId": "fake",
+        "providerId": "fake.wallpaper",
+        "providerVersion": "0.1.0",
+        "capabilityVersions": {
+          "fake.wallpaper": "1.0.0"
+        },
+        "configDigest": "sha256:c813ffbab4b9f9086b51961ca3dea78afd527abab125c7ecc8fca624cb00082b"
+      },
+      {
+        "surface": "widgets",
+        "routeId": "fake",
+        "providerId": "fake.widgets",
+        "providerVersion": "0.1.0",
+        "capabilityVersions": {
+          "fake.widgets": "1.0.0"
+        },
+        "configDigest": "sha256:8c822e9529f3084a82a9f116eaffdcaecb4bb2417ede449b00955185b873c72c"
+      }
+    ],
+    "degradations": [],
+    "transactionId": "tx-01MASVWWB9DTAC5QE8H9RSMQTF",
+    "appliedAt": "2026-12-26T19:05:32.203Z",
+    "lastHealthyAt": "2026-12-26T19:05:32.203Z"
+  },
+  "previous": {
+    "stateFormatVersion": 1,
+    "kind": "previous",
+    "capturedAt": "2026-12-26T19:05:32.194Z",
+    "stateEpoch": 2,
+    "replacedByTransactionId": "tx-01MASVWVWDDQ4THJ42SD732SC0",
+    "active": {
+      "sessionId": "1",
+      "userSidHash": "sha256:07f42bfa0af8d660d9d5569ab718f59358ce1699cfc1474b5647cc67ebda5925",
+      "stateEpoch": 2,
+      "themeId": "dev.themepack.s0.lumen",
+      "themeVersion": "1.0.0",
+      "generation": "sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213",
+      "profileId": "default",
+      "profileRevision": 1,
+      "presetId": "dark",
+      "resolvedProfileDigest": "sha256:5e2c4b76db63361ded5feafc659b81ca727165260c9248366d2d2aca175494e2",
+      "enabled": true,
+      "safeMode": false,
+      "disabledSurfaces": [],
+      "bindings": [
+        {
+          "surface": "wallpaper",
+          "routeId": "fake",
+          "providerId": "fake.wallpaper",
+          "providerVersion": "0.1.0",
+          "capabilityVersions": {
+            "fake.wallpaper": "1.0.0"
+          },
+          "configDigest": "sha256:9384440334e672aed249e84fe6b459ce8ad26e0b0b21265255614984baaf612f"
+        },
+        {
+          "surface": "widgets",
+          "routeId": "fake",
+          "providerId": "fake.widgets",
+          "providerVersion": "0.1.0",
+          "capabilityVersions": {
+            "fake.widgets": "1.0.0"
+          },
+          "configDigest": "sha256:d1c2a5172d93a826305b5cafba5feffd4cbe43f8053b97e76881d1bc4b9b5dcf"
+        }
+      ],
+      "degradations": [],
+      "transactionId": "tx-01MASVWVCS84G57TETR5H35W3E",
+      "appliedAt": "2026-12-26T19:05:31.720Z",
+      "lastHealthyAt": "2026-12-26T19:05:31.720Z"
+    },
+    "profileSnapshot": {
+      "profileId": "default",
+      "revision": 1,
+      "presetId": "dark",
+      "overrides": {},
+      "disabledSurfaces": []
+    },
+    "externalSnapshots": [
+      {
+        "surface": "wallpaper",
+        "providerId": "fake.wallpaper",
+        "kind": "fake-external",
+        "snapshotRef": "state/snapshots/tx-01MASVWVWDDQ4THJ42SD732SC0/pre/wallpaper.json",
+        "digest": "sha256:f11b2a28fcb77b8fd6a44452af3e949360bda6d3663436e5e9f529a764e93565",
+        "capturedAt": "2026-12-26T19:05:31.804Z"
+      },
+      {
+        "surface": "widgets",
+        "providerId": "fake.widgets",
+        "kind": "fake-external",
+        "snapshotRef": "state/snapshots/tx-01MASVWVWDDQ4THJ42SD732SC0/pre/widgets.json",
+        "digest": "sha256:74126693027e85bc1a563a2194e9e95ab8a1e67e6e633ba4a086b3ebb4a06845",
+        "capturedAt": "2026-12-26T19:05:31.810Z"
+      }
+    ]
+  },
+  "profile": {
+    "profileFormatVersion": 1,
+    "profileId": "default",
+    "themeId": "dev.themepack.s0.aurora",
+    "revision": 2,
+    "presetId": "dark",
+    "overrides": {},
+    "disabledSurfaces": [],
+    "updatedAt": "2026-12-26T19:05:31.826Z"
+  },
+  "externalSnapshots": [
+    {
+      "surface": "wallpaper",
+      "providerId": "fake.wallpaper",
+      "kind": "fake-external",
+      "snapshotRef": "state/snapshots/tx-01MASVWWDYT2V8HHXZ906GPY3C/pre/wallpaper.json",
+      "digest": "sha256:6cdbfa8b719774aa17014e6d323448cf6fe6c45dfdb1b1af7abd6ee88e121b8e",
+      "capturedAt": "2026-12-26T19:05:32.359Z"
+    },
+    {
+      "surface": "widgets",
+      "providerId": "fake.widgets",
+      "kind": "fake-external",
+      "snapshotRef": "state/snapshots/tx-01MASVWWDYT2V8HHXZ906GPY3C/pre/widgets.json",
+      "digest": "sha256:87045e13b18af0acc778ce6e25b7be6d1da65a3ed3b016c23d827b86bc66255b",
+      "capturedAt": "2026-12-26T19:05:32.360Z"
+    }
+  ],
+  "configDigests": {
+    "wallpaper": "sha256:c813ffbab4b9f9086b51961ca3dea78afd527abab125c7ecc8fca624cb00082b",
+    "widgets": "sha256:8c822e9529f3084a82a9f116eaffdcaecb4bb2417ede449b00955185b873c72c"
+  },
+  "allowPartial": false,
+  "allowOverwriteExternal": false,
+  "targetThemeId": "dev.themepack.s0.aurora",
+  "targetProfileBefore": {
+    "profileFormatVersion": 1,
+    "profileId": "default",
+    "themeId": "dev.themepack.s0.aurora",
+    "revision": 2,
+    "presetId": "dark",
+    "overrides": {},
+    "disabledSurfaces": [],
+    "updatedAt": "2026-12-26T19:05:31.826Z"
+  }
+}

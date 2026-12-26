@@ -1,0 +1,17 @@
+﻿{
+    "time":  "2026-12-27T02:52:26.7487599+08:00",
+    "vm":  "ThemePack-Win11-26H2",
+    "state":  "Running",
+    "status":  "正常运行",
+    "uptime":  "10:13:54.2710000",
+    "memoryAssignedMB":  8192,
+    "checkpoints":  [
+                        {
+                            "Name":  "clean",
+                            "Id":  "bf45cf53-0663-4719-8dbe-f0c3c9b165fd",
+                            "CreationTime":  "2026-12-26T16:01:48.1436060+08:00",
+                            "ParentCheckpointName":  null,
+                            "State":  "Saved"
+                        }
+                    ]
+}

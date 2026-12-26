@@ -1,0 +1,33 @@
+{
+  "planVersion": "1",
+  "themeId": "dev.themepack.s0.lumen",
+  "generation": "sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213",
+  "presets": [
+    "dark"
+  ],
+  "defaultPreset": "dark",
+  "surfaces": [
+    {
+      "surface": "wallpaper",
+      "required": true,
+      "routeId": "fake",
+      "providerId": "fake.wallpaper",
+      "providerVersion": "0.1.0",
+      "routePolicy": {
+        "onMissing": "fail",
+        "onRuntimeFailure": "rollback"
+      }
+    },
+    {
+      "surface": "widgets",
+      "required": true,
+      "routeId": "fake",
+      "providerId": "fake.widgets",
+      "providerVersion": "0.1.0",
+      "routePolicy": {
+        "onMissing": "fail",
+        "onRuntimeFailure": "rollback"
+      }
+    }
+  ]
+}

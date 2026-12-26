@@ -1,0 +1,45 @@
+{
+  "opFormatVersion": 1,
+  "opId": "op-01JAF3K8Z6Q2R7T9V1W2X3Y4Z7",
+  "kind": "surface.degrade",
+  "sessionId": "1",
+  "state": "Committed",
+  "correlationId": "op-01JAF3K8Z6Q2R7T9V1W2X3Y4Z7",
+  "trigger": "client",
+  "targets": [
+    "pet"
+  ],
+  "requested": {
+    "surface": "pet",
+    "code": "E_WORKER_BACKOFF_EXHAUSTED",
+    "routeId": "native",
+    "detail": "桌宠 worker 连续 5 次退避重启耗尽，Supervisor HealthMonitor 停止该 worker 并降级"
+  },
+  "preSnapshotRef": "state/ops/op-01JAF3K8Z6Q2R7T9V1W2X3Y4Z7.pre.json",
+  "result": {
+    "stateEpoch": 44,
+    "removedBinding": {
+      "surface": "pet",
+      "routeId": "native",
+      "providerId": "pet.native",
+      "providerVersion": "0.1.0",
+      "capabilityVersions": {
+        "pet.asset.png-sequence": "1.0.0",
+        "pet.drag": "1.0.0"
+      },
+      "configDigest": "sha256:ab74e488f8ae5690aac5e7d58e3d1b15890d4af42ba6d9510e8641a448b456d1"
+    },
+    "addedDegradation": {
+      "surface": "pet",
+      "code": "E_WORKER_BACKOFF_EXHAUSTED",
+      "routeId": "native",
+      "detail": "桌宠 worker 连续 5 次退避重启耗尽，Supervisor HealthMonitor 停止该 worker 并降级"
+    },
+    "degradedSurfaces": [
+      "pet"
+    ]
+  },
+  "createdAt": "2026-12-26T10:05:00.000Z",
+  "updatedAt": "2026-12-26T10:05:01.000Z",
+  "completedAt": "2026-12-26T10:05:01.000Z"
+}

@@ -1,0 +1,8 @@
+runAt=2026-12-27T03:04:43.8422203+08:00
+runContext=host
+os=Microsoft Windows NT 10.0.26300.0
+build=26300.10251
+machine=DESKTOP-6E6TFQ9
+dotnet=10.0.405
+sdkPinned=10.0.405
+note=Local sandbox S0 prototype evidence; NOT a VM run and NOT M0/G1 evidence.

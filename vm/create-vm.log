@@ -1,0 +1,71 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261226151616
+用户名: DESKTOP-6E6TFQ9\cwt
+RunAs 用户: DESKTOP-6E6TFQ9\cwt
+配置名称: 
+计算机: DESKTOP-6E6TFQ9 (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File D:\Project\灵感项目\桌面主题包\vm\10-create-vm.ps1
+进程 ID: 110716
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+== create-vm 2026-12-26T15:16:16.7468607+08:00 admin=True ==
+Creating VM ThemePack-Win11-26H2 ...
+PS>TerminatingError(Enable-VMTPM):“已停止该运行的命令，因为首选项变量“ErrorActionPreference”或通用参数设置为 Stop: 操作失败。
+
+在未配置有效密钥保护程序的情况下，无法更改虚拟机的选定安全设置。
+
+操作失败。
+
+在未配置有效密钥保护程序的情况下，无法修改虚拟机“ThemePack-Win11-26H2”的选定安全设置。请配置有效的密钥保护程序，然后重试。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)”
+Enable-VMTPM failed: 操作失败。
+
+在未配置有效密钥保护程序的情况下，无法更改虚拟机的选定安全设置。
+
+操作失败。
+
+在未配置有效密钥保护程序的情况下，无法修改虚拟机“ThemePack-Win11-26H2”的选定安全设置。请配置有效的密钥保护程序，然后重试。(虚拟机 ID D76A7D0E-D9FC-4E88-A802-5F2445A2C328)
+Secure Boot template set to MicrosoftWindows.
+VM created.
+--- VM summary ---
+
+
+Name                        : ThemePack-Win11-26H2
+State                       : Off
+Generation                  : 2
+ProcessorCount              : 4
+MemoryStartup               : 8589934592
+AutomaticCheckpointsEnabled : False
+Path                        : D:\VMs\ThemePackLab\Config\ThemePack-Win11-26H2
+Notes                       : ThemePack Windows 11 clean test lab. Never run shell-modification tests on the host. Use 
+                              checkpoints; clean baseline is the first checkpoint.
+
+
+Name              : 
+TpmEnabled        : False
+SecureBootEnabled :
+
+
+SecureBoot         : On
+SecureBootTemplate : MicrosoftWindows
+
+
+Name       : 网络适配器
+SwitchName : Default Switch
+Status     : 
+MacAddress : 000000000000
+
+
+Name : 硬盘驱动器 on SCSI controller number 0 at location 0
+Path : D:\VMs\ThemePackLab\Disks\ThemePack-Win11-26H2.vhdx
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261226151621
+**********************

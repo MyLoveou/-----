@@ -1,0 +1,8 @@
+﻿2026-12-27T04:30:15.9272663+08:00 session=1
+2026-12-27T04:30:17.4349561+08:00 form focused foreground=ThemePack S1 Typing Host
+2026-12-27T04:30:17.5141827+08:00 shot 01-focused.png ok
+2026-12-27T04:30:19.7148480+08:00 after typing edit=[] foreground=ThemePack S1 Typing Host
+2026-12-27T04:30:19.7856622+08:00 shot 02-candidate.png ok
+2026-12-27T04:30:19.8095738+08:00 modules=C:\ThemePack\build-weaselx64.dll (1118208)
+2026-12-27T04:30:21.3742468+08:00 after space edit=[你好]
+2026-12-27T04:30:21.4612397+08:00 shot 03-after-space.png ok

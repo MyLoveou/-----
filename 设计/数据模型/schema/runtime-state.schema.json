@@ -1,0 +1,3134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/runtime-state.schema.json",
+  "title": "桌面主题包 · 运行态核心数据模型（设计期 JSON Schema）",
+  "description": "设计期 schema（2026-12-27）。本文件是 `$defs` 目录：根节点本身不是任何实体的实例校验器，请以 `<本文件 $id>#/$defs/<实体名>` 引用具体定义（validate.py 有可复现示例）。覆盖 Profile、ActiveState、PreviousState、Baseline、UserPreferences、TransactionJournal / TransactionPre、LiveMutation / LiveMutationPre、PreviewSession / PreviewHarness、ExternalSnapshot、Degradation、ResolvedBinding、Geometry、ErrorObject、Diagnostic。不覆盖 theme.source / pack / plan / IPC envelope。additionalProperties 策略：有固定字段集的对象一律 false（抓错别字、越界写、拼错的枚举字段）；仅 map 或尚未冻结内部结构的载荷例外（OptionOverrides、capabilityVersions、configDigests、surfaceGenerations、details、workerPlan、TransactionStep.evidence、PreviewFrame.fixture 的对象形式），均在字段说明中标注。运行时读取的未知字段兼容策略见 03-ops 草稿 §8.3（严格校验夹具 vs 读时忽略未知字段），由 14/内核最终统一。与 02 / _BRIEF 的偏差、取舍与待 lead 统一项见 `设计/数据模型/_draft/04-schema-readme.md`。",
+  "$comment": "设计期契约夹具，不是产品实现。权威来源：设计/数据模型/_draft/_BRIEF.md + 设计/02-领域模型与数据契约.md §5–§8 + 03 相关结构。$id 使用 .invalid 保留域，不指向真实服务。",
+  "$defs": {
+    "Timestamp": {
+      "type": "string",
+      "description": "UTC ISO-8601 时间戳，毫秒精度、固定 Z 后缀（02 §8.3：时间 UTC）。以 pattern 为准，format 仅作注解。",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "SemVer": {
+      "type": "string",
+      "description": "SemVer 2.0.0（02 §8.3）。",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-((?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+    },
+    "Sha256": {
+      "type": "string",
+      "description": "`sha256:` + 64 位小写 hex（generation / 摘要 / hash 约定，02 §8.3）。",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "Hex64": {
+      "type": "string",
+      "description": "裸 64 位小写 hex。用于字段名已表明 sha256 的位置（imageRef.sha256）；与 assets/index.json 的 sha256 口径一致。",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "OpaqueDigest": {
+      "type": "string",
+      "description": "不透明摘要：算法由 provider / 内核定义（_BRIEF §3 ExternalSnapshot；02 §5.2 外部快照）。本轮只约束非空字符串，不假定 sha256: 前缀。",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "Generation": {
+      "type": "string",
+      "description": "ThemePack 内容身份：`sha256:` + 64 位小写 hex；generation 别名 generationId / packId / packHash 同值（02 §8.3）。",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "SessionId": {
+      "type": "string",
+      "description": "交互会话号，十进制字符串（02 §8.3）；例 \"1\"。",
+      "pattern": "^[0-9]{1,10}$"
+    },
+    "TxId": {
+      "type": "string",
+      "description": "ApplyTransaction ID：`tx-` + 26 位 Crockford Base32 ULID（02 §8.3）。",
+      "pattern": "^tx-[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "OpId": {
+      "type": "string",
+      "description": "LiveMutation ID：`op-` + 26 位 Crockford Base32 ULID；同时是 state\\ops\\<opId> 目录名与 correlationId（02 §8.3）。",
+      "pattern": "^op-[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "PreviewId": {
+      "type": "string",
+      "description": "预览会话 ID：`pv-` + 26 位 Crockford Base32 ULID；同时是 previews\\<previewId>\\ 目录名（02 §8.3）。",
+      "pattern": "^pv-[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "BaselineId": {
+      "type": "string",
+      "description": "Baseline ID：`bl-` + 26 位 Crockford Base32 ULID（_BRIEF §3：baselineId:\"bl-<ULID>\"）。",
+      "pattern": "^bl-[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "SourceSessionId": {
+      "type": "string",
+      "description": "作者编辑会话 ID：`ss-` + 26 位 Crockford Base32 ULID（02 §8.3）。PreviewSession.sourceSessionId 关联作者编辑会话（U12）。",
+      "pattern": "^ss-[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "WorkerId": {
+      "type": "string",
+      "description": "Supervisor 分配的 worker 槽 ID：`w-[lp]-<surface>-<8hex>`（02 §8.3）。",
+      "pattern": "^w-[lp]-(wallpaper|widgets|pet|input)-[0-9a-f]{8}$"
+    },
+    "ThemeId": {
+      "type": "string",
+      "description": "themeId：反向 DNS 小写，`^[a-z][a-z0-9]*(\\.[a-z0-9][a-z0-9-]*){1,5}$`，≤80（02 §8.3）。",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9][a-z0-9-]*){1,5}$",
+      "maxLength": 80
+    },
+    "ProfileId": {
+      "type": "string",
+      "description": "profileId：`^[a-z][a-z0-9-]{1,31}$`。v1 只有 \"default\"；本 schema 只校验形状，v1 单值由内核校验（U1，预留后续并排 Profile）。",
+      "pattern": "^[a-z][a-z0-9-]{1,31}$"
+    },
+    "PresetId": {
+      "type": "string",
+      "description": "presetId：主题内唯一，`^[a-z][a-z0-9-]{1,31}$`（02 §8.3）。",
+      "pattern": "^[a-z][a-z0-9-]{1,31}$"
+    },
+    "OptionId": {
+      "type": "string",
+      "description": "optionId：`<surface>.<component|surface>.<name>` 形式小写 kebab-case，≤64（02 §8.3）。",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*){1,3}$",
+      "maxLength": 64
+    },
+    "ComponentId": {
+      "type": "string",
+      "description": "componentId：`^[a-z][a-z0-9-]{1,31}$`，跨 generation 语义稳定（02 §8.3）。",
+      "pattern": "^[a-z][a-z0-9-]{1,31}$"
+    },
+    "AssetRef": {
+      "type": "string",
+      "description": "源侧 assetRef 别名：`^[a-z][a-z0-9_-]{0,47}$`（02 §8.3）；编译后 assetId 为 sha256:<hex>，不用于本字段。",
+      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+    },
+    "ProviderId": {
+      "type": "string",
+      "description": "providerId：`^[a-z][a-z0-9]*(\\.[a-z0-9][a-z0-9-]*){1,3}$`；v1 仅 wallpaper.native / widgets.native / pet.native / input.weasel（02 §4.3、§8.3）。",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9][a-z0-9-]*){1,3}$"
+    },
+    "CapabilityId": {
+      "type": "string",
+      "description": "capabilityId：`^[a-z][a-z0-9]*(\\.[a-z0-9][a-z0-9-]*){1,4}$`（02 §8.3）。注意 input.preview.native 是预览能力标记，不是 provider capability（02 §4.3）。",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9][a-z0-9-]*){1,4}$"
+    },
+    "RouteId": {
+      "type": "string",
+      "description": "routeId。02 §8.3 未给 routeId 字符集/长度；本轮只约束非空、≤64，不发明更严 pattern（例：video、static、native、weasel）。",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "Surface": {
+      "type": "string",
+      "description": "全部表面枚举：wallpaper|widgets|pet|input；effects 不是独立 surface（02 §4.3、§8.3）。",
+      "enum": [
+        "wallpaper",
+        "widgets",
+        "pet",
+        "input"
+      ]
+    },
+    "WorkerSurface": {
+      "type": "string",
+      "description": "worker-backed 表面（wallpaper|widgets|pet）。PreviewSession.surfaces[] / degradedSurfaces[] 只允许这三项，永远不列 input（U6）；input 只在 PreviewSession.harnesses[] 表达。",
+      "enum": [
+        "wallpaper",
+        "widgets",
+        "pet"
+      ]
+    },
+    "DiagnosticStage": {
+      "type": "string",
+      "description": "诊断/错误阶段枚举（02 §7.4、05 §9.2）。",
+      "enum": [
+        "compile",
+        "validate",
+        "prepare",
+        "first-frame",
+        "runtime",
+        "apply",
+        "preview",
+        "layout"
+      ]
+    },
+    "SourceRef": {
+      "type": "object",
+      "description": "源定位（02 §7.4）。file 相对源根、POSIX；不得为绝对路径、含盘符/反斜杠或 `..` 段。",
+      "required": [
+        "file"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "相对源根的 POSIX 路径，≤512 字符（02 §7.5）。",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pointer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "assetRef": {
+          "$ref": "#/$defs/AssetRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Origin": {
+      "type": "object",
+      "description": "编译产物定位（origin{artifact,pointer}），经 sourcemap.json 可补 sourceRef（02 §7.4）。",
+      "required": [
+        "artifact",
+        "pointer"
+      ],
+      "properties": {
+        "artifact": {
+          "type": "string",
+          "description": "artifact 相对路径（POSIX；例 artifacts/input/weasel/candidate.dark.yaml），不含盘符/反斜杠。",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+        },
+        "pointer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "additionalProperties": false
+    },
+    "ErrorObject": {
+      "type": "object",
+      "description": "错误对象（02 §7.4）：必填 code、message、retryable；message ≤4 KiB、details ≤16 KiB，不含凭据/绝对用户路径。未知错误码原样保留（02 §8.1）。",
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "错误码 E_<DOMAIN>_<UPPER_SNAKE>；域见 02 §8.1。schema 只校验命名形状，不封闭枚举（未知错误码原样保留）。",
+          "pattern": "^E_[A-Z][A-Z0-9_]*$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "stage": {
+          "$ref": "#/$defs/DiagnosticStage"
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface"
+        },
+        "component": {
+          "$ref": "#/$defs/ComponentId"
+        },
+        "sourceRef": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "object",
+          "description": "自由形态细节（≤16 KiB，不含凭据/绝对用户路径）；map 例外：additionalProperties:true。",
+          "additionalProperties": true
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "additionalProperties": false
+    },
+    "Diagnostic": {
+      "type": "object",
+      "description": "诊断项（02 §7.4）：severity、code、message、stage 必填；其余可选。warning 用 W_*，error 用 E_*。",
+      "required": [
+        "severity",
+        "code",
+        "message",
+        "stage"
+      ],
+      "properties": {
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "description": "E_*（error）或 W_*（warning/info）；不封闭枚举，未知码原样保留。",
+          "pattern": "^[EW]_[A-Z][A-Z0-9_]*$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "stage": {
+          "$ref": "#/$defs/DiagnosticStage"
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface"
+        },
+        "component": {
+          "$ref": "#/$defs/ComponentId"
+        },
+        "sourceRef": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "assetRef": {
+          "$ref": "#/$defs/AssetRef"
+        },
+        "generation": {
+          "$ref": "#/$defs/Generation"
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "object",
+          "description": "自由形态细节；map 例外：additionalProperties:true。",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "GeometryOffset": {
+      "type": "object",
+      "description": "几何偏移（相对该屏 workArea 的逻辑 px；02 §2.3）。",
+      "required": [
+        "x",
+        "y",
+        "unit"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "unit": {
+          "const": "px"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GeometrySize": {
+      "type": "object",
+      "description": "几何尺寸（逻辑 px；02 §2.3）。",
+      "required": [
+        "width",
+        "height",
+        "unit"
+      ],
+      "properties": {
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "unit": {
+          "const": "px"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Geometry": {
+      "type": "object",
+      "description": "v1 可编辑几何完整对象（02 §2.3 H3；H3 决议）。必填 displayId/anchor/offset/opacity；size/scale/facing 按表面可选（widget 用 size、pet 用 scale/facing，字段集由 OptionSchema/worker 校验）。v1 displayId 仅 primary；越界 clamp 由 worker 执行并记录。",
+      "required": [
+        "displayId",
+        "anchor",
+        "offset",
+        "opacity"
+      ],
+      "properties": {
+        "displayId": {
+          "type": "string",
+          "description": "v1 仅主屏 \"primary\"（其他屏不误改）；多屏另立版本。",
+          "enum": [
+            "primary"
+          ]
+        },
+        "anchor": {
+          "type": "string",
+          "enum": [
+            "top-left",
+            "top-center",
+            "top-right",
+            "center-left",
+            "center",
+            "center-right",
+            "bottom-left",
+            "bottom-center",
+            "bottom-right"
+          ]
+        },
+        "offset": {
+          "$ref": "#/$defs/GeometryOffset"
+        },
+        "size": {
+          "$ref": "#/$defs/GeometrySize"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 4
+        },
+        "facing": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "OptionValue": {
+      "description": "Profile 覆盖值（仅形状）：boolean/number/string/geometry。02 的 OptionSchema 类型含 boolean|enum|number|integer|string|color|assetRef|geometry；enum/color/assetRef 在 JSON 中都是 string。数组/对象（除 geometry）不允许。值域/枚举/约束/白名单由内核按当前包 OptionSchema 校验。 仅接受完整内联 Geometry；v1 不支持 geometry 引用形式（02 §2.3：完整对象，非 partial patch）。",
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "maxLength": 4096
+        },
+        {
+          "$ref": "#/$defs/Geometry"
+        }
+      ]
+    },
+    "OptionOverrides": {
+      "type": "object",
+      "description": "overrides：optionId → 值。map 例外：propertyNames 校验 key 形状（OptionId），additionalProperties 为值 schema（OptionValue）。只允许当前包 OptionSchema 声明的 option（含 geometry）由内核校验（02 §5.1）；schema 只保证 key/value 形状，不做白名单。",
+      "propertyNames": {
+        "$ref": "#/$defs/OptionId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/OptionValue"
+      }
+    },
+    "OptionChange": {
+      "type": "object",
+      "description": "LiveMutation profile.apply 的 changes[] 项（optionId + 完整值；geometry 不接受半 patch）。",
+      "required": [
+        "optionId",
+        "value"
+      ],
+      "properties": {
+        "optionId": {
+          "$ref": "#/$defs/OptionId"
+        },
+        "value": {
+          "$ref": "#/$defs/OptionValue"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Profile": {
+      "type": "object",
+      "description": "用户覆盖（02 §5.1；U1）。按 themeId 隔离：profiles\\<themeId>\\<profileId>.json；**不含 generation**，同一 themeId 的并排版本共享 Profile。overrides 只允许当前包 OptionSchema 白名单（内核校验）；disabledSurfaces 是用户停用（不是 degradations、不是表面锁定）。v1 profileId 仅 \"default\"。revision ≥ 0、CAS 单调；首次提交写 revision=1。disabledSurfaces 可为空数组，缺席按 [] 处理（schema 不填默认值，内核读时补默认）。",
+      "required": [
+        "profileFormatVersion",
+        "profileId",
+        "themeId",
+        "revision",
+        "presetId",
+        "overrides",
+        "updatedAt"
+      ],
+      "properties": {
+        "profileFormatVersion": {
+          "const": 1
+        },
+        "profileId": {
+          "$ref": "#/$defs/ProfileId"
+        },
+        "themeId": {
+          "$ref": "#/$defs/ThemeId"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Profile revision（CAS：expectedRevision）。首次提交=1；回滚/恢复旧值以新 revision 写回（不复活旧号）。"
+        },
+        "presetId": {
+          "$ref": "#/$defs/PresetId"
+        },
+        "overrides": {
+          "$ref": "#/$defs/OptionOverrides"
+        },
+        "disabledSurfaces": {
+          "type": "array",
+          "description": "用户显式停用的表面（U18）；可空。与 degradations 分开记录、可并存。缺席按 [] 处理。",
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ProfileSnapshot": {
+      "type": "object",
+      "description": "PreviousState.profileSnapshot：冻结时当前有效 Profile 完整值（02 §5.2；U3），只含 {profileId, revision, presetId, overrides, disabledSurfaces}，不引用可变 Profile 文件。",
+      "required": [
+        "profileId",
+        "revision",
+        "presetId",
+        "overrides"
+      ],
+      "properties": {
+        "profileId": {
+          "$ref": "#/$defs/ProfileId"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "presetId": {
+          "$ref": "#/$defs/PresetId"
+        },
+        "overrides": {
+          "$ref": "#/$defs/OptionOverrides"
+        },
+        "disabledSurfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "uniqueItems": true,
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "UserPreferences": {
+      "type": "object",
+      "description": "每用户偏好（U2/U8；state\\preferences.json；_BRIEF §3）。仅 Supervisor 写；文件缺失=默认值（不写默认文件）。默认：autostart.desired=true、autostart.suppressedByExit=false、motion.mode=\"follow-system\"、fullscreen.autoYield=true（Q9 产品确认项见 U2/U16；Manager 自身偏好不入 core state）。有效自启 = desired && !suppressedByExit；app.exit 只置 suppressedByExit=true、不改 desired。motion 的有效值由内核按「系统减少动效 / 用户偏好 / Preset」取最严格者计算（U8），不持久化派生值。",
+      "required": [
+        "preferencesFormatVersion",
+        "userSidHash",
+        "updatedAt",
+        "autostart",
+        "motion",
+        "fullscreen"
+      ],
+      "properties": {
+        "preferencesFormatVersion": {
+          "const": 1
+        },
+        "userSidHash": {
+          "$ref": "#/$defs/Sha256",
+          "description": "用户标识 hash（sha256:<hex>）。_BRIEF 用 userSidHash；Active/Previous 02 既有字段为 userSidHash——两者是否应统一命名待 lead 确认（本轮按 brief 保留 userSidHash）。"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "autostart": {
+          "type": "object",
+          "required": [
+            "desired",
+            "suppressedByExit"
+          ],
+          "properties": {
+            "desired": {
+              "type": "boolean",
+              "description": "用户偏好（默认 true）：主题启用时随登录恢复。app.autostart.set 写本值并清 suppressedByExit。",
+              "default": true
+            },
+            "suppressedByExit": {
+              "type": "boolean",
+              "description": "显式退出抑制（默认 false）：app.exit 置 true；手动启动 Supervisor 成功或 app.autostart.set 清 false。disable 不改本文件。",
+              "default": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "motion": {
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "follow-system",
+                "reduce",
+                "off"
+              ],
+              "description": "全局动效偏好（默认 follow-system；U8）。follow-system=不额外降低；reduce/off 由内核与系统/Preset 取最严格者。",
+              "default": "follow-system"
+            }
+          },
+          "additionalProperties": false
+        },
+        "fullscreen": {
+          "type": "object",
+          "required": [
+            "autoYield"
+          ],
+          "properties": {
+            "autoYield": {
+              "type": "boolean",
+              "description": "全屏自动让路（默认 true；U8）。false 时不因全屏让路；lockscreen/session/power 等安全/系统原因仍由 Supervisor 维护。",
+              "default": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ResolvedBinding": {
+      "type": "object",
+      "description": "每个 surface 的解析结果（02 §5.2、§8.3；INV-05）：routeId/providerId/providerVersion/capabilityVersions/configDigest。一个 Active 中每个 surface 至多一个 binding，且 disabled/degraded 表面不应有 binding（后者由内核保证）。",
+      "required": [
+        "surface",
+        "routeId",
+        "providerId",
+        "providerVersion",
+        "capabilityVersions",
+        "configDigest"
+      ],
+      "properties": {
+        "surface": {
+          "$ref": "#/$defs/Surface"
+        },
+        "routeId": {
+          "$ref": "#/$defs/RouteId"
+        },
+        "providerId": {
+          "$ref": "#/$defs/ProviderId"
+        },
+        "providerVersion": {
+          "$ref": "#/$defs/SemVer"
+        },
+        "capabilityVersions": {
+          "type": "object",
+          "description": "capabilityId → SemVer（map 例外：key 用 CapabilityId，value 为 SemVer）。可空对象。",
+          "propertyNames": {
+            "$ref": "#/$defs/CapabilityId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/SemVer"
+          }
+        },
+        "configDigest": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ResolvedBindingList": {
+      "type": "array",
+      "description": "ResolvedBinding 列表：每个 surface 至多 1 项（02 §6.6/INV-08「每表面 1 live 实例」；contains/maxContains 表达）。可为空数组（如全部表面被用户停用，U18）。",
+      "items": {
+        "$ref": "#/$defs/ResolvedBinding"
+      },
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "surface": {
+                "const": "wallpaper"
+              }
+            },
+            "required": [
+              "surface"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "surface": {
+                "const": "widgets"
+              }
+            },
+            "required": [
+              "surface"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "surface": {
+                "const": "pet"
+              }
+            },
+            "required": [
+              "surface"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "surface": {
+                "const": "input"
+              }
+            },
+            "required": [
+              "surface"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        }
+      ]
+    },
+    "Degradation": {
+      "type": "object",
+      "description": "系统/能力/健康原因的降级条目（02 §5.2；U9）— 与用户 disabledSurfaces 分开。code 用 02 §8.1 的 E_*/W_* 命名形状（不封闭枚举）；routeId 可为 null 或缺席；detail 可缺省。",
+      "required": [
+        "surface",
+        "code"
+      ],
+      "properties": {
+        "surface": {
+          "$ref": "#/$defs/Surface"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[EW]_[A-Z][A-Z0-9_]*$"
+        },
+        "routeId": {
+          "description": "相关 route；不适用/已丢弃时为 null 或缺席（02 示例为 null）。",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RouteId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "additionalProperties": false
+    },
+    "ExternalSnapshot": {
+      "type": "object",
+      "description": "外部 OS 状态快照引用（_BRIEF §3；02 §5.2）。snapshotRef 是不透明引用，provider 拥有其格式，必须在受管存储内；本轮只约束非空字符串、不定义内部格式。digest 为 provider/内核定义的受管外部状态摘要，可 null/缺席；displayId 如 \"primary\"。Previous 中可只用最小三字段 {surface, providerId, snapshotRef}；Baseline 捕获 SHOULD 带 kind/digest/capturedAt。",
+      "required": [
+        "surface",
+        "providerId",
+        "snapshotRef"
+      ],
+      "properties": {
+        "surface": {
+          "$ref": "#/$defs/Surface"
+        },
+        "providerId": {
+          "$ref": "#/$defs/ProviderId"
+        },
+        "kind": {
+          "type": "string",
+          "description": "provider 定义的外部状态种类（例 wallpaper-native-snapshot、weasel-managed-config）。",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "snapshotRef": {
+          "type": "string",
+          "description": "不透明快照引用（必须在受管存储内）；格式由 provider 拥有，本轮不约束。",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "digest": {
+          "description": "受管外部状态摘要（OpaqueDigest）；未捕获/不可用时为 null 或缺席。",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/OpaqueDigest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "displayId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "capturedAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "BaselineGap": {
+      "type": "object",
+      "description": "Baseline 捕获缺口（_BRIEF §3）或 restore-baseline / 无 Previous 回退的恢复缺口（U5）。Gap = {surface, providerId?, code, detail?}（03-ops 草稿 §2.4；detail 可选、建议给出可读说明）；code 用 02 §8.1 的 E_*/W_* 命名形状（缺口码枚举待内核定名，不封闭）。",
+      "required": [
+        "surface",
+        "code"
+      ],
+      "properties": {
+        "surface": {
+          "$ref": "#/$defs/Surface"
+        },
+        "providerId": {
+          "$ref": "#/$defs/ProviderId"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[EW]_[A-Z][A-Z0-9_]*$"
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "additionalProperties": false
+    },
+    "Baseline": {
+      "type": "object",
+      "description": "安装前基线（U4/U5；_BRIEF §3；state\\baseline.json）。v1 不可变、无更新/重采；首次会写外部状态的 ApplyTransaction 在 Validating 校验后、任何外部写入/Prepare 副作用前捕获并原子落盘；三出口/卸载/失败均不删、不覆盖（不丢）。captureComplete=true 当且仅当所需项均已捕获、gaps=[] 且 externalDigest 非空；gaps 非空 ⇒ captureComplete=false（schema 条件约束）。externalDigest 必填、可为 null（无法比对时）；按 02-state 草稿为 sha256:<64hex>，本轮为容纳算法待定只约束 OpaqueDigest（接受 sha256: 值）。gaps 必填数组（可为空）；externalSnapshots 必填（可为空）。",
+      "required": [
+        "baselineFormatVersion",
+        "kind",
+        "baselineId",
+        "userSidHash",
+        "capturedAt",
+        "captureComplete",
+        "source",
+        "externalSnapshots",
+        "externalDigest",
+        "gaps"
+      ],
+      "properties": {
+        "baselineFormatVersion": {
+          "const": 1
+        },
+        "kind": {
+          "const": "baseline"
+        },
+        "baselineId": {
+          "$ref": "#/$defs/BaselineId"
+        },
+        "userSidHash": {
+          "$ref": "#/$defs/Sha256",
+          "description": "用户标识 hash（_BRIEF 用 userSidHash；与 Active 的 userSidHash 是否应统一命名待 lead 确认）。"
+        },
+        "capturedAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "Baseline 原子落盘时刻（首次外部写入前的 Validating）。"
+        },
+        "captureComplete": {
+          "type": "boolean",
+          "description": "是否完整捕获；false 表示有缺口/不可自动捕获项；restore-baseline 在 allowPartial=false 时拒绝 E_APPLY_BASELINE_INCOMPLETE。"
+        },
+        "source": {
+          "description": "v1 仅 \"first-takeover\"（首次接管、任何外部写入前捕获）；未来 baseline.recapture/其它来源另立版本。",
+          "enum": [
+            "first-takeover"
+          ]
+        },
+        "externalSnapshots": {
+          "type": "array",
+          "description": "首次接管前的外部受管快照；可为空（无被改外部项）。",
+          "items": {
+            "$ref": "#/$defs/ExternalSnapshot"
+          }
+        },
+        "externalDigest": {
+          "description": "当前外部摘要的聚合（用于 E_APPLY_BASELINE_CONFLICT 比对）；captureComplete=true 时必须非空；不完整捕获可为 null。格式按 OpaqueDigest（02-state 草稿定为 sha256:<64hex>，算法最终由内核/provider 定）。",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/OpaqueDigest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "description": "捕获缺口（可为空数组）；有缺口时 captureComplete MUST false、captureComplete=true 时 gaps MUST 空（条件约束），detail 建议给出原因。",
+          "items": {
+            "$ref": "#/$defs/BaselineGap"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "captureComplete": {
+                "const": true
+              }
+            },
+            "required": [
+              "captureComplete"
+            ]
+          },
+          "then": {
+            "properties": {
+              "gaps": {
+                "maxItems": 0
+              },
+              "externalDigest": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "gaps": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "gaps"
+            ]
+          },
+          "then": {
+            "properties": {
+              "captureComplete": {
+                "const": false
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "ActiveSnapshot": {
+      "type": "object",
+      "description": "PreviousState.active 的冻结快照（_BRIEF U3；lead 要求的「冻结 Active-like snapshot」）：旧 Active 的完整冻结副本，**不含**文件包装 stateFormatVersion/kind/updatedAt；其余字段与 ActiveState 同名同义（含 sessionId/userSidHash/stateEpoch/...）。按 02-state 草稿 §5.1 的口径：active 内带 sessionId/userSidHash，顶层 PreviousState 不再重复；stateEpoch 与 PreviousState.stateEpoch 必须相等；safeMode MUST false（内核校验；schema 保留字段形状不锁定，便于同构复用）。",
+      "required": [
+        "sessionId",
+        "userSidHash",
+        "stateEpoch",
+        "themeId",
+        "themeVersion",
+        "generation",
+        "profileId",
+        "profileRevision",
+        "presetId",
+        "resolvedProfileDigest",
+        "enabled",
+        "safeMode",
+        "bindings",
+        "degradations",
+        "transactionId",
+        "appliedAt"
+      ],
+      "properties": {
+        "sessionId": {
+          "$ref": "#/$defs/SessionId"
+        },
+        "userSidHash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "stateEpoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "themeId": {
+          "$ref": "#/$defs/ThemeId"
+        },
+        "themeVersion": {
+          "$ref": "#/$defs/SemVer"
+        },
+        "generation": {
+          "$ref": "#/$defs/Generation"
+        },
+        "profileId": {
+          "$ref": "#/$defs/ProfileId"
+        },
+        "profileRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "presetId": {
+          "$ref": "#/$defs/PresetId"
+        },
+        "resolvedProfileDigest": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "旧 Active 的 enabled 原样冻结（可为 false，disable 是成功提交）；回滚到它时新 Active 置 enabled=true。"
+        },
+        "safeMode": {
+          "type": "boolean",
+          "description": "Previous 永不冻结 safeMode=true 的失败态（内核校验；schema 不锁定）。"
+        },
+        "disabledSurfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "bindings": {
+          "$ref": "#/$defs/ResolvedBindingList"
+        },
+        "degradations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Degradation"
+          }
+        },
+        "transactionId": {
+          "$ref": "#/$defs/TxId"
+        },
+        "appliedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "lastHealthyAt": {
+          "description": "最近健康确认时刻；可缺席或 null（本轮宽松；02-state 草稿建议必填）。",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/ActiveBindingConsistency"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "ActiveState": {
+      "type": "object",
+      "description": "当前生效状态（02 §5.2；state\\active.<sessionId>.json）。只能由 Supervisor 在 ApplyTransaction 提交点或 LiveMutation 成功提交时替换；stateEpoch 每次成功替换 +1 并作 CAS。无 Active 时**文件不存在**（不是空串/空对象/transactionId:\"\"）。enabled=false 表示 disable（保留 generation/Profile/外部外观）；safeMode=true 表示补偿失败安全态。disabledSurfaces 缺席按 [] 处理；lastHealthyAt 可 string|null；updatedAt 按 02 §5.2 示例保留为**可选**（02-state 草稿 D14 不列必填，不参与 CAS/恢复）。绑定与 disabled 互斥由 ActiveBindingConsistency 表达。",
+      "required": [
+        "stateFormatVersion",
+        "kind",
+        "sessionId",
+        "userSidHash",
+        "stateEpoch",
+        "themeId",
+        "themeVersion",
+        "generation",
+        "profileId",
+        "profileRevision",
+        "presetId",
+        "resolvedProfileDigest",
+        "enabled",
+        "safeMode",
+        "bindings",
+        "degradations",
+        "transactionId",
+        "appliedAt"
+      ],
+      "properties": {
+        "stateFormatVersion": {
+          "const": 1
+        },
+        "kind": {
+          "const": "active"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/SessionId"
+        },
+        "userSidHash": {
+          "$ref": "#/$defs/Sha256",
+          "description": "SID 的 sha256:<hex>（02 §8.3）；与新增 userSidHash 的命名是否统一待 lead 确认。"
+        },
+        "stateEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "状态纪元；首次提交从 0 起、提交后为 1；每次成功替换 +1 并作 CAS。"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "可选（02 §5.2 示例有；02-state 草稿 D14 不设必填；不参与 CAS/恢复）。"
+        },
+        "themeId": {
+          "$ref": "#/$defs/ThemeId"
+        },
+        "themeVersion": {
+          "$ref": "#/$defs/SemVer"
+        },
+        "generation": {
+          "$ref": "#/$defs/Generation"
+        },
+        "profileId": {
+          "$ref": "#/$defs/ProfileId"
+        },
+        "profileRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "presetId": {
+          "$ref": "#/$defs/PresetId"
+        },
+        "resolvedProfileDigest": {
+          "$ref": "#/$defs/Sha256",
+          "description": "仅覆盖 Profile 有效值（profileId/revision/presetId/overrides/disabledSurfaces/有效选项），不含 bindings/configDigest（02 §5.2）。"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "仅 disable 提交置 false；整体停用。surface 级用户停用走 disabledSurfaces（U18：停用全部表面时 enabled 仍为 true）。"
+        },
+        "safeMode": {
+          "type": "boolean"
+        },
+        "disabledSurfaces": {
+          "type": "array",
+          "description": "用户停用的表面（来自 Profile/surface.setEnabled）；可空；缺席按 [] 处理（_BRIEF/lead 要求尽量宽松；02-state 草稿写必填默认 []）。",
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "bindings": {
+          "$ref": "#/$defs/ResolvedBindingList",
+          "description": "各 surface 的生效 binding；可为空（首次/全部用户停用，U18）。每表面至多 1 个（ResolvedBindingList 的 contains/maxContains）；不得含 disabledSurfaces 中的表面（ActiveBindingConsistency）；被 degrade 的表面无 binding。"
+        },
+        "degradations": {
+          "type": "array",
+          "description": "系统/能力/健康降级条目（与 disabledSurfaces 分开；可并存）。可为空；同一 (surface, code) 由内核去重。",
+          "items": {
+            "$ref": "#/$defs/Degradation"
+          }
+        },
+        "transactionId": {
+          "$ref": "#/$defs/TxId",
+          "description": "最近一次以 ApplyTransaction 写入/替换 Active 的事务；LiveMutation（含 surface.degrade）不改它（U9）。不允许空串；无 Active 时无文件。"
+        },
+        "appliedAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "当前 Active 作为新当前被提交的时间；apply/rollback/recover rollback 写；disable/recover fallback/LiveMutation 不改（02-state 草稿 §4.3）。"
+        },
+        "lastHealthyAt": {
+          "description": "最近健康确认时刻；可缺席或 null（本轮宽松；02-state 草稿建议必填）。LiveMutation/自动同 route 重启不写（U9）。",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/ActiveBindingConsistency"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "PreviousState": {
+      "type": "object",
+      "description": "最近一次健康 Active 的冻结快照（U3；02 §5.2；state\\previous.<sessionId>.json）。只在提交点捕获：apply 切换不同 generation（旧 Active 健康）、显式 rollback 成功（被取代的健康旧 Active）；失败态永不写入；recover rollback 清空；无 Previous 时文件不存在。顶层字段按 02-state 草稿 §5.1：stateFormatVersion/kind/capturedAt/stateEpoch/replacedByTransactionId/active/profileSnapshot/externalSnapshots（sessionId/userSidHash 在 active 内；无顶层 updatedAt）。stateEpoch 必须等于 active.stateEpoch（冗余便捷字段，内核校验）。profileSnapshot 是冻结时完整有效 Profile 值。externalSnapshots 冻结旧 Active 的受管外部快照引用（可空），不含 worker 内存/PID/预览/日志，不复制 pack 字节。",
+      "required": [
+        "stateFormatVersion",
+        "kind",
+        "capturedAt",
+        "stateEpoch",
+        "replacedByTransactionId",
+        "active",
+        "profileSnapshot",
+        "externalSnapshots"
+      ],
+      "properties": {
+        "stateFormatVersion": {
+          "const": 1
+        },
+        "kind": {
+          "const": "previous"
+        },
+        "capturedAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "本事务提交点冻结旧 Active 的时间（replacedByTransactionId 的提交时刻）。"
+        },
+        "stateEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "冻结旧 Active 的 stateEpoch；MUST 等于 active.stateEpoch（冗余便捷字段，不等视为损坏；schema 不表达跨字段相等）。"
+        },
+        "replacedByTransactionId": {
+          "$ref": "#/$defs/TxId",
+          "description": "触发本次冻结的 apply/rollback 事务 ID。Previous 只由已提交事务产生，故必填合法 txId；不接受空串。"
+        },
+        "active": {
+          "$ref": "#/$defs/ActiveSnapshot"
+        },
+        "profileSnapshot": {
+          "$ref": "#/$defs/ProfileSnapshot"
+        },
+        "externalSnapshots": {
+          "type": "array",
+          "description": "冻结时旧 Active 的受管外部快照引用（最小 {surface, providerId, snapshotRef} 即可；可空）。",
+          "items": {
+            "$ref": "#/$defs/ExternalSnapshot"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "TransactionTarget": {
+      "type": "object",
+      "description": "事务目标（03-ops 草稿 §2.2；按 kind 解析后写入，除 recover 的 recoverPath 外冻结）。全部字段可选，由内核按 kind 填对应子集：apply → generation/themeId/themeVersion/profileId/profileChange；rollback → generation/restoreFrom=previous|baseline；recover → generation(回退 Baseline 时 null)/restoreFrom/recoverPath/failedSurface/failedRouteId；disable → generation/themeId/themeVersion/profileId；restore-baseline → generation:null/themeId/themeVersion/profileId/allowPartial/allowOverwriteExternal；uninstall → generation/themeId/themeVersion/profileId/removeProfile。previousSnapshotRef 为旧名兼容（与顶层 preRef 同值；v1 新写者只写 preRef，不指 PreviousState）。",
+      "properties": {
+        "generation": {
+          "description": "目标 generation；restore-baseline 为 null；recover→Baseline 为 null；apply/rollback/recover fallback/disable/uninstall 记对应代。",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Generation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "themeId": {
+          "$ref": "#/$defs/ThemeId"
+        },
+        "themeVersion": {
+          "$ref": "#/$defs/SemVer"
+        },
+        "profileId": {
+          "$ref": "#/$defs/ProfileId"
+        },
+        "profileChange": {
+          "$ref": "#/$defs/TransactionProfileChange"
+        },
+        "restoreFrom": {
+          "enum": [
+            "previous",
+            "baseline",
+            "none"
+          ],
+          "description": "rollback/recover 记录：previous|baseline|none；recover fallback=none。"
+        },
+        "recoverPath": {
+          "enum": [
+            "fallback",
+            "rollback"
+          ],
+          "description": "仅 recover；journal 可更新（初始按策略/可用 route 解析；fallback 失败可转 rollback，是否同事务以 02/03 为准）；最终以 result.recoverPath 为准。"
+        },
+        "failedSurface": {
+          "$ref": "#/$defs/Surface"
+        },
+        "failedRouteId": {
+          "$ref": "#/$defs/RouteId"
+        },
+        "allowPartial": {
+          "type": "boolean",
+          "default": false,
+          "description": "restore-baseline（及无 Previous 的 rollback/recover→Baseline）：允许有缺口时继续部分恢复（U5；默认 false）。"
+        },
+        "allowOverwriteExternal": {
+          "type": "boolean",
+          "default": false,
+          "description": "restore-baseline：允许覆盖与 Baseline 不一致的当前外部状态（默认 false；U5）。"
+        },
+        "removeProfile": {
+          "type": "boolean",
+          "default": false,
+          "description": "uninstall：用户是否选择删除该主题 Profile（U1；默认 false；仅在无其他已安装 generation 且不被 Active/Previous 引用时可删）。"
+        },
+        "previousSnapshotRef": {
+          "type": "string",
+          "description": "旧名兼容（02 的 previousSnapshotRef）：与顶层 preRef 同值；不指 PreviousState。v1 新写者只写 preRef；本字段可选。",
+          "pattern": "^transactions/tx-[0-9A-HJKMNP-TV-Z]{26}\\.pre\\.json$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TransactionResult": {
+      "type": "object",
+      "description": "事务终态/成功结果摘要（03-ops 草稿 §2.3；【新增】；可选，按 kind 取子集）。无 Active（restore-baseline/uninstall）时 generation/stateEpoch/profileRevision 可为 null 或省略；restore-baseline 有缺口时 restoreComplete=false 且 restoreGaps 非空（U5；result.restoreGaps 与 journal 顶层 restoreGaps 镜像）；uninstall 用 profileRetained/profileRetentionReason/removedGeneration/uninstallComplete。profileRetentionReason 枚举尚未统一（见字段说明）。",
+      "properties": {
+        "generation": {
+          "description": "提交后 Active 的 generation；无 Active（restore-baseline/uninstall）为 null。",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Generation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stateEpoch": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "profileRevision": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "recoverPath": {
+          "enum": [
+            "fallback",
+            "rollback"
+          ]
+        },
+        "degradedSurfaces": {
+          "type": "array",
+          "description": "本次提交带降级（非全部成功）的表面；与 Active.degradations 对应。",
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "uniqueItems": true
+        },
+        "restoreComplete": {
+          "type": "boolean",
+          "description": "restore-baseline / 无 Previous 回退：false 当且仅当 restoreGaps 非空；不得把部分恢复报成完整成功。"
+        },
+        "restoreGaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BaselineGap"
+          }
+        },
+        "safeMode": {
+          "type": "boolean"
+        },
+        "profileRetained": {
+          "type": "boolean",
+          "description": "uninstall 是否保留 Profile（U1）。"
+        },
+        "profileRetentionReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "保留 Profile 的原因。removeProfile=false → removeProfile-false；同 themeId 还有其他已安装 generation → other-generation-installed；仍被 Active/Previous 引用 → active-or-previous-reference。",
+          "enum": [
+            "removeProfile-false",
+            "other-generation-installed",
+            "active-or-previous-reference"
+          ]
+        },
+        "removedGeneration": {
+          "$ref": "#/$defs/Generation"
+        },
+        "uninstallComplete": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TransactionStep": {
+      "type": "object",
+      "description": "uninstall 可续跑步骤台账（03-ops 草稿 §2.6；【新增】）。Step = {stepId, kind, state, attempts, startedAt?, completedAt?, error?, evidence?}；每步先写 running 再做；succeeded/skipped 重入不重做；skipped 须在 evidence 记原因。kind 枚举按 03-ops 草稿；stepId 可为稳定语义名（如 end-stage-preview）或与 kind 同值。",
+      "required": [
+        "stepId",
+        "kind",
+        "state",
+        "attempts"
+      ],
+      "properties": {
+        "stepId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "enum": [
+            "end-preview",
+            "disable",
+            "restore-baseline",
+            "detach-active",
+            "detach-previous",
+            "remove-profile",
+            "trash-pack",
+            "purge-pack",
+            "finalize"
+          ]
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "running",
+            "succeeded",
+            "skipped",
+            "failed"
+          ]
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "startedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "completedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "error": {
+          "$ref": "#/$defs/ErrorObject"
+        },
+        "evidence": {
+          "type": "object",
+          "description": "步骤证据/原因（自由形态；map 例外）。如 skipped 原因 {reason, detail}、tombstone 相对路径等；不含绝对用户路径/凭据。",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "TransactionJournal": {
+      "type": "object",
+      "description": "ApplyTransaction journal（transactions\\<txId>.json；02 §6.3；03-ops 草稿 §2.1）。先写 journal 再做事；未到 Committed 永不视为成功；终态后归档。版本用 txFormatVersion:1（03-ops 草稿；02 未定义事务版本字段；若 lead 决定沿用 stateFormatVersion 则统一改名）。`preRef` 为数据根相对 POSIX 路径 transactions/<txId>.pre.json（即简报/任务的 preRef；02 旧名 previousSnapshotRef 可在 target 中作可选兼容同值）；pre 必须存在。state 枚举按 02；kind 按 02（enable 复用 apply）。error：Aborted/RolledBack/Failed 必填；Committed 时不得有（条件约束）。",
+      "required": [
+        "txFormatVersion",
+        "kind",
+        "txId",
+        "sessionId",
+        "state",
+        "createdAt",
+        "updatedAt",
+        "target",
+        "preRef"
+      ],
+      "properties": {
+        "txFormatVersion": {
+          "const": 1
+        },
+        "kind": {
+          "enum": [
+            "apply",
+            "rollback",
+            "recover",
+            "disable",
+            "restore-baseline",
+            "uninstall"
+          ],
+          "description": "事务种类（02 §6.3）；没有 enable kind（enable 复用 apply）。"
+        },
+        "txId": {
+          "$ref": "#/$defs/TxId"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/SessionId"
+        },
+        "state": {
+          "enum": [
+            "Validating",
+            "Preparing",
+            "Committing",
+            "HealthChecking",
+            "RollingBack",
+            "Committed",
+            "Aborted",
+            "RolledBack",
+            "Failed"
+          ],
+          "description": "事务状态（02 §6.3）。终态：Committed/Aborted/RolledBack/Failed。"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "completedAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "进入终态时写（可选）。"
+        },
+        "target": {
+          "$ref": "#/$defs/TransactionTarget"
+        },
+        "preRef": {
+          "type": "string",
+          "description": "数据根相对 POSIX 路径 transactions/<txId>.pre.json；与 target.previousSnapshotRef（若存在）同值；**pre 必须存在**，缺失/不可读按合同违反（不提升 target、进安全态、记 E_STATE_CORRUPT 级诊断，02 §6.3）。MUST 与 txId 对应。",
+          "pattern": "^transactions/tx-[0-9A-HJKMNP-TV-Z]{26}\\.pre\\.json$"
+        },
+        "restoreGaps": {
+          "type": "array",
+          "description": "restore-baseline（及无 Previous 的 rollback/recover→Baseline）的恢复缺口；只追加、不静默删除；终态与 result.restoreGaps 镜像；可为空。",
+          "items": {
+            "$ref": "#/$defs/BaselineGap"
+          },
+          "default": []
+        },
+        "steps": {
+          "type": "array",
+          "description": "uninstall 的幂等续跑步骤台账（03-ops 草稿要求 uninstall 必填非空；schema 只约束形状，不在状态层强制）；其他 kind 可省略/空。",
+          "items": {
+            "$ref": "#/$defs/TransactionStep"
+          },
+          "default": []
+        },
+        "warnings": {
+          "type": "array",
+          "description": "事务 warnings（只允许 severity=warning；如 W_PROFILE_OPTION_STALE、W_APPLY_DEGRADED）；不改变 state。",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Diagnostic"
+              },
+              {
+                "properties": {
+                  "severity": {
+                    "const": "warning"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "resolvedBindings": {
+          "$ref": "#/$defs/ResolvedBindingList",
+          "description": "Preparing 解析结果（02 §6.3 提到 journal 记 resolvedBindings/workerPlan/步骤；03-ops 草稿 §2.1 字段表未列 → 保留为可选以兼容 02，待 lead 统一）。"
+        },
+        "workerPlan": {
+          "description": "Preparing 的 worker 准备计划（02 §6.3 提到、字段未冻结；03-ops 草稿 §2.1 字段表未列）。本轮不约束结构（明确例外），待内核/lead 细化；不伪造必填字段。"
+        },
+        "result": {
+          "$ref": "#/$defs/TransactionResult"
+        },
+        "error": {
+          "$ref": "#/$defs/ErrorObject"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "Aborted",
+                  "RolledBack",
+                  "Failed"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "Committed"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "TransactionPre": {
+      "type": "object",
+      "description": "transactions\\<txId>.pre.json（03-ops 草稿 §2.4；02 §6.3）：Validating 中 Baseline 落盘后、任何外部写入/Prepare 副作用前写一次，此后只读；含旧 Active/Previous/Profile/外部快照 + 旧 configDigests。版本 txFormatVersion:1；捕获时点 capturedAt；active/previous/profile **必填但可为 null**（首次 apply / 无 Previous）；externalSnapshots/configDigests 必填（可为空）。恢复/回滚只信这份 pre，不重放 Profile。flags 随 pre 冻结 restore-baseline 授权（权威仍 journal.target）。",
+      "required": [
+        "txFormatVersion",
+        "txId",
+        "kind",
+        "sessionId",
+        "capturedAt",
+        "active",
+        "previous",
+        "profile",
+        "externalSnapshots",
+        "configDigests"
+      ],
+      "properties": {
+        "txFormatVersion": {
+          "const": 1
+        },
+        "txId": {
+          "$ref": "#/$defs/TxId"
+        },
+        "kind": {
+          "enum": [
+            "apply",
+            "rollback",
+            "recover",
+            "disable",
+            "restore-baseline",
+            "uninstall"
+          ]
+        },
+        "sessionId": {
+          "$ref": "#/$defs/SessionId"
+        },
+        "capturedAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "Validating 中捕获时点；在 Baseline 落盘之后、任何外部写入/Prepare 副作用之前。"
+        },
+        "active": {
+          "description": "Validating 时点的旧 ActiveState 完整值；首次 apply 为 null。",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ActiveState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "previous": {
+          "description": "Validating 时点的旧 PreviousState 完整值；无 Previous 为 null。",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/PreviousState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "profile": {
+          "description": "Validating 时点的旧 Profile 完整值（profileFormatVersion/themeId/profileId/revision/presetId/overrides/disabledSurfaces/updatedAt）；首次提交前无 Profile 为 null。回滚旧值以新 revision 写回（02/03）。",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Profile"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "externalSnapshots": {
+          "type": "array",
+          "description": "Validating 时点捕获/持有的外部快照引用；可为空。",
+          "items": {
+            "$ref": "#/$defs/ExternalSnapshot"
+          }
+        },
+        "configDigests": {
+          "type": "object",
+          "description": "旧 Active 各 binding 的 configDigest：surface → sha256:<64hex>（map 例外）；默认 {}；无 binding 可缺省键。",
+          "propertyNames": {
+            "$ref": "#/$defs/Surface"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Sha256"
+          }
+        },
+        "flags": {
+          "type": "object",
+          "description": "随 pre 冻结的 restore-baseline 授权（默认 false）；权威仍在 journal.target，恢复日志/审计可独立读。",
+          "properties": {
+            "allowPartial": {
+              "type": "boolean",
+              "default": false
+            },
+            "allowOverwriteExternal": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "LiveMutationRequested": {
+      "type": "object",
+      "description": "LiveMutation 的请求/目标值（02 §6.6 未冻结子结构；本轮冻结以下可选字段，全部可选，按 kind 取用；unknown 键拒绝）。profile.apply：profileId (+ presetId? + changes[] 或 overrides)；surface.setEnabled：surface+enabled；surface.rebuild/surface.retry：surface(+routeId?)；surface.degrade：surface+code(+routeId?/detail?)（由 Supervisor 写入，不是客户端请求）。",
+      "properties": {
+        "profileId": {
+          "$ref": "#/$defs/ProfileId"
+        },
+        "presetId": {
+          "$ref": "#/$defs/PresetId"
+        },
+        "changes": {
+          "type": "array",
+          "description": "profile.apply 的选项变更（与 overrides 二选一；本轮 schema 不在 op 记录层强制 XOR，核验在内核/请求校验）。",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/OptionChange"
+          }
+        },
+        "overrides": {
+          "$ref": "#/$defs/OptionOverrides"
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "code": {
+          "type": "string",
+          "description": "surface.degrade 写入 degradations 的错误码（形状 E_*/W_*）。",
+          "pattern": "^[EW]_[A-Z][A-Z0-9_]*$"
+        },
+        "routeId": {
+          "$ref": "#/$defs/RouteId"
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "additionalProperties": false
+    },
+    "LiveMutationResult": {
+      "type": "object",
+      "description": "LiveMutation 终态/成功结果摘要（03-ops 草稿 §3.1；【新增】；可选，按 kind 取子集）：profileWritten、profileRevision、stateEpoch、configDigests、degradationCleared、removedBinding、addedDegradation。本轮另附 degradedSurfaces（可选摘要；03-ops 未列，待 lead 确认）；degradationCleared 的布尔语义为本轮拟定，待 lead 确认。",
+      "properties": {
+        "profileWritten": {
+          "type": "boolean",
+          "description": "本 op 是否写入了 Profile（profile.apply / surface.setEnabled 成功改了 Profile 时为 true；rebuild/retry/degrade 为 false/省略）。"
+        },
+        "profileRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stateEpoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "configDigests": {
+          "type": "object",
+          "description": "surface → op 后新 configDigest（map 例外）。",
+          "propertyNames": {
+            "$ref": "#/$defs/Surface"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Sha256"
+          }
+        },
+        "degradationCleared": {
+          "type": "boolean",
+          "description": "是否清除了该表面的 degradation（surface.retry / setEnabled(true) 成功时）；布尔语义为本轮拟定。"
+        },
+        "removedBinding": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ResolvedBinding"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "被移除的 binding（如 surface.degrade / setEnabled(false)）；无则 null/省略。"
+        },
+        "addedDegradation": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Degradation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "新增的 degradation（surface.degrade）；无则 null/省略。"
+        },
+        "degradedSurfaces": {
+          "type": "array",
+          "description": "可选：op 后处于降级状态的表面摘要（本轮附加；与 addedDegradation 对应）。",
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "LiveMutation": {
+      "type": "object",
+      "description": "轻量状态变更 op 记录（state\\ops\\<opId>.json；02 §6.6；03-ops 草稿 §3.1）。不建 ApplyTransaction、不换 generation；与事务/预览/试用共享 OpGate。kind 在 02 四种之外新增 surface.degrade（U9：仅 Supervisor HealthMonitor/启动对齐发起，trigger 为 health|startup，无客户端入口）。trigger 可选（默认 client）；surface.degrade 必填且不得为 client；其他 kind 只允许 client（条件约束）。expectedRevision：profile.apply 必填（Profile CAS），surface.setEnabled 可选，其他 kind 不使用；其余条件见 allOf。error：Aborted/RolledBack/Failed 必填；Committed 时不得有。",
+      "required": [
+        "opFormatVersion",
+        "opId",
+        "kind",
+        "sessionId",
+        "state",
+        "correlationId",
+        "targets",
+        "requested",
+        "preSnapshotRef",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "opFormatVersion": {
+          "const": 1
+        },
+        "opId": {
+          "$ref": "#/$defs/OpId"
+        },
+        "kind": {
+          "enum": [
+            "profile.apply",
+            "surface.rebuild",
+            "surface.retry",
+            "surface.setEnabled",
+            "surface.degrade"
+          ],
+          "description": "LiveMutation 种类：02 四种 + U9 新增 surface.degrade。"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/SessionId"
+        },
+        "state": {
+          "enum": [
+            "Validating",
+            "Applying",
+            "Verifying",
+            "RollingBack",
+            "RolledBack",
+            "Committed",
+            "Aborted",
+            "Failed"
+          ],
+          "description": "状态：Validating→Applying→Verifying→Committed；失败 RollingBack→RolledBack|Failed；校验/未生效失败 Aborted（终态）。"
+        },
+        "correlationId": {
+          "$ref": "#/$defs/OpId",
+          "description": "MUST 等于 opId（02 §6.6 «correlationId=opId»；跨字段不变量由内核保证）。"
+        },
+        "trigger": {
+          "enum": [
+            "client",
+            "health",
+            "startup"
+          ],
+          "description": "触发来源（U9；_BRIEF：可选，统一用 trigger，不用 origin）。client=用户/管理客户端；health=HealthMonitor（surface.degrade）；startup=启动对齐（surface.degrade）。surface.degrade 必填且只能 health|startup；其他 kind 缺席按 client 解释、出现时只能 client。",
+          "default": "client"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Profile CAS 期望 revision：profile.apply 必填（条件约束）；surface.setEnabled 可选；其他 kind 不使用。"
+        },
+        "targets": {
+          "type": "array",
+          "description": "受影响表面（03-ops 草稿 §3.1：surface[]；profile.apply=按 optionBindings 解析出的表面；surface.*=恰 1 个）。minItems 1、唯一。",
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "requested": {
+          "$ref": "#/$defs/LiveMutationRequested",
+          "description": "按 kind 的规范化请求（见 LiveMutationRequested）。"
+        },
+        "preSnapshotRef": {
+          "type": "string",
+          "description": "数据根相对 POSIX 路径 state/ops/<opId>.pre.json（03-ops 草稿 §3.1；02 用 Windows 反斜杠展示同一位置）；只写一次、只读；缺失/不可读按恢复错误。",
+          "pattern": "^state/ops/op-[0-9A-HJKMNP-TV-Z]{26}\\.pre\\.json$"
+        },
+        "result": {
+          "$ref": "#/$defs/LiveMutationResult"
+        },
+        "error": {
+          "$ref": "#/$defs/ErrorObject"
+        },
+        "warnings": {
+          "type": "array",
+          "description": "op warnings（仅 severity=warning；不改成功/失败判定）；可选。",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Diagnostic"
+              },
+              {
+                "properties": {
+                  "severity": {
+                    "const": "warning"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "completedAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "进入终态时写（可选）。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "surface.degrade"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "trigger"
+            ],
+            "properties": {
+              "trigger": {
+                "enum": [
+                  "health",
+                  "startup"
+                ]
+              },
+              "requested": {
+                "required": [
+                  "surface",
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "profile.apply"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "expectedRevision"
+            ],
+            "properties": {
+              "trigger": {
+                "enum": [
+                  "client"
+                ]
+              },
+              "requested": {
+                "required": [
+                  "profileId"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "surface.rebuild",
+                  "surface.retry",
+                  "surface.setEnabled"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "trigger": {
+                "enum": [
+                  "client"
+                ]
+              },
+              "requested": {
+                "required": [
+                  "surface"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "surface.setEnabled"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "requested": {
+                "required": [
+                  "enabled"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "Aborted",
+                  "RolledBack",
+                  "Failed"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "Committed"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "LiveMutationPre": {
+      "type": "object",
+      "description": "state\\ops\\<opId>.pre.json（03-ops 草稿 §3.2；02 §6.6）：op 写前一次写、只读；用于崩溃/失败回滚受影响 worker、Profile（若已写）、Active 旧值，不重放 Profile。字段：opFormatVersion/opId/kind/capturedAt/trigger?；profile=旧 Profile 完整值或 null；active=旧 Active 相关字段子集（LiveMutationPreActive）；configDigests=旧 surface→旧 configDigest；target=本次目标值（LiveMutationPreTarget，必填）。surface.degrade 的 pre 必须含旧 bindings/degradations/stateEpoch（由 active 与 configDigests 覆盖）。",
+      "required": [
+        "opFormatVersion",
+        "opId",
+        "kind",
+        "capturedAt",
+        "profile",
+        "active",
+        "configDigests",
+        "target"
+      ],
+      "properties": {
+        "opFormatVersion": {
+          "const": 1
+        },
+        "opId": {
+          "$ref": "#/$defs/OpId"
+        },
+        "kind": {
+          "enum": [
+            "profile.apply",
+            "surface.rebuild",
+            "surface.retry",
+            "surface.setEnabled",
+            "surface.degrade"
+          ]
+        },
+        "capturedAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "op 写前捕获时点（与 journal 的 createdAt 对应）。"
+        },
+        "trigger": {
+          "enum": [
+            "client",
+            "health",
+            "startup"
+          ],
+          "default": "client"
+        },
+        "profile": {
+          "description": "op 前 Profile 完整值（profileFormatVersion/themeId/profileId/revision/presetId/overrides/disabledSurfaces/updatedAt）或 null。改动型 op（profile.apply / surface.setEnabled）回滚 Profile 时旧值以新 revision 写回。",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Profile"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active": {
+          "$ref": "#/$defs/LiveMutationPreActive",
+          "description": "op 前 Active 相关字段（含 02 要求的 stateEpoch/enabled/disabledSurfaces/bindings/degradations/profileRevision/resolvedProfileDigest）。"
+        },
+        "configDigests": {
+          "type": "object",
+          "description": "op 前受影响/已绑定表面的旧 configDigest：surface → sha256:<64hex>（map 例外）；默认 {}。",
+          "propertyNames": {
+            "$ref": "#/$defs/Surface"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Sha256"
+          }
+        },
+        "target": {
+          "$ref": "#/$defs/LiveMutationPreTarget"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PreviewHarness": {
+      "type": "object",
+      "description": "PreviewSession.harnesses[] 项（U6；_BRIEF §3；03-ops 草稿 §5.2）：仅 input Stage 只读 harness（WeaselThemePreview）。不是 WorkerInstance、不是 provider capability、不进 Plan/路由；input Stage 的 READY/失败/降级在此表达，不进入 surfaces[]/degradedSurfaces[]。harnessId 本轮固定 weasel-theme-preview，kind 固定 input-preview，capability 固定 input.preview.native；status 枚举 preparing|active|failed|unsupported（不另设 unavailable：本机能力不可用/未构建→unsupported，尝试失败→failed；reasons[] 说明原因）。desktop-trial 不允许出现（PreviewSession 条件约束）。startedAt/updatedAt 为 03-ops 草稿新增的可选诊断时点。",
+      "required": [
+        "harnessId",
+        "kind",
+        "capability",
+        "status"
+      ],
+      "properties": {
+        "harnessId": {
+          "const": "weasel-theme-preview"
+        },
+        "kind": {
+          "const": "input-preview"
+        },
+        "capability": {
+          "const": "input.preview.native"
+        },
+        "status": {
+          "enum": [
+            "preparing",
+            "active",
+            "failed",
+            "unsupported"
+          ]
+        },
+        "version": {
+          "$ref": "#/$defs/SemVer"
+        },
+        "generation": {
+          "$ref": "#/$defs/Generation",
+          "description": "input Stage 当前/目标好代；可与会话 generation 不同。"
+        },
+        "lastGoodGeneration": {
+          "description": "上一好 generation（旧帧保留时不得提前改写）；无则 null/缺席。",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Generation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "$ref": "#/$defs/ErrorObject",
+          "description": "failed 时应有；用既有 E_PREVIEW_* 等码，不新增域。"
+        },
+        "reasons": {
+          "type": "array",
+          "description": "机器可读原因码/token（优先既有 E_PREVIEW_*/W_PREVIEW_*；如需正式错误码必须回写 02 §8.1）；failed/unsupported 时非空；人类文本在 error.message/诊断。",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "uniqueItems": true
+        },
+        "startedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PreviewImageRef": {
+      "type": "object",
+      "description": "预览帧图像引用（02 §6.4）。path 必须在 previews\\<previewId>\\ 或受管预览缓存内（schema 只能校验「相对 POSIX、无盘符/反斜杠/.. 段」，目录归属与 hash 校验由内核保证）；sha256 为裸 64 位小写 hex（本轮决定；若 lead 统一用 sha256: 前缀则调整 pattern）。",
+      "required": [
+        "path",
+        "sha256",
+        "width",
+        "height",
+        "mime"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "受管预览路径（相对、POSIX、不含 ..）；例 previews/pv-<ULID>/frames/wallpaper-0001.png。",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/Hex64"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mime": {
+          "type": "string",
+          "pattern": "^image/[a-z0-9][a-z0-9.+-]*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PreviewFrame": {
+      "type": "object",
+      "description": "预览帧（02 §6.4；05 §9.2）。generation 必须是真实来源代；updating 期间旧帧保留须标 stale，不得改标新代。可附 routeId/fidelity/captureMethod/presentedAt/stale（02「可附…」+ 05 元数据）。surface 对 worker 表面取 wallpaper/widgets/pet；input harness 样例帧允许 surface:\"input\" + fixture（仅 frames[] 可含 input；surfaces[]/degradedSurfaces[] 永不含 input，U6）。fixture 为样例元数据：接受字符串（样例 ID）或对象（自由形态；05 未冻结其结构，map 例外）。",
+      "required": [
+        "generation",
+        "capturedAt",
+        "imageRef"
+      ],
+      "properties": {
+        "surface": {
+          "description": "帧所属表面；input 仅用于 input Stage harness 样例帧（fixture 帧）。",
+          "$ref": "#/$defs/Surface"
+        },
+        "generation": {
+          "$ref": "#/$defs/Generation"
+        },
+        "capturedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "imageRef": {
+          "$ref": "#/$defs/PreviewImageRef"
+        },
+        "fixture": {
+          "description": "样例标识（字符串）或样例元数据（对象，结构未冻结；如固定 Context/Status 样例）。仅为预览证据，不入 pack。",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "object",
+              "additionalProperties": true
+            }
+          ]
+        },
+        "routeId": {
+          "$ref": "#/$defs/RouteId"
+        },
+        "fidelity": {
+          "enum": [
+            "exact",
+            "approx",
+            "schematic"
+          ],
+          "description": "保真标签（05 §9.2：真实渲染/合成近似/示意）；input harness 样例通常为 approx。"
+        },
+        "captureMethod": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "presentedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "stale": {
+          "type": "boolean",
+          "description": "updating 期间旧帧保留时 MUST 标 true（默认 false/缺席）；不得把旧帧改标新 generation。"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PreviewMetric": {
+      "type": "object",
+      "description": "预览指标采样（03-ops 草稿 §5.3：沿用 02 §7.4 metrics 载荷，另加 sampledAt、surface?；PreviewSession.metrics[] 引用采样）。sampledAt 与 windowMs 必填；仅预览目录、低频有界，不逐帧/逐键，不构成性能结论；时间/周期由 03/04/05 定。",
+      "required": [
+        "sampledAt",
+        "windowMs"
+      ],
+      "properties": {
+        "sampledAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "采样时点（03-ops 新增；本轮定为必填）。"
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface",
+          "description": "该采样归属表面（可选；worker 表面为主，input harness 资源亦可标 input）。"
+        },
+        "windowMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cpuMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "privateBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "workingSetBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gpuMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "droppedFrames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "details": {
+          "type": "object",
+          "description": "自由形态细节；map 例外：additionalProperties:true。",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "TrialRestorePoint": {
+      "type": "object",
+      "description": "desktop-trial 恢复点（U10）：进入 trial 前当前 live Active 事实的完整快照（ActiveState 完整对象）＋capturedAt。v1 desktop-trial 仅在已有健康 live Active 时允许（UC-16 §4）；无 Active 时不得进入 trial（仅用 Stage）。",
+      "required": [
+        "capturedAt",
+        "active"
+      ],
+      "properties": {
+        "capturedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "active": {
+          "$ref": "#/$defs/ActiveState",
+          "description": "进入 trial 前 live ActiveState 完整快照；必填且非 null。"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PreviewTrial": {
+      "type": "object",
+      "description": "PreviewSession.trial（仅 target:\"desktop-trial\"；U10；_BRIEF §3）：{startedAt, restorePoint:{capturedAt, active:<ActiveState 完整快照>}, pausedLiveWorkerIds?[]}。desktop-trial 必带 trial；stage 不得带 trial（PreviewSession 条件约束）。恢复点=进入 trial 前当前 live Active 事实；trial 不写 Active/Profile/Previous。",
+      "required": [
+        "startedAt",
+        "restorePoint"
+      ],
+      "properties": {
+        "startedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "restorePoint": {
+          "$ref": "#/$defs/TrialRestorePoint"
+        },
+        "pausedLiveWorkerIds": {
+          "type": "array",
+          "description": "被暂停/隐藏但未销毁的 live workerId 列表（U10 可选字段）；可空/缺席。",
+          "items": {
+            "$ref": "#/$defs/WorkerId"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "PreviewSession": {
+      "type": "object",
+      "description": "预览会话（previews\\<previewId>\\session.json；02 §6.4；U6/U10/U12；03-ops 草稿 §5.1）。只写预览目录/缓存；不写 Profile/Active/Previous/Baseline、不部署/写真实 IME。previewFormatVersion:1。surfaces[]/degradedSurfaces[] 只列 worker 表面（wallpaper|widgets|pet；绝不含 input，U6）；input Stage 只在 harnesses[] 表达；desktop-trial 不允许 harness 且必带 trial、surfaces 非空；stage 不得带 trial。generation 可为 null（preparing/首次 failed）；候选新代放 pendingGeneration；逐表面好代可放 surfaceGenerations；frames[].generation 必须是真实来源代。degraded 为派生标志：true ⇔ degradedSurfaces 非空 或（stage）harnesses[] 任一 status∈{failed,unsupported}（schema 条件约束；degradedSurfaces 必须 ⊆ surfaces[]）。status ended 时 endReason 必填；failed 可缺席。harnesses 缺席按 [] 处理（_BRIEF/lead 宽松要求；03-ops 草稿写必填默认 []）。",
+      "required": [
+        "previewFormatVersion",
+        "previewId",
+        "sourceSessionId",
+        "target",
+        "status",
+        "generation",
+        "surfaces",
+        "degradedSurfaces",
+        "frames",
+        "diagnostics",
+        "metrics",
+        "degraded",
+        "expiresAt",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "previewFormatVersion": {
+          "const": 1
+        },
+        "previewId": {
+          "$ref": "#/$defs/PreviewId"
+        },
+        "sourceSessionId": {
+          "$ref": "#/$defs/SourceSessionId"
+        },
+        "target": {
+          "enum": [
+            "stage",
+            "desktop-trial"
+          ],
+          "description": "预览目标：stage（隔离/局部；input 仅只读 harness）| desktop-trial（真实桌面试用；仅可恢复的桌面表面，不含 input/真实 IME）。创建后不变。"
+        },
+        "status": {
+          "enum": [
+            "preparing",
+            "active",
+            "updating",
+            "ended",
+            "failed"
+          ],
+          "description": "会话状态（02 §6.4）：preparing→active↔updating；终态 ended|failed。degraded 是标志不是状态。"
+        },
+        "generation": {
+          "description": "当前呈现/已提交的好代；preparing/首次 failed 可为 null；updating 保持旧好代。可与 live 同 hash，但 preview worker/命名空间/绑定独立（U12）。",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Generation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastGoodGeneration": {
+          "description": "最近确认成功的好代（回退锚点）；正常与 generation 一致；首次无好代为 null/缺席。",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Generation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pendingGeneration": {
+          "$ref": "#/$defs/Generation",
+          "description": "preparing/updating 中的候选代（03-ops 新增，可选）；不作为帧/展示的真实来源；成功→generation，失败清除并记诊断。"
+        },
+        "surfaceGenerations": {
+          "type": "object",
+          "description": "逐表面实际显示的好代（03-ops 新增，可选）：surface → generation；键 ⊆ surfaces[]；缺省表示同 generation；部分表面更新成功时记录真实代（旧帧不得改标新代）。map 例外。",
+          "propertyNames": {
+            "$ref": "#/$defs/WorkerSurface"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Generation"
+          }
+        },
+        "surfaces": {
+          "type": "array",
+          "description": "参与预览的 worker-backed 表面（仅 wallpaper|widgets|pet；**不含 input**，U6）。Stage 仅 input 时可为空（由 harnesses[] 表达）；desktop-trial 必须非空（条件约束）。",
+          "items": {
+            "$ref": "#/$defs/WorkerSurface"
+          },
+          "uniqueItems": true
+        },
+        "degradedSurfaces": {
+          "type": "array",
+          "description": "降级的 worker 表面（⊆ surfaces[]；仅 wallpaper|widgets|pet）；input harness 的失败/降级不在此列（见 harnesses[]/diagnostics[]）。必填数组，可为空。",
+          "items": {
+            "$ref": "#/$defs/WorkerSurface"
+          },
+          "uniqueItems": true
+        },
+        "harnesses": {
+          "type": "array",
+          "description": "input Stage 只读 harness 列表（U6；_BRIEF §3）。缺席按 [] 处理；desktop-trial 下必须为空/缺席（条件约束）。",
+          "items": {
+            "$ref": "#/$defs/PreviewHarness"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "trial": {
+          "$ref": "#/$defs/PreviewTrial",
+          "description": "desktop-trial 恢复点/试用信息（U10）。仅 target:\"desktop-trial\" 必带；stage 不得带（条件约束）。"
+        },
+        "frames": {
+          "type": "array",
+          "description": "预览帧（可含 worker 表面帧与 input harness 样例帧）；旧帧不得改标新代。",
+          "items": {
+            "$ref": "#/$defs/PreviewFrame"
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "description": "诊断项（02 §7.4 形态）；可为空。",
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          }
+        },
+        "metrics": {
+          "type": "array",
+          "description": "指标采样（03-ops 细化：sampledAt/windowMs 必填）；可为空。",
+          "items": {
+            "$ref": "#/$defs/PreviewMetric"
+          }
+        },
+        "degraded": {
+          "type": "boolean"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "TTL 到期时刻（初始默认 30min，02 §7.5）；终态保留原值。"
+        },
+        "endReason": {
+          "description": "结束原因：closed|expired|replaced|error；status=ended 时必填（条件约束）；failed 可缺席；未结束可为 null/缺席。",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "closed",
+            "expired",
+            "replaced",
+            "error",
+            null
+          ]
+        },
+        "endedAt": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "进入 ended/failed 的时点（03-ops 新增，可选）。"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "target": {
+                "const": "stage"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "trial"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "target": {
+                "const": "desktop-trial"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "then": {
+            "required": [
+              "trial"
+            ],
+            "properties": {
+              "harnesses": {
+                "maxItems": 0
+              },
+              "surfaces": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ended"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "endReason"
+            ],
+            "properties": {
+              "endReason": {
+                "enum": [
+                  "closed",
+                  "expired",
+                  "replaced",
+                  "error"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "degradedSurfaces": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "degradedSurfaces"
+            ]
+          },
+          "then": {
+            "properties": {
+              "degraded": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "harnesses": {
+                "contains": {
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "failed",
+                        "unsupported"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "harnesses"
+            ]
+          },
+          "then": {
+            "properties": {
+              "degraded": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "degraded": {
+                "const": true
+              }
+            },
+            "required": [
+              "degraded"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "degradedSurfaces": {
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "degradedSurfaces"
+                ]
+              },
+              {
+                "properties": {
+                  "harnesses": {
+                    "contains": {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "failed",
+                            "unsupported"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "harnesses"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "degradedSurfaces": {
+                "contains": {
+                  "const": "wallpaper"
+                }
+              }
+            },
+            "required": [
+              "degradedSurfaces"
+            ]
+          },
+          "then": {
+            "properties": {
+              "surfaces": {
+                "contains": {
+                  "const": "wallpaper"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "degradedSurfaces": {
+                "contains": {
+                  "const": "widgets"
+                }
+              }
+            },
+            "required": [
+              "degradedSurfaces"
+            ]
+          },
+          "then": {
+            "properties": {
+              "surfaces": {
+                "contains": {
+                  "const": "widgets"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "degradedSurfaces": {
+                "contains": {
+                  "const": "pet"
+                }
+              }
+            },
+            "required": [
+              "degradedSurfaces"
+            ]
+          },
+          "then": {
+            "properties": {
+              "surfaces": {
+                "contains": {
+                  "const": "pet"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "ActiveBindingConsistency": {
+      "description": "Active 不变式（_BRIEF U18；02 §5.2）：disabledSurfaces ∩ bindings[].surface = ∅。enabled=false 时 bindings 为停用前快照，仍遵守该互斥；degradations 不受此限（可与 binding 并存，如 fallback）。按 surface 逐个用 if/then 表达；跨字段其余一致性（profileRevision 等）由内核校验。",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "disabledSurfaces": {
+                "contains": {
+                  "const": "wallpaper"
+                }
+              }
+            },
+            "required": [
+              "disabledSurfaces"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bindings": {
+                "not": {
+                  "contains": {
+                    "properties": {
+                      "surface": {
+                        "const": "wallpaper"
+                      }
+                    },
+                    "required": [
+                      "surface"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "disabledSurfaces": {
+                "contains": {
+                  "const": "widgets"
+                }
+              }
+            },
+            "required": [
+              "disabledSurfaces"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bindings": {
+                "not": {
+                  "contains": {
+                    "properties": {
+                      "surface": {
+                        "const": "widgets"
+                      }
+                    },
+                    "required": [
+                      "surface"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "disabledSurfaces": {
+                "contains": {
+                  "const": "pet"
+                }
+              }
+            },
+            "required": [
+              "disabledSurfaces"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bindings": {
+                "not": {
+                  "contains": {
+                    "properties": {
+                      "surface": {
+                        "const": "pet"
+                      }
+                    },
+                    "required": [
+                      "surface"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "disabledSurfaces": {
+                "contains": {
+                  "const": "input"
+                }
+              }
+            },
+            "required": [
+              "disabledSurfaces"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bindings": {
+                "not": {
+                  "contains": {
+                    "properties": {
+                      "surface": {
+                        "const": "input"
+                      }
+                    },
+                    "required": [
+                      "surface"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "TransactionProfileChange": {
+      "type": "object",
+      "description": "apply 的 Profile 变更：仅显式带入才写 Profile（effect-first）。profileId 必填；presetId、changes[]、overrides 至少一个（任选 preset-only 也合法）；changes 与 overrides 不得同时出现（二选一）。expectedRevision 为 Profile CAS 期望 revision（首次无 Profile 时缺席）。",
+      "required": [
+        "profileId"
+      ],
+      "properties": {
+        "profileId": {
+          "$ref": "#/$defs/ProfileId"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "presetId": {
+          "$ref": "#/$defs/PresetId"
+        },
+        "changes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/OptionChange"
+          }
+        },
+        "overrides": {
+          "$ref": "#/$defs/OptionOverrides"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "changes",
+              "overrides"
+            ]
+          }
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "presetId"
+              ]
+            },
+            {
+              "required": [
+                "changes"
+              ]
+            },
+            {
+              "required": [
+                "overrides"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "LiveMutationPreActive": {
+      "type": "object",
+      "description": "LiveMutation pre 中旧 Active 的相关字段子集（03-ops 草稿 §3.2）：stateEpoch/enabled/disabledSurfaces/bindings/degradations/profileRevision/resolvedProfileDigest，另可附 transactionId/lastHealthyAt 对照（不随 op 改）。比完整 ActiveState 更小，足够回滚 op；若 lead 要求 pre 存完整 ActiveState 快照，可将本定义替换为 ActiveState。",
+      "required": [
+        "stateEpoch",
+        "enabled",
+        "profileRevision",
+        "resolvedProfileDigest",
+        "bindings",
+        "degradations"
+      ],
+      "properties": {
+        "stateEpoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "disabledSurfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "bindings": {
+          "$ref": "#/$defs/ResolvedBindingList"
+        },
+        "degradations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Degradation"
+          }
+        },
+        "profileRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resolvedProfileDigest": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "transactionId": {
+          "$ref": "#/$defs/TxId"
+        },
+        "lastHealthyAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/ActiveBindingConsistency"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "LiveMutationPreTarget": {
+      "type": "object",
+      "description": "LiveMutation pre 的本次目标值（供校验/崩溃对账，不重放；03-ops 草稿 §3.2 举例 {profileRevision?, presetId?, overrides?, disabledSurfaces?, configDigests?, binding?, degradation?}，另补 surface/enabled 以覆盖单表面 op）。按 kind 取子集，全部可选。",
+      "properties": {
+        "profileRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "presetId": {
+          "$ref": "#/$defs/PresetId"
+        },
+        "overrides": {
+          "$ref": "#/$defs/OptionOverrides"
+        },
+        "disabledSurfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "uniqueItems": true
+        },
+        "configDigests": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Surface"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Sha256"
+          }
+        },
+        "binding": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ResolvedBinding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "degradation": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Degradation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

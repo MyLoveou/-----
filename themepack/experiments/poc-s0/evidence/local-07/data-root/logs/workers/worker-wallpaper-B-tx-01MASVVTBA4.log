@@ -1,0 +1,16 @@
+{"ts":"2026-12-26T19:04:57.569Z","level":"info","evt":"startup","msg":"fake worker starting","workerId":"w-l-wallpaper-ed2bf075","bootId":"b-9dc39fde3442c7b3a6a00bac15d50947","surface":"wallpaper","providerId":"fake.wallpaper","providerVersion":"0.1.0","role":"live","pid":2892,"fault":"none"}
+{"ts":"2026-12-26T19:04:57.611Z","level":"info","evt":"connect","msg":"connected to supervisor pipe"}
+{"ts":"2026-12-26T19:04:57.634Z","level":"info","evt":"handshake","msg":"hello sent","messageId":"m-01MASVVTGN2X8WBR2NCV52T1H5","pid":2892}
+{"ts":"2026-12-26T19:04:57.645Z","level":"info","evt":"handshake","msg":"welcome received; handshake complete","supervisorVersion":"0.1.0-s0"}
+{"ts":"2026-12-26T19:04:57.795Z","level":"info","evt":"send","msg":"response sent","method":"describe","replyTo":"m-01MASVVTNY3AMJ2ZZ2PW7EHZSV","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:57.801Z","level":"info","evt":"send","msg":"event sent","event":"state","correlationId":"tx-01MASVVTBA4WJT1HG8Q65ZMZAR","generation":"sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213"}
+{"ts":"2026-12-26T19:04:57.806Z","level":"info","evt":"send","msg":"response sent","method":"prepare","replyTo":"m-01MASVVTP3C5MB4K8ZJ7PDNQ04","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:57.807Z","level":"info","evt":"request","msg":"request handled","method":"prepare","messageId":"m-01MASVVTP3C5MB4K8ZJ7PDNQ04","correlationId":"tx-01MASVVTBA4WJT1HG8Q65ZMZAR","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:57.883Z","level":"info","evt":"external","msg":"external state written","file":"wallpaper.json","generation":"sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213","configDigest":"sha256:9384440334e672aed249e84fe6b459ce8ad26e0b0b21265255614984baaf612f"}
+{"ts":"2026-12-26T19:04:57.885Z","level":"info","evt":"send","msg":"response sent","method":"commit","replyTo":"m-01MASVVTR9VR83G4E5Q3AE7FJA","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:57.885Z","level":"info","evt":"send","msg":"event sent","event":"state","correlationId":"tx-01MASVVTBA4WJT1HG8Q65ZMZAR","generation":"sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213"}
+{"ts":"2026-12-26T19:04:57.893Z","level":"info","evt":"send","msg":"event sent","event":"firstFrame","correlationId":"tx-01MASVVTBA4WJT1HG8Q65ZMZAR","generation":"sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213"}
+{"ts":"2026-12-26T19:04:57.893Z","level":"info","evt":"request","msg":"request handled","method":"commit","messageId":"m-01MASVVTR9VR83G4E5Q3AE7FJA","correlationId":"tx-01MASVVTBA4WJT1HG8Q65ZMZAR","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:57.961Z","level":"info","evt":"send","msg":"response sent","method":"health","replyTo":"m-01MASVVTV7XB9RV2001NJKJMG5","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:58.659Z","level":"info","evt":"stop","msg":"stop requested; sending stopping ack and closing","messageId":"m-01MASVVVH2HV12AR69QYG5N0FH","correlationId":"sys-stop-w-l-wallpaper-ed2bf075"}
+{"ts":"2026-12-26T19:04:58.663Z","level":"info","evt":"exit","msg":"fake worker stopping","state":"Active","stopRequested":true}

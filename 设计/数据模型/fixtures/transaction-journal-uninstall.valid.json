@@ -1,0 +1,72 @@
+{
+  "txFormatVersion": 1,
+  "kind": "uninstall",
+  "txId": "tx-01JAF3K8Z6Q2R7T9V1W2X3Y4ZH",
+  "sessionId": "1",
+  "state": "Committed",
+  "createdAt": "2026-12-26T11:20:00.000Z",
+  "updatedAt": "2026-12-26T11:20:05.000Z",
+  "completedAt": "2026-12-26T11:20:05.000Z",
+  "target": {
+    "generation": "sha256:eb3606f1224091b94acb857642a052b1788ce055e2643ecd045128f6631c9e39",
+    "themeId": "dev.lumina.aurora",
+    "themeVersion": "1.2.0",
+    "profileId": "default",
+    "removeProfile": false
+  },
+  "preRef": "transactions/tx-01JAF3K8Z6Q2R7T9V1W2X3Y4ZH.pre.json",
+  "steps": [
+    {
+      "stepId": "end-stage-preview",
+      "kind": "end-preview",
+      "state": "succeeded",
+      "attempts": 1,
+      "startedAt": "2026-12-26T11:20:00.100Z",
+      "completedAt": "2026-12-26T11:20:00.300Z"
+    },
+    {
+      "stepId": "disable-live",
+      "kind": "disable",
+      "state": "succeeded",
+      "attempts": 1,
+      "startedAt": "2026-12-26T11:20:00.300Z",
+      "completedAt": "2026-12-26T11:20:01.100Z"
+    },
+    {
+      "stepId": "tombstone-pack",
+      "kind": "trash-pack",
+      "state": "succeeded",
+      "attempts": 1,
+      "startedAt": "2026-12-26T11:20:01.100Z",
+      "completedAt": "2026-12-26T11:20:01.800Z"
+    },
+    {
+      "stepId": "delete-pack",
+      "kind": "purge-pack",
+      "state": "succeeded",
+      "attempts": 1,
+      "startedAt": "2026-12-26T11:20:01.800Z",
+      "completedAt": "2026-12-26T11:20:04.500Z"
+    },
+    {
+      "stepId": "remove-profile",
+      "kind": "remove-profile",
+      "state": "skipped",
+      "attempts": 0,
+      "evidence": {
+        "reason": "removeProfile-false",
+        "detail": "removeProfile=false：按用户选择保留 Profile"
+      }
+    }
+  ],
+  "result": {
+    "generation": null,
+    "stateEpoch": null,
+    "profileRevision": null,
+    "safeMode": false,
+    "profileRetained": true,
+    "profileRetentionReason": "removeProfile-false",
+    "removedGeneration": "sha256:eb3606f1224091b94acb857642a052b1788ce055e2643ecd045128f6631c9e39",
+    "uninstallComplete": true
+  }
+}

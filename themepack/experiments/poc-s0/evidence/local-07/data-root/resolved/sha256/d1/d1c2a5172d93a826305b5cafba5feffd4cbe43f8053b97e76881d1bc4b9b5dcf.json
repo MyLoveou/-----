@@ -1,0 +1,14 @@
+{
+  "themeId": "dev.themepack.s0.lumen",
+  "themeVersion": "1.0.0",
+  "generation": "sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213",
+  "surface": "widgets",
+  "presetId": "dark",
+  "options": {
+    "widgets.clock-format": "24h",
+    "widgets.theme-font-size": 14
+  },
+  "typography": {
+    "fontSize": 14
+  }
+}

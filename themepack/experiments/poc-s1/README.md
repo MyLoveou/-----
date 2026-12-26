@@ -1,0 +1,129 @@
+# M0 S1 · 输入法 TSF 边界 + 自研候选 UI 接缝（第一切片）
+
+> **状态：S1 第一切片 + 原始 Weasel x64 构建 + VM 真实输入基线（仍 partial）；不是 S1 完成，不是 D17/G1 结论。**
+> 2026-12-27 · 对应 [06 §2.2 S1](../../../设计/06-落地方案与验证计划.md) 与 [04 §5 输入法](../../../设计/04-各表面技术方案.md)。
+> 已做：①「**自研候选窗渲染器核心 + `WeaselThemePreview` 只读 harness 可行性**」；②**原始 WeaselTSF / WeaselServer / WeaselDeployer x64 Release 构建成功**（上游 WeaselUI）；③**VM 真实输入基线**：官方 Weasel 0.18.0 与我们的 build-01 `weaselx64.dll` 都被成功加载；选中小狼毫 → 输入 `nihao` → 宿主进程内候选窗 → 空格提交得到 `你好`（仍是**上游 WeaselUI**）。**未做**：自研 renderer 接入 `WeaselUI`/`WeaselPanel` 的接缝 patch、点击选择/焦点/owned、多宿主矩阵/150–200% DPI、`WeaselThemePreview` 接共享 renderer；见 `evidence/build-01/README.md`、`evidence/s1-raw-input-01/README.md`。
+
+## 1. 结论先行
+
+- **可行（只读预览范围）**：自研 C++17 候选窗渲染器（Direct2D 1.0 + DirectWrite + WIC，无 ATL/WTL/Boost）可以在 **隔离 VM（26300.9457）** 上以只读方式、无 TSF/Server/网络/用户配置访问，稳定渲染固定 `Context` + Weasel 风格样式为 PNG。
+- **已跨过构建门槛（原始 shell）**：`weaselx64.dll`（WeaselTSF+上游 WeaselUI）、`WeaselServer.exe`、`WeaselDeployer.exe` 已从 pin 源码 + Boost 1.88 + prebuilt librime 1.19.0 构建成功（x64 Release，0 errors）；**尚未在 VM 安装/注册/运行**。
+- **已跨过真实输入基线**：VM 内官方 Weasel 0.18.0 与我们构建的 `weaselx64.dll` 都可加载；交互式宿主进程中输入 `nihao` 出现候选窗、空格提交 `你好`；我们构建的 DLL 被测试进程实际加载（`modules=C:\ThemePack\build-weaselx64.dll`）。
+- **未证明（S1 核心接缝）**：尚未把自研渲染器接入 `WeaselUI` 通道/宿主进程内；当前 `weaselx64.dll` 仍是上游 WeaselUI；**D17「接缝是否成立」仍未结论**，不宣称 go。
+- 该预览 **不是** “HTML 假预览”：它是后续要复用的本地 C++ D2D/DWrite 渲染核心的原型；目前仍是独立可执行文件中的原型，尚待提取为共享 renderer 并接入 Weasel。
+
+## 2. 本次实际运行
+
+| 运行 | 环境 | 结果 | 证据 |
+| --- | --- | --- | --- |
+| `preview-local-01` | 主机 BuildTools / Windows；执行渲染 | 12/12 renders，12/12 checks，`PASS` | `evidence/preview-local-01/` |
+| `preview-vm-01` | Hyper-V guest `THEMEPACKLAB`，Windows 11 专业版 26H2，**build 26300.9457**，4 vCPU / 8GB，无真实 GPU；PowerShell Direct | 12/12 renders，12/12 checks，`PASS`；exe SHA256 与主机一致 | `evidence/preview-vm-01/`（+ `vm-context.json`、restore log、after-restore probe） |
+
+- **构建位置**：本切片用主机 **VS 2022 Build Tools / MSVC 14.44.35207** 构建（`/MT` 静态 CRT，native x64，无 .NET 依赖）；**运行证据在 VM**。完整 Weasel 的 C++ 构建仍必须在合适 build VM/工具链中完成（见 §5）。
+- **VM 复跑**：stage 原生 exe + inputs + matrix 脚本 → guest 运行 `run-s1-matrix.ps1 -RunContext vm` → 拉回 25 文件 → `Restore-VMCheckpoint -Name clean` → probe 核对（`Dotnet: not installed`、C: 空闲 ≈102 GB、IP 回 172.31.174.196、checkpoint 仅 clean）。VM 现为 clean；未改 VM/主机真实配置。
+- 构建/运行命令：
+
+  ```powershell
+  cd D:\Project\灵感项目\桌面主题包\themepack
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-s1-preview.ps1
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run-s1-matrix.ps1 `
+    -ExePath artifacts\s1-preview\ThemePack.InputPreview.exe `
+    -InputsDir experiments\poc-s1\inputs -OutDir experiments\poc-s1\evidence\preview-local-01 -RunContext host
+  ```
+
+  VM 复跑脚本见 `vm/README.md`（stage-s1 → guest-invoke run-s1-guest → collect-s1 → restore-clean）。
+
+## 3. 视觉证据
+
+- `preview-contact-sheet.png`：2 主题 × 2 固定 Context @ 96 DPI（Aurora dark horizontal；Lumen light vertical）。
+- `preview-dpi-scaling.png`：Aurora/pinyin 在 96 / 144 / 192 DPI 的位图尺寸（798×168 → 1197×252 → 1596×336；布局以 DIP 计算，D2D 应用 DPI）。
+- 原始 12 张 PNG + 每张 `*.report.json` + `summary.json` 在 `evidence/preview-local-01/` 与 `evidence/preview-vm-01/`。
+
+![S1 preview contact sheet](preview-contact-sheet.png)
+
+## 4. 实现内容
+
+**源码**：`src/ThemePack.InputPreview/`
+
+- `main.cpp`（薄入口，14 行）：只负责调用 `Cli::PreviewApplication::Run`；CLI 解析在 `Cli/CliParser`，加载在 `Io/ThemeLoader|ContextLoader`，报告在 `Io/ReportBuilder|ReportWriter`。
+- `Json/`：无第三方依赖的 JSON 读取（`JsonParser`/`JsonValue`/`JsonAccess`，支持 UTF-8/代理对）；`Utilities/`：颜色解析、文本编码、转义、页码、hex 等纯工具；`Models/`：`Color/Candidate/Style/Context/ThemeDoc/ItemLayout/PreviewLayout/FontDips` 一模型一文件。
+- `Rendering/`：`TextMeasurer`（DWrite 测量）、`LayoutEngine`（纯布局计算）、`PreviewCanvas`（D2D/WIC 目标）、`PreviewRenderer`（阴影/面板/preedit/候选/高亮/页码业务绘制）、`PngEncoder`；绘制工具在 `Rendering/Utilities/`（COM RAII、HRESULT、形状、文本）。C++17，`/MT` 静态 CRT 构建。
+- **渲染能力**：预编辑行（preedit）；候选标签/文本/注释；高亮候选圆角块（填充/边框/近似阴影）；水平/垂直两种布局；页指示器；主题面板圆角/边框/近似柔化阴影；按 DPI 缩放。
+- **样式输入**：Weasel 风格 JSON 子集（见 `inputs/theme-*.json`）。当前消费：
+  - 16 个颜色键：`back_color`、`text_color`、`preedit_text_color`、`border_color`、`shadow_color`、`candidate_text_color`、`candidate_border_color`、`candidate_shadow_color`、`hilited_candidate_back_color`、`hilited_candidate_text_color`、`hilited_candidate_border_color`、`hilited_candidate_shadow_color`、`label_color`、`hilited_label_color`、`comment_text_color`、`hilited_comment_text_color`；支持 `#RRGGBB`/`#AARRGGBB` 和 `rgb()/rgba()`。
+  - 字体：`font_face/font_point`、`label_font_face/label_font_point`、`comment_font_face/comment_font_point`。
+  - 几何/布局：`layout`（horizontal/vertical）、`min_width/max_width`、`margin_x/margin_y`、`spacing`、`candidate_spacing`、`hilite_padding_x/y`、`corner_radius`、`border_width`、`shadow_radius`、`shadow_offset_x/y`、`show_labels`、`show_comments`、`show_page_indicator`。
+  - **未覆盖**：完整 22 色键、四态图标、`inline_preedit`/preedit attribute、圆角结构 `round_corner`、真正高斯阴影、字体 `:medium/:bold` 面列表与回退控制、色彩格式 `abgr/argb/rgba` 兼容细节；v1 完整语义待补。
+- **固定输入**：2 个 theme（`theme-aurora-dark.json` 水平深色；`theme-lumen-light.json` 垂直浅色）；2 个 context（`context-pinyin-zh.json`：preedit `ni hao`、6 候选、highlighted=0、页码 1/2；`context-english.json`：preedit `theme`、4 候选、highlighted=1、ascii_mode=true、页码 1/3）。
+  - **注意**：theme/context JSON 是 S1 预览 fixture，手写展开为 Weasel 风格子集，**不是 `themec` 编译器产物**；尚无 source→pack 映射。
+- **只读边界**：不连接 WeaselServer/TSF、不创建窗口/不注册/不写注册表/用户目录/真实 IME 配置、不联网；只写 `--out` PNG 与 `--report` JSON。VM 运行后只留下 evidence 目录，恢复 clean 已清除。
+
+### 12 项自动检查（`summary.json`）
+
+- exe 存在且记录 SHA256；12 张 PNG 全产出且非空（>2 KB）；各 context/theme 组合 96/144/192 齐全；
+- 每个组合的 150% 位图宽高 ≈ 96 DPI ×1.5（±2 px）、200% ≈ ×2.0（±2 px）；
+- `context-english` 的 highlighted=1 渲染为 6 张（2 主题 × 3 DPI）。
+- 全部通过。尚未做**像素级**主题差异/高亮差异断言（当前靠目视 + 报告/几何检查）；加入图片哈希基线或像素采样属下一步。
+
+## 5. S1 接缝现状与下一步（原始 WeaselTSF 已构建；接缝未做）
+
+### 5.1 本轮构建里程碑（`evidence/build-01/`）
+
+- **已构建**（主机 build cache `C:\ThemePackBuild`，x64 Release，0 errors）：
+  - `weaselx64.dll`（1,091,072 B，sha256 `6ea4b089285ea567…`；**上游 WeaselUI 绘制，未接自研 renderer**）
+  - `WeaselServer.exe`（2,317,824 B）、`WeaselDeployer.exe`（1,218,560 B）
+- **工具链/输入**：VS 2022 Build Tools 17.14 / MSVC **14.44.35207** / v143 / Windows SDK 10.0.26100；主机 BuildTools 补装 **ATL + ATLMFC/MFC**（`afxres.h` 需要）；**Boost 1.88.0** 静态 /MT x64（1.84 在 MSVC 14.44 下 b2 失败）；**prebuilt librime 1.19.0** Windows msvc x64（未从源码构建 librime）；Weasel pin `3c7b5a5f…`（未改源码）。
+- 第一次 TSF 构建因 `afxres.h` 缺失失败（仅 ATL 不够），补 MFC 后通过；`WeaselServer`/`WeaselDeployer` 直接通过。日志/哈希/pin 在 `evidence/build-01/artifact-manifest.json`。
+- **仍未做**：自研 renderer 接缝 patch；VM 安装/注册/真实输入；Rime data 部署；点击/提交/焦点/宿主矩阵/DPI。**当前产物不是自定义候选 UI 的证据**。
+- **pin 决策待固化**：Weasel 子模块 `librime` pin `1c233581…` vs 设计 §3.3 `d7292702…`；本轮用官方 prebuilt **1.19.0**（来自 rime/librime release）作为构建输入；Boost 用 1.88（上游默认 1.84）。需在 build recipe/决策记录里固化，不能当最终 pin。
+- **位置偏差**：设计说构建工具只在 VM；本轮在主机 BuildTools + `C:\ThemePackBuild` 构建（没有在主机运行壳层/输入法/注册）；后续需决定 build VM 方案并记录。
+
+### 5.2 VM 真实输入基线（`evidence/s1-raw-input-01/`）
+
+- 在隔离 VM（clean 起点）静默安装官方 **Weasel 0.18.0**（`weasel-0.18.0.0-installer.exe`，sha256 `f2eebdc0…`）；注册 TSF/TIP、WeaselServer 运行、data 68 files、语言列表含微软拼音 + 小狼毫。
+- 因 PowerShell Direct 在 session 0，GUI 测试用**计划任务 `/IT`** 在 console session 1 跑；新 Notepad 打包版无可用 `MainWindowHandle`，改用**同进程 WinForms Form + 多行 TextBox** 做宿主；点击任务栏输入指示器（约 `1747,1051`）→ 系统“键盘布局”菜单 → “小狼毫”（约 `1600,938`）切换 IME。
+- **官方 TSF 基线**：输入 `nihao` → 文本框仍空（composition）→ 屏幕出现**宿主进程内**候选窗（`ni hao`；1.你好 2.你好 3.逆號 4.擬好 5.你）；空格 → 文本读回 **`你好`**。截图/日志：`candidate-official.png`、`typing-official.txt`。
+- **我们的 build-01 x64 TSF**：实际安装把 x64 TSF 放在 `C:\Windows\System32\weasel.dll`；直接替换 Program Files 的 `weaselx64.dll` 不生效。VM 中把 64-bit TSF CLSID `InprocServer32` 临时指向 `C:\ThemePack\build-weaselx64.dll`（sha256 `6ea4b089…`）后，新宿主进程 **modules 记录 `C:\ThemePack\build-weaselx64.dll`**；输入 `nihao` → 候选窗 → 空格提交 `你好`。见 `candidate-our-build.png`、`typing-our-build.txt`、`point-tsf-to-our-build.txt`。
+- **仍是上游 WeaselUI**：候选窗是官方 WeaselPanel/D2D 样式，不是自研 renderer；主题/22 色/icons/DPI 适配未接。只验证了 1 个 WinForms 宿主 / 100% DPI / 空格提交；未测 Notepad/浏览器/UWP/管理员宿主、点击选择、焦点/owned、150–200% DPI、卸载/恢复后打字。
+- **VM 已恢复 clean** 并 probe 核对（`vm-after-restore-probe.txt`）；官方 Weasel/注册表改动/计划任务/通知设置全部随恢复移除。我们构建的 `WeaselServer.exe`/`WeaselDeployer.exe` 未与官方 data 跑组合（本轮 raw 输入用的是官方安装包自带 server/data/rime.dll）。
+- 排错：OneDrive 通知/设置窗口会抢焦点（测试前杀 OneDrive/SystemSettings、关 toast、点表单聚焦）；Win+Space 未切换 IME，必须走任务栏输入指示器菜单；候选 composition 期间 `Text` 为空，提交后才有字。详见 `s1-raw-input-01/README.md`。
+
+### 5.3 上游接缝事实与计划
+
+已读本地研究快照 `research/upstream/weasel`（**研究快照不是构建输入；构建用复制到 `C:\ThemePackBuild\weasel` 的同一 pin**）：
+
+- **Weasel pin**：`3c7b5a5fbd08441d3016fc187559304074ffca2e`（2026-12-24；0.18 系列快照）。
+- **子模块**：研究快照为 `--depth 1` 浅克隆，`librime`/`plum` 子模块**未检出**；`git ls-tree` 显示 Weasel 的 `librime` 子模块 pin 为 `1c23358157934bd6e6d6981f0c0164f05393b497`、`plum` 为 `cab9ed35289f2022b6888503750d2dfb1851dbe0`；而设计 §3.3 的 librime pin 是 `d7292702c7177d080fca037bb372146c5fb4df5b`（独立研究 clone）。**构建前必须决定并记录 pin 关系**（建议优先 Weasel 配套子模块 pin，或在独立 build checkout 中显式更新并记录）。见 `决策记录` 后续。
+- **构建依赖与本次解决**：需要 MSVC（C++17）、ATL/MFC、WTL headers（repo 自带）、Boost、Windows SDK、librime；本轮已通过主机 BuildTools 补装 ATL/MFC + Boost 1.88 + prebuilt rime 1.19.0 解决；clean VM 仍没有 VS/Boost（真实输入 VM 只需部署二进制 + Rime data）。设计要求的 build VM 方案仍未建。
+- **WeaselUI 接缝（源码事实）**：`include/WeaselUI.h` 定义 `weasel::UI` facade：`Create(HWND parent, bool preview_mode=false)`、`Update(Context const&, Status const&)`、`Refresh/Show/Hide/ShowWithTimeout/UpdateInputPosition`、`style()/ostyle()/uiCallback()/hwnd()`；`WeaselUI/WeaselUI.cpp` 里 `UIImpl` 持有 `WeaselPanel`；`WeaselPanel.*` 拥有 HWND 并用 `d2d.*` 绘制；布局在 `HorizontalLayout/VerticalLayout/StandardLayout/VHorizontalLayout`。`include/WeaselIPCData.h` 的 `Context` = `preedit`、`aux`、`cinfo.{currentPage,totalPages,highlighted,is_last_page,candies,comments,labels}`，`CandidateInfo` 文本为 `Text{str,attributes}`；该头文件含 Boost serialization（预览用 JSON 不依赖它）。
+- **下一步（按序）**：
+  1. 把当前 `Rendering/PreviewRenderer` + `Models/`（`Context`/`Style` 等）进一步提取为可共享 `CandidateRenderer`，对齐 `WeaselIPCData.h` 字段和完整 22 色/图标/阴影，预览与 WeaselUI 适配器共用；补渲染器单测/像素基线。
+  2. **最小 patch series**：保留 `weasel::UI` facade，用共享 renderer/HWND 替换 `WeaselPanel` 绘制；映射 `Context/Status/UIStyle → CandidateModel`；在 VM 用同样的“InprocServer32 → 自研 DLL + 官方 server/data”方式验证：候选窗在宿主进程内、主题样式可见、可点击/可提交、不抢焦点；记录自研 renderer 是否真正加载。
+  3. 宿主矩阵：Notepad、浏览器、UWP/打包、管理员宿主、100/150/200% DPI；验证 input optional、不自动提权、不替换系统输入法；卸载/恢复后可用；`WeaselThemePreview` 与共享 renderer 对齐。
+  4. 补测我们的 `WeaselServer.exe`/`WeaselDeployer.exe` + 官方 data 的组合；固化 pin/构建配方（librime、Boost、MFC、build VM 或主机 build 的偏差）；结论：S1 go 或触发 D17 范围门；在此之前不宣称接缝成立。
+- **本轮不做**：不安装/注册 Weasel 到真实主机、不改主机用户配置/输入法；VM 中的安装/注册/计划任务已随 clean 恢复移除。
+
+## 6. 边界与诚实声明
+
+- 这是 **S1 第一切片 + 原始 Weasel x64 构建**：完成了“自研候选窗渲染器 + 只读预览 harness 可行性”与“原始 WeaselTSF/Server/Deployer 构建”；**没有**完成 in-host 自研 UI 接缝、VM 安装/注册/真实输入、点击提交、宿主矩阵、DPI/焦点验证；**不是 S1 go，不是 D17/G1 结论**。
+- 构建在主机 BuildTools 上进行、运行在隔离 VM；没有修改主机真实壁纸/输入法/注册表/系统配置，没有修改 `小狼毫皮肤/`；VM 已恢复 clean。
+- 未做真实输入法/TSF/librime 测试；没有性能/安全/许可结论；预览 PNG 不是真实候选窗截图，只是同一渲染核心的离屏输出。
+- 证据/脚本/输入均在本目录；构建产物 `artifacts/s1-preview/` 被 `.gitignore` 忽略，可用 `scripts\build-s1-preview.ps1` 重现（MSVC 14.44；exe SHA256 见 `summary.json`）。
+
+## 7. 文件索引
+
+| 路径 | 内容 |
+| --- | --- |
+| `src/ThemePack.InputPreview/Models/` | 一模型一文件：`Color/Candidate/Style/Context/ThemeDoc/ItemLayout/PreviewLayout/FontDips`（字段全注释） |
+| `src/ThemePack.InputPreview/Json/`、`Utilities/`、`Io/`、`Cli/` | JSON 解析/访问、纯工具（颜色/编码/转义/hex/页码）、加载器/报告、CLI 参数与 `PreviewApplication` |
+| `src/ThemePack.InputPreview/Rendering/` | `TextMeasurer`/`LayoutEngine`/`PreviewCanvas`/`PreviewRenderer`/`PngEncoder` + `Rendering/Utilities/`；`main.cpp` 薄入口 |
+| `scripts/build-s1-preview.ps1` | MSVC 构建（/MT，x64） |
+| `scripts/run-s1-matrix.ps1` | 2 theme × 2 context × 3 DPI 矩阵、自动检查、summary |
+| `inputs/` | 2 个 Weasel 风格主题 fixture + 2 个固定 Context |
+| `evidence/preview-local-01/` | 主机渲染证据（12 PNG + reports + summary + contact sheets） |
+| `evidence/preview-vm-01/` | VM 渲染证据（同上 + vm-context/restore/probe） |
+| `evidence/build-01/` | **原始 Weasel x64 Release 构建证据**：weaselx64.dll / WeaselServer.exe / WeaselDeployer.exe、哈希、build logs/scripts、pin/toolchain manifest |
+| `evidence/s1-raw-input-01/` | **VM 真实输入基线**：官方 Weasel 0.18.0 + 我们的 build-01 TSF 被加载；候选窗/空格提交 `你好`；截图日志、TSF 路径/哈希、恢复记录；**上游 UI，不是自研接缝** |
+| `vm/` | stage / guest run / collect 脚本、日志、踩坑 |
+| `preview-contact-sheet.png` / `preview-dpi-scaling.png` | 视觉汇总 |
+| `research/upstream/weasel`（仓库外 research） | 只读研究快照（含 `WeaselUI`/`WeaselIPCData` 源码；不是构建输入） |

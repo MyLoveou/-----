@@ -1,0 +1,21 @@
+﻿dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-win-x64.zip size is 303609984 bytes.
+dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-win-x64.zip size is 303609984 bytes.
+dotnet-install: The remote and local file sizes are equal.
+dotnet-install: Extracting the archive.
+dotnet-install: Binaries of dotnet can be found in C:\ThemePack\themepack\.tools\dotnet\
+dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+dotnet-install: Installed version is 10.0.405
+dotnet-install: Installation finished
+
+
+installed      : True
+version        : 10.0.405
+path           : C:\ThemePack\themepack\.tools\dotnet\dotnet.exe
+time           : 2026-12-27T02:54:58.6792654+08:00
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : e1c37f17-d1e2-44f5-b3ff-3c447704b572
+
+
+
+

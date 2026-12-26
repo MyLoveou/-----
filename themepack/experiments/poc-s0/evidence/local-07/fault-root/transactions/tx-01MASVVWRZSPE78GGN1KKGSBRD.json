@@ -1,0 +1,27 @@
+{
+  "txFormatVersion": 1,
+  "txId": "tx-01MASVVWRZSPE78GGN1KKGSBRD",
+  "kind": "apply",
+  "state": "Committed",
+  "sessionId": "1",
+  "createdAt": "2026-12-26T19:04:59.935Z",
+  "updatedAt": "2026-12-26T19:05:00.486Z",
+  "completedAt": "2026-12-26T19:05:00.486Z",
+  "target": {
+    "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+    "themeId": "dev.themepack.s0.aurora",
+    "themeVersion": "1.0.0",
+    "profileId": "default"
+  },
+  "preRef": "transactions/tx-01MASVVWRZSPE78GGN1KKGSBRD.pre.json",
+  "result": {
+    "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+    "stateEpoch": 1,
+    "profileRevision": 1,
+    "safeMode": false
+  },
+  "restoreGaps": [],
+  "steps": [],
+  "warnings": [],
+  "recovered": false
+}

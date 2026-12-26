@@ -1,0 +1,70 @@
+{
+  "txFormatVersion": 1,
+  "kind": "apply",
+  "txId": "tx-01JAF3K8Z6Q2R7T9V1W2X3Y4Z5",
+  "sessionId": "1",
+  "state": "Committed",
+  "createdAt": "2026-12-26T10:00:00.000Z",
+  "updatedAt": "2026-12-26T10:00:05.000Z",
+  "completedAt": "2026-12-26T10:00:05.000Z",
+  "target": {
+    "generation": "sha256:eb3606f1224091b94acb857642a052b1788ce055e2643ecd045128f6631c9e39",
+    "themeId": "dev.lumina.aurora",
+    "themeVersion": "1.2.0",
+    "profileId": "default",
+    "profileChange": {
+      "profileId": "default",
+      "expectedRevision": 6,
+      "presetId": "dark",
+      "overrides": {
+        "widgets.clock-01.show-seconds": false,
+        "wallpaper.playback-rate": 1.0
+      }
+    }
+  },
+  "preRef": "transactions/tx-01JAF3K8Z6Q2R7T9V1W2X3Y4Z5.pre.json",
+  "resolvedBindings": [
+    {
+      "surface": "wallpaper",
+      "routeId": "video",
+      "providerId": "wallpaper.native",
+      "providerVersion": "0.1.0",
+      "capabilityVersions": { "wallpaper.video": "1.0.0" },
+      "configDigest": "sha256:4bd9d95fb4230da7b74b842c0ff23dadebc8ef6e3befdb7b8abe4da492ee4a10"
+    },
+    {
+      "surface": "widgets",
+      "routeId": "native",
+      "providerId": "widgets.native",
+      "providerVersion": "0.1.0",
+      "capabilityVersions": { "widgets.clock": "1.0.0" },
+      "configDigest": "sha256:fb25ea35dff9abbf7d6aa51a71272d626a82cd9fe843598a7690c2829df9eb77"
+    },
+    {
+      "surface": "pet",
+      "routeId": "native",
+      "providerId": "pet.native",
+      "providerVersion": "0.1.0",
+      "capabilityVersions": { "pet.asset.png-sequence": "1.0.0", "pet.drag": "1.0.0" },
+      "configDigest": "sha256:ab74e488f8ae5690aac5e7d58e3d1b15890d4af42ba6d9510e8641a448b456d1"
+    }
+  ],
+  "warnings": [
+    {
+      "severity": "warning",
+      "code": "W_PROFILE_OPTION_STALE",
+      "message": "widgets.clock-01.legacy-shadow 不在 generation 的 OptionSchema 中，已从 Profile overrides 移除并回落默认值",
+      "stage": "apply",
+      "surface": "widgets",
+      "component": "clock-01",
+      "generation": "sha256:eb3606f1224091b94acb857642a052b1788ce055e2643ecd045128f6631c9e39",
+      "retryable": false
+    }
+  ],
+  "result": {
+    "generation": "sha256:eb3606f1224091b94acb857642a052b1788ce055e2643ecd045128f6631c9e39",
+    "stateEpoch": 42,
+    "profileRevision": 7,
+    "safeMode": false
+  }
+}

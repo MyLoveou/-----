@@ -1,0 +1,42 @@
+{
+  "vmName": "ThemePack-Win11-26H2",
+  "host": "DESKTOP-6E6TFQ9",
+  "guest": {
+    "computer": "THEMEPACKLAB",
+    "user": "labadmin",
+    "os": "Windows 11 专业版 26H2",
+    "build": "26300.9457",
+    "ramGB": 8,
+    "vcpu": 4,
+    "display": "1920x1080"
+  },
+  "transport": "Hyper-V PowerShell Direct (elevated guest-invoke.ps1; DPAPI-stored labadmin credential)",
+  "baselineCheckpoint": "clean",
+  "before": {
+    "vmState": "Running",
+    "checkpointCount": 1,
+    "ip": "172.26.52.179",
+    "dotnetInstalled": false,
+    "freeDiscGB": 92.2
+  },
+  "run": {
+    "evidence": "experiments/poc-s0/evidence/vm-03",
+    "runAt": "2026-12-26T19:05:35.082Z",
+    "tests": 26,
+    "harnessChecks": 38,
+    "harnessDurationMs": 4458.8,
+    "status": "PASS_VM_S0_SCOPE"
+  },
+  "after": {
+    "restoredCheckpoint": "clean",
+    "restoredAt": "2026-12-27T03:06:10+08:00",
+    "verified": {
+      "dotnetInstalled": false,
+      "freeDiscGB": 102.06,
+      "ip": "172.31.174.196",
+      "checkpointCount": 1
+    }
+  },
+  "notG1": true,
+  "note": "VM guest run proves the S0 fake-control-plane prototype works on the isolated Windows 11 26H2 build 26300.9457 guest. It does not prove real TSF/mpv/WPF surfaces, physical performance, or full M0/G1; VM has no real GPU. User configuration/real hosts untouched."
+}

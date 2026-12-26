@@ -1,0 +1,36 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261226151702
+用户名: DESKTOP-6E6TFQ9\cwt
+RunAs 用户: DESKTOP-6E6TFQ9\cwt
+配置名称: 
+计算机: DESKTOP-6E6TFQ9 (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File D:\Project\灵感项目\桌面主题包\vm\11-enable-tpm.ps1
+进程 ID: 96724
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Creating local HGS guardian (self-signed certs; local lab only)...
+Key protector set.
+VMTPM enabled.
+
+
+TpmEnabled                        : True
+KsdEnabled                        : False
+Shielded                          : False
+EncryptStateAndVmMigrationTraffic : False
+VirtualizationBasedSecurityOptOut : False
+BindToHostTpm                     : False
+CimSession                        : CimSession: .
+ComputerName                      : DESKTOP-6E6TFQ9
+IsDeleted                         : False
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261226151704
+**********************

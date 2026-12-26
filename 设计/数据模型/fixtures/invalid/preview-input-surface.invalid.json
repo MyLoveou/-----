@@ -1,0 +1,99 @@
+{
+  "previewFormatVersion": 1,
+  "previewId": "pv-01JAF3K8Z6Q2R7T9V1W2X3Y4Z8",
+  "sourceSessionId": "ss-01JAF3K8Z6Q2R7T9V1W2X3Y4ZA",
+  "target": "stage",
+  "status": "active",
+  "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+  "lastGoodGeneration": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+  "surfaces": [
+    "wallpaper",
+    "widgets",
+    "pet",
+    "input"
+  ],
+  "degradedSurfaces": [],
+  "harnesses": [
+    {
+      "harnessId": "weasel-theme-preview",
+      "kind": "input-preview",
+      "capability": "input.preview.native",
+      "status": "active",
+      "version": "0.1.0",
+      "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+      "lastGoodGeneration": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256"
+    }
+  ],
+  "frames": [
+    {
+      "surface": "wallpaper",
+      "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+      "capturedAt": "2026-12-26T10:06:05.000Z",
+      "imageRef": {
+        "path": "previews/pv-01JAF3K8Z6Q2R7T9V1W2X3Y4Z8/frames/wallpaper-0001.png",
+        "sha256": "ba3e27b662d7ccf893b2f82848472bbc3ddd1bc60f1620a9200a872bc4ac7f70",
+        "width": 1920,
+        "height": 1080,
+        "mime": "image/png"
+      },
+      "routeId": "video",
+      "fidelity": "approx",
+      "captureMethod": "preview-render-offscreen",
+      "presentedAt": "2026-12-26T10:06:05.120Z",
+      "stale": false
+    },
+    {
+      "surface": "widgets",
+      "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+      "capturedAt": "2026-12-26T10:06:05.500Z",
+      "imageRef": {
+        "path": "previews/pv-01JAF3K8Z6Q2R7T9V1W2X3Y4Z8/frames/widgets-0001.png",
+        "sha256": "3fe32bca56755d4da6dbc79f26dedfc1c9c7788183a7f36242f39bb4c580aacf",
+        "width": 768,
+        "height": 312,
+        "mime": "image/png"
+      },
+      "routeId": "native",
+      "fidelity": "approx",
+      "captureMethod": "preview-render-offscreen",
+      "presentedAt": "2026-12-26T10:06:05.620Z",
+      "stale": false
+    },
+    {
+      "surface": "input",
+      "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+      "capturedAt": "2026-12-26T10:06:06.200Z",
+      "imageRef": {
+        "path": "previews/pv-01JAF3K8Z6Q2R7T9V1W2X3Y4Z8/frames/input-harness-0001.png",
+        "sha256": "8f9a578ab8540f878caf4761629e0d3c1eb7d4f94231f21f5e025e6cf82cde1c",
+        "width": 720,
+        "height": 132,
+        "mime": "image/png"
+      },
+      "fixture": "candidate-basic.zh-CN.dark",
+      "fidelity": "approx",
+      "captureMethod": "harness-offscreen-render",
+      "presentedAt": "2026-12-26T10:06:06.260Z",
+      "stale": false
+    }
+  ],
+  "diagnostics": [],
+  "metrics": [
+    {
+      "sampledAt": "2026-12-26T10:06:07.000Z",
+      "surface": "wallpaper",
+      "windowMs": 2000,
+      "cpuMs": 14.5,
+      "privateBytes": 180355072,
+      "workingSetBytes": 226492416,
+      "gpuMs": 6.2,
+      "frames": 118,
+      "droppedFrames": 0
+    }
+  ],
+  "degraded": false,
+  "expiresAt": "2026-12-26T10:36:00.000Z",
+  "endReason": null,
+  "createdAt": "2026-12-26T10:06:00.000Z",
+  "updatedAt": "2026-12-26T10:06:08.000Z"
+}

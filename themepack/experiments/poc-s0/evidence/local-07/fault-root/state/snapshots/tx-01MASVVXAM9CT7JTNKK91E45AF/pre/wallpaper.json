@@ -1,0 +1,10 @@
+{
+  "surface": "wallpaper",
+  "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+  "routeId": "fake",
+  "configDigest": "sha256:c813ffbab4b9f9086b51961ca3dea78afd527abab125c7ecc8fca624cb00082b",
+  "themeId": "dev.themepack.s0.aurora",
+  "themeVersion": "1.0.0",
+  "writtenBy": "fake-worker",
+  "writtenAt": "2026-12-26T19:05:00.351Z"
+}

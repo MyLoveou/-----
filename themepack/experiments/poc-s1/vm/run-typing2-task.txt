@@ -1,0 +1,18 @@
+﻿成功: 成功创建计划任务 "TP-S1-Typing2"。
+成功: 尝试运行 "TP-S1-Typing2"。
+--- typing log
+2026-12-27T04:22:10.2815903+08:00 user=THEMEPACKLAB\labadmin session=1
+2026-12-27T04:22:22.4095648+08:00 host pid=10856
+2026-12-27T04:22:32.4696660+08:00 found hwnd=0
+2026-12-27T04:22:32.4776851+08:00 ERROR: test host window not found
+
+
+
+Name           : typing-log.txt
+Length         : 242
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : fae2075e-54d5-4e04-991f-e1944e38878e
+
+
+
+

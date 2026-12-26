@@ -1,0 +1,107 @@
+{
+  "previewFormatVersion": 1,
+  "previewId": "pv-01JAF3K8Z6Q2R7T9V1W2X3Y4ZJ",
+  "sourceSessionId": "ss-01JAF3K8Z6Q2R7T9V1W2X3Y4ZA",
+  "target": "stage",
+  "status": "active",
+  "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+  "lastGoodGeneration": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+  "surfaces": [
+    "wallpaper",
+    "widgets",
+    "pet"
+  ],
+  "degradedSurfaces": [],
+  "harnesses": [
+    {
+      "harnessId": "weasel-theme-preview",
+      "kind": "input-preview",
+      "capability": "input.preview.native",
+      "status": "failed",
+      "version": "0.1.0",
+      "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+      "lastGoodGeneration": "sha256:eb3606f1224091b94acb857642a052b1788ce055e2643ecd045128f6631c9e39",
+      "error": {
+        "code": "E_PREVIEW_RENDER_FAILED",
+        "message": "WeaselThemePreview 首帧超时（5000ms）；input 样例预览保留上一好版本",
+        "stage": "preview",
+        "surface": "input",
+        "retryable": true,
+        "details": {
+          "timeoutMs": 5000,
+          "retainedGeneration": "sha256:eb3606f1224091b94acb857642a052b1788ce055e2643ecd045128f6631c9e39"
+        }
+      },
+      "reasons": [
+        "harness-first-frame-timeout",
+        "old-good-retained"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "surface": "wallpaper",
+      "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+      "capturedAt": "2026-12-26T10:08:04.000Z",
+      "imageRef": {
+        "path": "previews/pv-01JAF3K8Z6Q2R7T9V1W2X3Y4ZJ/frames/wallpaper-0001.png",
+        "sha256": "ba3e27b662d7ccf893b2f82848472bbc3ddd1bc60f1620a9200a872bc4ac7f70",
+        "width": 1920,
+        "height": 1080,
+        "mime": "image/png"
+      },
+      "routeId": "video",
+      "fidelity": "approx",
+      "captureMethod": "preview-render-offscreen",
+      "stale": false
+    },
+    {
+      "surface": "input",
+      "generation": "sha256:eb3606f1224091b94acb857642a052b1788ce055e2643ecd045128f6631c9e39",
+      "capturedAt": "2026-12-26T10:06:06.200Z",
+      "imageRef": {
+        "path": "previews/pv-01JAF3K8Z6Q2R7T9V1W2X3Y4ZJ/frames/input-harness-0001.png",
+        "sha256": "8f9a578ab8540f878caf4761629e0d3c1eb7d4f94231f21f5e025e6cf82cde1c",
+        "width": 720,
+        "height": 132,
+        "mime": "image/png"
+      },
+      "fixture": "candidate-basic.zh-CN.dark",
+      "fidelity": "approx",
+      "captureMethod": "harness-offscreen-render",
+      "stale": true
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "W_PREVIEW_DEGRADED",
+      "message": "input Stage 预览更新失败：保留上一好版本并标 degraded；桌面表面已更新到新 generation；live 未受影响",
+      "stage": "preview",
+      "surface": "input",
+      "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+      "retryable": true,
+      "details": {
+        "retainedGeneration": "sha256:eb3606f1224091b94acb857642a052b1788ce055e2643ecd045128f6631c9e39"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "sampledAt": "2026-12-26T10:08:10.000Z",
+      "surface": "wallpaper",
+      "windowMs": 2000,
+      "cpuMs": 16.8,
+      "privateBytes": 188743680,
+      "workingSetBytes": 234881024,
+      "gpuMs": 7.1,
+      "frames": 96,
+      "droppedFrames": 2
+    }
+  ],
+  "degraded": true,
+  "expiresAt": "2026-12-26T10:38:00.000Z",
+  "endReason": null,
+  "createdAt": "2026-12-26T10:08:00.000Z",
+  "updatedAt": "2026-12-26T10:08:12.000Z"
+}

@@ -1,0 +1,10 @@
+{
+  "surface": "widgets",
+  "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+  "routeId": "fake",
+  "configDigest": "sha256:8c822e9529f3084a82a9f116eaffdcaecb4bb2417ede449b00955185b873c72c",
+  "themeId": "dev.themepack.s0.aurora",
+  "themeVersion": "1.0.0",
+  "writtenBy": "fake-worker",
+  "writtenAt": "2026-12-26T19:05:33.044Z"
+}

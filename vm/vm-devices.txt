@@ -1,0 +1,19 @@
+﻿
+
+Name               : 硬盘驱动器 on SCSI controller number 0 at location 0
+Path               : D:\VMs\ThemePackLab\Disks\ThemePack-Win11-26H2.vhdx
+ControllerNumber   : 0
+ControllerLocation : 0
+
+
+
+
+
+
+
+TpmEnabled : True
+
+
+
+
+On

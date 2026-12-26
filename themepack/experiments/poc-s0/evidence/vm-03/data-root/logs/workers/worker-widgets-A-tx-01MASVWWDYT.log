@@ -1,0 +1,14 @@
+{"ts":"2026-12-26T19:05:32.530Z","level":"info","evt":"startup","msg":"fake worker starting","workerId":"w-l-widgets-3095bd19","bootId":"b-dc000134d7c1508bacb32652c523adf1","surface":"widgets","providerId":"fake.widgets","providerVersion":"0.1.0","role":"live","pid":3480,"fault":"none"}
+{"ts":"2026-12-26T19:05:32.571Z","level":"info","evt":"connect","msg":"connected to supervisor pipe"}
+{"ts":"2026-12-26T19:05:32.591Z","level":"info","evt":"handshake","msg":"hello sent","messageId":"m-01MASVWWN2MJVX9QMN52DZRKJP","pid":3480}
+{"ts":"2026-12-26T19:05:32.600Z","level":"info","evt":"handshake","msg":"welcome received; handshake complete","supervisorVersion":"0.1.0-s0"}
+{"ts":"2026-12-26T19:05:32.623Z","level":"info","evt":"send","msg":"response sent","method":"describe","replyTo":"m-01MASVWWPAESBG5420XGB1ZX13","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:32.629Z","level":"info","evt":"send","msg":"event sent","event":"state","correlationId":"tx-01MASVWWDYT2V8HHXZ906GPY3C","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0"}
+{"ts":"2026-12-26T19:05:32.632Z","level":"info","evt":"send","msg":"response sent","method":"prepare","replyTo":"m-01MASVWWPEG3EZGVEAC6XSVR9P","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:32.633Z","level":"info","evt":"request","msg":"request handled","method":"prepare","messageId":"m-01MASVWWPEG3EZGVEAC6XSVR9P","correlationId":"tx-01MASVWWDYT2V8HHXZ906GPY3C","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:32.685Z","level":"info","evt":"external","msg":"external state written","file":"widgets.json","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0","configDigest":"sha256:8c822e9529f3084a82a9f116eaffdcaecb4bb2417ede449b00955185b873c72c"}
+{"ts":"2026-12-26T19:05:32.688Z","level":"info","evt":"send","msg":"response sent","method":"commit","replyTo":"m-01MASVWWQZMX63P87926TXRS26","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:32.689Z","level":"info","evt":"send","msg":"event sent","event":"state","correlationId":"tx-01MASVWWDYT2V8HHXZ906GPY3C","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0"}
+{"ts":"2026-12-26T19:05:32.695Z","level":"info","evt":"send","msg":"event sent","event":"firstFrame","correlationId":"tx-01MASVWWDYT2V8HHXZ906GPY3C","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0"}
+{"ts":"2026-12-26T19:05:32.696Z","level":"info","evt":"request","msg":"request handled","method":"commit","messageId":"m-01MASVWWQZMX63P87926TXRS26","correlationId":"tx-01MASVWWDYT2V8HHXZ906GPY3C","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:32.715Z","level":"info","evt":"send","msg":"response sent","method":"health","replyTo":"m-01MASVWWSAWXAS1JZXHHJNEFFF","ok":true,"code":""}

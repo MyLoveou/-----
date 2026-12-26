@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ThemePack.Core/ThemePack.Core.csproj" />
+    <Project Path="src/ThemePack.FakeWorker/ThemePack.FakeWorker.csproj" />
+    <Project Path="src/ThemePack.S0Harness/ThemePack.S0Harness.csproj" />
+    <Project Path="src/ThemePack.Supervisor/ThemePack.Supervisor.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ThemePack.S0.Tests/ThemePack.S0.Tests.csproj" />
+  </Folder>
+</Solution>

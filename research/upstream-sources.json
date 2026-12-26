@@ -1,0 +1,65 @@
+{
+  "clonedAt": "2026-12-26T17:21:59+08:00",
+  "method": "git clone --depth 1 --single-branch (VPet: --filter=blob:none --sparse, paths VPet-Simulator.Core, VPet-Simulator.Tool, VPet-Simulator.Windows.Interface)",
+  "root": "research/upstream",
+  "repos": [
+    {
+      "name": "lively",
+      "url": "https://github.com/rocksdanister/lively",
+      "branch": "core-separation",
+      "commit": "bbffe033a85e5b4b6f65e127bd01efef72ffa703",
+      "commitDate": "2026-12-02T11:32:33+01:00",
+      "license": "GPL-3.0 (LICENSE in cloned core-separation branch; earlier master README mentioned Ms-PL)",
+      "note": "default branch is core-separation; project has separate player libraries and a WinUI UI project"
+    },
+    {
+      "name": "rainmeter",
+      "url": "https://github.com/rainmeter/rainmeter",
+      "branch": "master",
+      "commit": "35c3c1be5930b5d8daa49cfdf64ced3c17953a40",
+      "commitDate": "2026-12-24T13:58:08+13:00",
+      "license": "GPL-2.0"
+    },
+    {
+      "name": "BongoCat",
+      "url": "https://github.com/ayangweb/BongoCat",
+      "branch": "master",
+      "commit": "47a73ed1765b13fdd674ec356d51b5b16a6b5a5b",
+      "commitDate": "2026-10-28T08:12:57+08:00",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "weasel",
+      "url": "https://github.com/rime/weasel",
+      "branch": "master",
+      "commit": "3c7b5a5fbd08441d3016fc187559304074ffca2e",
+      "commitDate": "2026-12-24T10:08:37+08:00",
+      "license": "GPL-3.0"
+    },
+    {
+      "name": "librime",
+      "url": "https://github.com/rime/librime",
+      "branch": "master",
+      "commit": "d7292702c7177d080fca037bb372146c5fb4df5b",
+      "commitDate": "2026-12-22T21:44:27+08:00",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "Open-Shell-Menu",
+      "url": "https://github.com/Open-Shell/Open-Shell-Menu",
+      "branch": "master",
+      "commit": "729c3686d093da88ac70095aff18d09f4f1352cf",
+      "commitDate": "2026-11-07T21:30:08+01:00",
+      "license": "MIT"
+    },
+    {
+      "name": "VPet",
+      "url": "https://github.com/LorisYounger/VPet",
+      "branch": "main",
+      "commit": "dfd3f9f277fdde040f467b147d9f6f6f5e851f41",
+      "commitDate": "2026-12-26T06:51:28+08:00",
+      "license": "Apache-2.0",
+      "note": "sparse checkout only; omitted big Windows/Tool asset trees"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+﻿clone-upstream 2026-12-26T17:21:59.2102730+08:00
+=== cloning lively @ core-separation 2026-12-26T17:21:59.2247893+08:00 ===
+Cloning into 'D:\Project\灵感项目\桌面主题包\research\upstream\lively'...
+exit=0 seconds=6.3
+  HEAD=bbffe033a85e5b4b6f65e127bd01efef72ffa703  date=2026-12-02T11:32:33+01:00
+=== cloning rainmeter @  2026-12-26T17:22:05.6327286+08:00 ===
+Cloning into 'D:\Project\灵感项目\桌面主题包\research\upstream\rainmeter'...
+exit=0 seconds=2
+  HEAD=35c3c1be5930b5d8daa49cfdf64ced3c17953a40  date=2026-12-24T13:58:08+13:00
+=== cloning BongoCat @  2026-12-26T17:22:07.6641775+08:00 ===
+Cloning into 'D:\Project\灵感项目\桌面主题包\research\upstream\BongoCat'...
+exit=0 seconds=2.2
+  HEAD=47a73ed1765b13fdd674ec356d51b5b16a6b5a5b  date=2026-10-28T08:12:57+08:00
+=== cloning weasel @  2026-12-26T17:22:09.9849414+08:00 ===
+Cloning into 'D:\Project\灵感项目\桌面主题包\research\upstream\weasel'...
+exit=0 seconds=1.5
+  HEAD=3c7b5a5fbd08441d3016fc187559304074ffca2e  date=2026-12-24T10:08:37+08:00
+=== cloning librime @  2026-12-26T17:22:11.6048416+08:00 ===
+Cloning into 'D:\Project\灵感项目\桌面主题包\research\upstream\librime'...
+exit=0 seconds=1.5
+  HEAD=d7292702c7177d080fca037bb372146c5fb4df5b  date=2026-12-22T21:44:27+08:00
+=== cloning Open-Shell-Menu @  2026-12-26T17:22:13.2129300+08:00 ===
+Cloning into 'D:\Project\灵感项目\桌面主题包\research\upstream\Open-Shell-Menu'...
+exit=0 seconds=2.2
+  HEAD=729c3686d093da88ac70095aff18d09f4f1352cf  date=2026-11-07T21:30:08+01:00
+=== cloning VPet (partial, sparse) 2026-12-26T17:22:15.5319889+08:00 ===
+Cloning into 'D:\Project\灵感项目\桌面主题包\research\upstream\VPet'...
+exit=0 seconds=2.4
+sparse exit=0
+DONE lively files=794 bytes=110370274
+DONE rainmeter files=1217 bytes=16360579
+DONE BongoCat files=1465 bytes=20647049
+DONE weasel files=275 bytes=12942447
+DONE librime files=396 bytes=7575602
+DONE Open-Shell-Menu files=1242 bytes=22815529
+DONE VPet files=80 bytes=684923
+=== all done 2026-12-26T17:22:19.2217371+08:00 ===

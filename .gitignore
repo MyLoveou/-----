@@ -1,0 +1,32 @@
+# ThemePack project repository ignores.
+# Design docs, implementation sources, tests, small evidence, and scripts are tracked.
+# Big local toolchains, build outputs, downloaded upstream clones, and live credentials are NOT tracked.
+
+# Local .NET SDK / MSVC build cache / runtime outputs (implementation repo has its own .gitignore too)
+themepack/.tools/
+themepack/artifacts/
+**/bin/
+**/obj/
+TestResults/
+*.user
+*.suo
+
+# Third-party research clones and downloaders (pinned commits are recorded in research/upstream-sources.json and docs;
+# these trees are large local reference copies and are not vendored into this repository)
+research/upstream/
+research/downloads/
+vm/downloads/
+
+# Credentials / live control files. Evidence copies named *.redacted are intentionally kept.
+*.credential
+labadmin.credential
+**/state/control.token
+**/state/control.pipe
+**/control.token
+**/control.pipe
+
+# OS/editor temp
+Thumbs.db
+.DS_Store
+*.swp
+*.tmp

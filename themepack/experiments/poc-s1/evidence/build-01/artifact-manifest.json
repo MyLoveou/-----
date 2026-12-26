@@ -1,0 +1,118 @@
+{
+  "schema": "themepack-s1-weasel-build/v0.1",
+  "at": "2026-12-27T04:15:00+08:00",
+  "stage": "S1 build milestone: raw upstream WeaselTSF/Server/Deployer x64 Release built; not yet installed/registered/run in VM; no custom UI patch yet",
+  "buildHost": "DESKTOP-6E6TFQ9 (host BuildTools used as build machine; binaries not executed on host)",
+  "buildRoot": "C:\\ThemePackBuild (ASCII path; not product; host build cache)",
+  "weasel": {
+    "url": "https://github.com/rime/weasel",
+    "commit": "3c7b5a5fbd08441d3016fc187559304074ffca2e",
+    "snapshotFrom": "research/upstream/weasel (shallow); copied to C:\\ThemePackBuild\\weasel; no source modifications to TSF/UI/IPC/Server/Deployer",
+    "submoduleLibrimeInWeasel": "1c23358157934bd6e6d6981f0c0164f05393b497",
+    "submodulePlumInWeasel": "cab9ed35289f2022b6888503750d2dfb1851dbe0",
+    "designPinLibrime": "d7292702c7177d080fca037bb372146c5fb4df5b"
+  },
+  "toolchain": {
+    "msvc": "14.44.35207 (VS 2022 Build Tools 17.14)",
+    "platformToolset": "v143",
+    "windowsSdk": "10.0.26100.0",
+    "atlMfc": "installed into host VS BuildTools via setup.exe modify --add Microsoft.VisualStudio.Component.VC.ATL then Microsoft.VisualStudio.Component.VC.ATLMFC",
+    "boost": {
+      "version": "1.88.0",
+      "archive": "https://archives.boost.io/release/1.88.0/source/boost_1_88_0.zip",
+      "archiveSha256": "8ee21476f1aca1978339f0f4a218b9b8a6746eec83070f32630f97b09c7e91b7",
+      "libs": "atomic,chrono,date_time,filesystem,regex,serialization,system,thread,wserialization (static /MT x64 release)",
+      "note": "Boost 1.84 failed with msvc-setup.nup under MSVC 14.44; 1.88 built successfully"
+    },
+    "librimePrebuilt": {
+      "release": "1.19.0",
+      "archive": "rime-1.19.0-Windows-msvc-x64.7z",
+      "archiveUrl": "https://github.com/rime/librime/releases/download/1.19.0/rime-1.19.0-Windows-msvc-x64.7z",
+      "archiveSha256": "bbe49f598d85f6877637ddc912eb2915cc9e0d3901cf0853d64296ae6606e124",
+      "rimeDllSha256": "7aab70f90d28f668a92c7f6f769787f6d02ed6a485b50df49e66dcdef9cb5a71",
+      "versionInfo": [
+        "RIME_PLUGINS=hchunhui/librime-lua lotem/librime-octagram rime/librime-predict ",
+        "librime ",
+        "1.19.0",
+        "hchunhui/librime-lua ",
+        "e4f42df",
+        "lotem/librime-octagram ",
+        "57d18b9",
+        "rime/librime-predict ",
+        "920bd41"
+      ]
+    }
+  },
+  "buildCommands": {
+    "tsf": "msbuild WeaselTSF\\WeaselTSF.vcxproj /t:Build /p:Configuration=Release /p:Platform=x64 /p:SolutionDir=C:\\ThemePackBuild\\weasel\\ /p:BOOST_ROOT=C:\\ThemePackBuild\\boost_1_88_0 /p:PLATFORM_TOOLSET=v143 /m",
+    "server": "msbuild WeaselServer\\WeaselServer.vcxproj ...",
+    "deployer": "msbuild WeaselDeployer\\WeaselDeployer.vcxproj ..."
+  },
+  "results": {
+    "weaselx64Dll": "built; 0 errors (warnings from upstream; RC1015 afxres.h initially fixed by installing MFC headers)",
+    "WeaselServer": "built; 0 errors",
+    "WeaselDeployer": "built; 0 errors",
+    "dependenciesOfWeaselDll": [
+      "KERNEL32",
+      "USER32",
+      "ADVAPI32",
+      "SHELL32",
+      "ole32",
+      "OLEAUT32",
+      "dbghelp",
+      "d2d1",
+      "DWrite",
+      "d3d11",
+      "dxgi",
+      "dcomp",
+      "shcore",
+      "GDI32"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "weaselx64.dll",
+      "bytes": 1091072,
+      "sha256": "6ea4b089285ea567f376e6c336d5b5813ba32734a51308188bd0da17943574d4",
+      "sourcePath": "C:\\ThemePackBuild\\weasel\\output\\weaselx64.dll",
+      "role": "x64 TSF DLL (WeaselTSF + raw upstream WeaselUI)"
+    },
+    {
+      "name": "WeaselServer.exe",
+      "bytes": 2317824,
+      "sha256": "db33fb0da230a9773bcb3e963b5849c8fb15ad31a9453f5d97c193355b3b6554",
+      "sourcePath": "C:\\ThemePackBuild\\weasel\\output\\WeaselServer.exe",
+      "role": "Rime server host"
+    },
+    {
+      "name": "WeaselDeployer.exe",
+      "bytes": 1218560,
+      "sha256": "64b46e4249dea5b3562ff70eb541a7597a5d32fc73b65c023954a466c6fbb5fb",
+      "sourcePath": "C:\\ThemePackBuild\\weasel\\output\\WeaselDeployer.exe",
+      "role": "Weasel deployer (includes UIStyleSettings preview code)"
+    }
+  ],
+  "copiedBuildFiles": [
+    "build-boost188.cmd",
+    "boost188-build.log",
+    "boost188-bootstrap.log",
+    "render-props-188.cmd",
+    "render-props.log",
+    "build-weasel.cmd",
+    "weasel-console.log",
+    "weasel-build.log",
+    "build-weasel-server.cmd",
+    "weasel-server-console.log",
+    "build-weasel-deployer.cmd",
+    "weasel-deployer-console.log"
+  ],
+  "notDone": [
+    "No custom candidate UI patch yet; weaselx64.dll uses upstream WeaselUI (D2D) — seam still pending.",
+    "Not installed/registered in VM; no TSF profile/IME activation; no WeaselServer run; no Rime data deployed; no typing/candidate/commit/focus/DPI/host-matrix evidence.",
+    "No x86/ARM build.",
+    "librime pin mismatch unresolved: prebuilt official 1.19.0 used for this build; Weasel submodule pin differs.",
+    "Boost 1.88 used though upstream default is 1.84; must record ADR/pin.",
+    "Build happened on host BuildTools; design says build tools in VM — deviation documented."
+  ],
+  "notG1": true
+}

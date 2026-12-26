@@ -1,0 +1,13 @@
+  姝ｅ湪纭畾瑕佽繕鍘熺殑椤圭洰鈥?
+  鎵€鏈夐」鐩潎鏄渶鏂扮殑锛屾棤娉曡繕鍘熴€?
+  ThemePack.Core -> C:\ThemePack\themepack\src\ThemePack.Core\bin\Debug\net10.0\ThemePack.Core.dll
+  ThemePack.FakeWorker -> C:\ThemePack\themepack\src\ThemePack.FakeWorker\bin\Debug\net10.0-windows\ThemePack.FakeWorker.dll
+  ThemePack.Supervisor -> C:\ThemePack\themepack\src\ThemePack.Supervisor\bin\Debug\net10.0-windows\ThemePack.Supervisor.dll
+  ThemePack.S0Harness -> C:\ThemePack\themepack\src\ThemePack.S0Harness\bin\Debug\net10.0-windows\ThemePack.S0Harness.dll
+  ThemePack.S0.Tests -> C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll
+
+宸叉垚鍔熺敓鎴愩€?
+    0 涓鍛?
+    0 涓敊璇?
+
+宸茬敤鏃堕棿 00:00:02.14

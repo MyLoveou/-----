@@ -1,0 +1,44 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261226153649
+用户名: DESKTOP-6E6TFQ9\cwt
+RunAs 用户: DESKTOP-6E6TFQ9\cwt
+配置名称: 
+计算机: DESKTOP-6E6TFQ9 (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File D:\Project\灵感项目\桌面主题包\vm\30-install-os.ps1
+进程 ID: 50056
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+vTPM=True SecureBoot=On Template=MicrosoftWindows
+attached OS ISO -> SCSI 0:1
+attached answer ISO -> SCSI 0:2
+--- devices ---
+
+Path                                                              ControllerNumber ControllerLocation
+----                                                              ---------------- ------------------
+D:\VMs\ThemePackLab\ISO\Windows11_Client_x64_zh-cn_26300_9457.iso                0                  1
+D:\VMs\ThemePackLab\ISO\ThemePackLab-answer.iso                                  0                  2
+--- boot order ---
+
+
+BootType : Drive
+Device   : HardDiskDrive (Name = '硬盘驱动器 on SCSI controller number 0 at location 0', VMName = 'ThemePack-Win11-26H2') [I
+           d = 'Microsoft:D76A7D0E-D9FC-4E88-A802-5F2445A2C328\339B70D6-6CFB-45A3-B322-38598307D4E0\0\0\D', VMId = 'd76
+           a7d0e-d9fc-4e88-a802-5f2445a2c328']
+
+BootType : Drive
+Device   : DvdDrive (Name = 'DVD 驱动器 on SCSI controller number 0 at location 1', VMName = 'ThemePack-Win11-26H2') [Id =
+            'Microsoft:D76A7D0E-D9FC-4E88-A802-5F2445A2C328\339B70D6-6CFB-45A3-B322-38598307D4E0\0\1\D', VMId = 'd76a7d
+           0e-d9fc-4e88-a802-5f2445a2c328']
+STARTED VM at 2026-12-26T15:36:51.5695882+08:00
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261226153656
+**********************

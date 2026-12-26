@@ -1,0 +1,43 @@
+{
+  "stateFormatVersion": 1,
+  "kind": "active",
+  "sessionId": "1",
+  "userSidHash": "sha256:07f42bfa0af8d660d9d5569ab718f59358ce1699cfc1474b5647cc67ebda5925",
+  "stateEpoch": 6,
+  "themeId": "dev.themepack.s0.aurora",
+  "themeVersion": "1.0.0",
+  "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+  "profileId": "default",
+  "profileRevision": 3,
+  "presetId": "dark",
+  "resolvedProfileDigest": "sha256:6b7e91905d3dd0eea1ebfd618a4598b617f2baf49fc33c9dc1b4b2981cbd37e0",
+  "enabled": true,
+  "safeMode": false,
+  "disabledSurfaces": [],
+  "bindings": [
+    {
+      "surface": "wallpaper",
+      "routeId": "fake",
+      "providerId": "fake.wallpaper",
+      "providerVersion": "0.1.0",
+      "capabilityVersions": {
+        "fake.wallpaper": "1.0.0"
+      },
+      "configDigest": "sha256:18a8841b6116fe2aed31126b54c6d2cda6b5d91e7f51a84147c54adb82d82928"
+    },
+    {
+      "surface": "widgets",
+      "routeId": "fake",
+      "providerId": "fake.widgets",
+      "providerVersion": "0.1.0",
+      "capabilityVersions": {
+        "fake.widgets": "1.0.0"
+      },
+      "configDigest": "sha256:8c822e9529f3084a82a9f116eaffdcaecb4bb2417ede449b00955185b873c72c"
+    }
+  ],
+  "degradations": [],
+  "transactionId": "tx-01MASVWWDYT2V8HHXZ906GPY3C",
+  "appliedAt": "2026-12-26T19:05:32.730Z",
+  "lastHealthyAt": "2026-12-26T19:05:32.730Z"
+}

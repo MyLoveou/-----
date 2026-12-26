@@ -1,0 +1,20 @@
+{"ts":"2026-12-26T19:05:32.419Z","level":"info","evt":"startup","msg":"fake worker starting","workerId":"w-l-wallpaper-6513049e","bootId":"b-4f25008e2ac2f212500ee934a8948809","surface":"wallpaper","providerId":"fake.wallpaper","providerVersion":"0.1.0","role":"live","pid":9996,"fault":"none"}
+{"ts":"2026-12-26T19:05:32.458Z","level":"info","evt":"connect","msg":"connected to supervisor pipe"}
+{"ts":"2026-12-26T19:05:32.478Z","level":"info","evt":"handshake","msg":"hello sent","messageId":"m-01MASVWWHHS4ZD5H9T703YC3C1","pid":9996}
+{"ts":"2026-12-26T19:05:32.487Z","level":"info","evt":"handshake","msg":"welcome received; handshake complete","supervisorVersion":"0.1.0-s0"}
+{"ts":"2026-12-26T19:05:32.605Z","level":"info","evt":"send","msg":"response sent","method":"describe","replyTo":"m-01MASVWWNSPX2KVAQQWTJTN2QF","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:32.612Z","level":"info","evt":"send","msg":"event sent","event":"state","correlationId":"tx-01MASVWWDYT2V8HHXZ906GPY3C","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0"}
+{"ts":"2026-12-26T19:05:32.615Z","level":"info","evt":"send","msg":"response sent","method":"prepare","replyTo":"m-01MASVWWNXNMX0WEZZX69TNRF4","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:32.616Z","level":"info","evt":"request","msg":"request handled","method":"prepare","messageId":"m-01MASVWWNXNMX0WEZZX69TNRF4","correlationId":"tx-01MASVWWDYT2V8HHXZ906GPY3C","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:32.666Z","level":"info","evt":"external","msg":"external state written","file":"wallpaper.json","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0","configDigest":"sha256:c813ffbab4b9f9086b51961ca3dea78afd527abab125c7ecc8fca624cb00082b"}
+{"ts":"2026-12-26T19:05:32.668Z","level":"info","evt":"send","msg":"response sent","method":"commit","replyTo":"m-01MASVWWQCAV4P8NDV9JRG8WM4","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:32.669Z","level":"info","evt":"send","msg":"event sent","event":"state","correlationId":"tx-01MASVWWDYT2V8HHXZ906GPY3C","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0"}
+{"ts":"2026-12-26T19:05:32.674Z","level":"info","evt":"send","msg":"event sent","event":"firstFrame","correlationId":"tx-01MASVWWDYT2V8HHXZ906GPY3C","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0"}
+{"ts":"2026-12-26T19:05:32.675Z","level":"info","evt":"request","msg":"request handled","method":"commit","messageId":"m-01MASVWWQCAV4P8NDV9JRG8WM4","correlationId":"tx-01MASVWWDYT2V8HHXZ906GPY3C","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:32.714Z","level":"info","evt":"send","msg":"response sent","method":"health","replyTo":"m-01MASVWWS8CEC6JM3DRYJK2K6Y","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:32.798Z","level":"info","evt":"external","msg":"external state written","file":"wallpaper.json","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0","configDigest":"sha256:18a8841b6116fe2aed31126b54c6d2cda6b5d91e7f51a84147c54adb82d82928"}
+{"ts":"2026-12-26T19:05:32.800Z","level":"info","evt":"applyDelta","msg":"in-place delta digest recorded","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0","configDigest":"sha256:18a8841b6116fe2aed31126b54c6d2cda6b5d91e7f51a84147c54adb82d82928"}
+{"ts":"2026-12-26T19:05:32.802Z","level":"info","evt":"send","msg":"response sent","method":"applyDelta","replyTo":"m-01MASVWWVGRV1GH4GE6A1QEKQQ","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:32.803Z","level":"info","evt":"request","msg":"request handled","method":"applyDelta","messageId":"m-01MASVWWVGRV1GH4GE6A1QEKQQ","correlationId":"op-01MASVWWTJ0HF409A84CBQFXK2","ok":true,"code":""}
+{"ts":"2026-12-26T19:05:33.134Z","level":"info","evt":"stop","msg":"stop requested; sending stopping ack and closing","messageId":"m-01MASVWX6DAFGEYC8M052YAGHV","correlationId":"sys-stop-w-l-wallpaper-6513049e"}
+{"ts":"2026-12-26T19:05:33.138Z","level":"info","evt":"exit","msg":"fake worker stopping","state":"Active","stopRequested":true}

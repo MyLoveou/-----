@@ -1,0 +1,33 @@
+{
+  "planVersion": "1",
+  "themeId": "dev.themepack.s0.aurora",
+  "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+  "presets": [
+    "dark"
+  ],
+  "defaultPreset": "dark",
+  "surfaces": [
+    {
+      "surface": "wallpaper",
+      "required": true,
+      "routeId": "fake",
+      "providerId": "fake.wallpaper",
+      "providerVersion": "0.1.0",
+      "routePolicy": {
+        "onMissing": "fail",
+        "onRuntimeFailure": "rollback"
+      }
+    },
+    {
+      "surface": "widgets",
+      "required": true,
+      "routeId": "fake",
+      "providerId": "fake.widgets",
+      "providerVersion": "0.1.0",
+      "routePolicy": {
+        "onMissing": "fail",
+        "onRuntimeFailure": "rollback"
+      }
+    }
+  ]
+}

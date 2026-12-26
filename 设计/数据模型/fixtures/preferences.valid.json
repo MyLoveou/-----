@@ -1,0 +1,15 @@
+{
+  "preferencesFormatVersion": 1,
+  "userSidHash": "sha256:1a452e58a0cf3007cd9ea12b1795913e364a5a7d8fe7d017ba592479df9547b6",
+  "updatedAt": "2026-12-26T09:59:00.000Z",
+  "autostart": {
+    "desired": true,
+    "suppressedByExit": false
+  },
+  "motion": {
+    "mode": "follow-system"
+  },
+  "fullscreen": {
+    "autoYield": true
+  }
+}

@@ -1,0 +1,41 @@
+﻿
+Name                              Source        
+----                              ------        
+Add-BitLockerKeyProtector         BitLocker     
+Backup-BitLockerKeyProtector      BitLocker     
+BackupToAAD-BitLockerKeyProtector BitLocker     
+BackupToMSA-BitLockerKeyProtector BitLocker     
+ConvertTo-HgsKeyProtector         HgsClient     
+Export-HgsGuardian                HgsClient     
+Get-HgsClientConfiguration        HgsClient     
+Get-HgsClientHostKey              HgsClient     
+Get-HgsGuardian                   HgsClient     
+Grant-HgsKeyProtectorAccess       HgsClient     
+Import-HgsGuardian                HgsClient     
+New-HgsGuardian                   HgsClient     
+New-HgsKeyProtector               HgsClient     
+Remove-BitLockerKeyProtector      BitLocker     
+Remove-HgsClientHostKey           HgsClient     
+Remove-HgsGuardian                HgsClient     
+Revoke-HgsKeyProtectorAccess      HgsClient     
+Set-HgsClientConfiguration        HgsClient     
+Set-HgsClientHostKey              HgsClient     
+Test-HgsClientConfiguration       HgsClient     
+Disable-VMTPM                     Hyper-V       
+Enable-VMTPM                      Hyper-V       
+Get-HgsAttestationBaselinePolicy  HgsClient     
+Get-HgsTrace                      HgsDiagnostics
+Get-HgsTraceFileData              HgsDiagnostics
+Get-VMKeyProtector                Hyper-V       
+New-HgsTraceTarget                HgsDiagnostics
+Set-VMKeyProtector                Hyper-V       
+Test-HgsTraceTarget               HgsDiagnostics
+
+
+
+0
+0
+0
+4
+
+

@@ -1,0 +1,53 @@
+﻿成功: 成功创建计划任务 "TP-S1-Typing4"。
+成功: 尝试运行 "TP-S1-Typing4"。
+--- typing log
+2026-12-27T04:24:12.1863210+08:00 user=THEMEPACKLAB\labadmin session=1
+2026-12-27T04:24:12.2494437+08:00 toast disabled
+2026-12-27T04:24:13.8389197+08:00 after click foreground=ThemePack S1 Typing Host
+2026-12-27T04:24:13.9184018+08:00 shot 01-form-focused.png ok
+2026-12-27T04:24:15.1282727+08:00 after winspace foreground=ThemePack S1 Typing Host
+2026-12-27T04:24:15.1932034+08:00 shot 02-winspace.png ok
+2026-12-27T04:24:16.9327333+08:00 after enter+click foreground=ThemePack S1 Typing Host
+2026-12-27T04:24:17.0117058+08:00 shot 03-after-switch.png ok
+2026-12-27T04:24:18.8129176+08:00 after typing edit=[
+nihao] foreground=ThemePack S1 Typing Host
+2026-12-27T04:24:18.8920678+08:00 shot 04-candidate.png ok
+2026-12-27T04:24:19.9469160+08:00 after space edit=[
+nihao ]
+2026-12-27T04:24:20.0260284+08:00 shot 05-after-space.png ok
+
+
+
+Name           : 01-form-focused.png
+Length         : 1707371
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 2e992d12-2811-4317-8fe7-5229e576c2e0
+
+Name           : 02-winspace.png
+Length         : 1707214
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 2e992d12-2811-4317-8fe7-5229e576c2e0
+
+Name           : 03-after-switch.png
+Length         : 1707242
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 2e992d12-2811-4317-8fe7-5229e576c2e0
+
+Name           : 04-candidate.png
+Length         : 1707474
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 2e992d12-2811-4317-8fe7-5229e576c2e0
+
+Name           : 05-after-space.png
+Length         : 1707485
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 2e992d12-2811-4317-8fe7-5229e576c2e0
+
+Name           : typing-log.txt
+Length         : 852
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 2e992d12-2811-4317-8fe7-5229e576c2e0
+
+
+
+

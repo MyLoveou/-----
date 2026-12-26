@@ -1,0 +1,5 @@
+﻿old=C:\Windows\system32\weasel.dll
+our dll exists=True
+new=C:\ThemePack\build-weaselx64.dll
+our sha=6EA4B089285EA567F376E6C336D5B5813BA32734A51308188BD0DA17943574D4
+

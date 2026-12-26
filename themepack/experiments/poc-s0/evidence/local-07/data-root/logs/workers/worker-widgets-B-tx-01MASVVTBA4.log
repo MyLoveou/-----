@@ -1,0 +1,16 @@
+{"ts":"2026-12-26T19:04:57.704Z","level":"info","evt":"startup","msg":"fake worker starting","workerId":"w-l-widgets-8b7ca8e0","bootId":"b-a6f6121ce80c1666230951ce23a695bc","surface":"widgets","providerId":"fake.widgets","providerVersion":"0.1.0","role":"live","pid":29184,"fault":"none"}
+{"ts":"2026-12-26T19:04:57.747Z","level":"info","evt":"connect","msg":"connected to supervisor pipe"}
+{"ts":"2026-12-26T19:04:57.769Z","level":"info","evt":"handshake","msg":"hello sent","messageId":"m-01MASVVTMW6SVN9D29985TNGKQ","pid":29184}
+{"ts":"2026-12-26T19:04:57.781Z","level":"info","evt":"handshake","msg":"welcome received; handshake complete","supervisorVersion":"0.1.0-s0"}
+{"ts":"2026-12-26T19:04:57.815Z","level":"info","evt":"send","msg":"response sent","method":"describe","replyTo":"m-01MASVVTPJSH08QRNJZJ2C9F9P","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:57.822Z","level":"info","evt":"send","msg":"event sent","event":"state","correlationId":"tx-01MASVVTBA4WJT1HG8Q65ZMZAR","generation":"sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213"}
+{"ts":"2026-12-26T19:04:57.826Z","level":"info","evt":"send","msg":"response sent","method":"prepare","replyTo":"m-01MASVVTPRAZFFJSE6NSE2HCBZ","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:57.827Z","level":"info","evt":"request","msg":"request handled","method":"prepare","messageId":"m-01MASVVTPRAZFFJSE6NSE2HCBZ","correlationId":"tx-01MASVVTBA4WJT1HG8Q65ZMZAR","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:57.910Z","level":"info","evt":"external","msg":"external state written","file":"widgets.json","generation":"sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213","configDigest":"sha256:d1c2a5172d93a826305b5cafba5feffd4cbe43f8053b97e76881d1bc4b9b5dcf"}
+{"ts":"2026-12-26T19:04:57.912Z","level":"info","evt":"send","msg":"response sent","method":"commit","replyTo":"m-01MASVVTS1P6AS7AQNDWGETZHH","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:57.912Z","level":"info","evt":"send","msg":"event sent","event":"state","correlationId":"tx-01MASVVTBA4WJT1HG8Q65ZMZAR","generation":"sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213"}
+{"ts":"2026-12-26T19:04:57.920Z","level":"info","evt":"send","msg":"event sent","event":"firstFrame","correlationId":"tx-01MASVVTBA4WJT1HG8Q65ZMZAR","generation":"sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213"}
+{"ts":"2026-12-26T19:04:57.920Z","level":"info","evt":"request","msg":"request handled","method":"commit","messageId":"m-01MASVVTS1P6AS7AQNDWGETZHH","correlationId":"tx-01MASVVTBA4WJT1HG8Q65ZMZAR","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:57.962Z","level":"info","evt":"send","msg":"response sent","method":"health","replyTo":"m-01MASVVTV9WVP9AKSPRP5FG8KC","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:58.670Z","level":"info","evt":"stop","msg":"stop requested; sending stopping ack and closing","messageId":"m-01MASVVVHDK5NRHPQFT6PTKSR2","correlationId":"sys-stop-w-l-widgets-8b7ca8e0"}
+{"ts":"2026-12-26T19:04:58.675Z","level":"info","evt":"exit","msg":"fake worker stopping","state":"Active","stopRequested":true}

@@ -1,0 +1,29 @@
+{
+  "baselineFormatVersion": 1,
+  "kind": "baseline",
+  "baselineId": "bl-01MASVVWSJGFS6ZT6HFK3J6AJX",
+  "userSidHash": "sha256:591d401740735e7214034f8e9cb1d4a0e79004c28ebb666e184f2230c277a9aa",
+  "capturedAt": "2026-12-26T19:04:59.954Z",
+  "captureComplete": true,
+  "source": "first-takeover",
+  "externalSnapshots": [
+    {
+      "surface": "wallpaper",
+      "providerId": "fake.wallpaper",
+      "kind": "fake-external",
+      "snapshotRef": "state/snapshots/baseline/wallpaper.json",
+      "digest": "sha256:cfaa201e44a09a4d1cd29ff33076d209c4eae9ab8495a8fba1efe868f82ac74a",
+      "capturedAt": "2026-12-26T19:04:59.954Z"
+    },
+    {
+      "surface": "widgets",
+      "providerId": "fake.widgets",
+      "kind": "fake-external",
+      "snapshotRef": "state/snapshots/baseline/widgets.json",
+      "digest": "sha256:36cea69a737b22ddc4286984dc5d8b559199c874df28291ac27cfa3786240bce",
+      "capturedAt": "2026-12-26T19:04:59.954Z"
+    }
+  ],
+  "externalDigest": "sha256:dd862878ec9e835c97186242bd7deb77438548700aa5191d07aea5fdcfd346b2",
+  "gaps": []
+}

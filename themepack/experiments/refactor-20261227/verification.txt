@@ -1,0 +1,8 @@
+ThemePack refactor verification (2026-12-27)
+quality gate: `python scripts/check-quality.py` -> exit 0; 192 C# + 65 C++ files; >50-line functions 0; C# missing-doc 0; src multi-type files 0
+build: `dotnet build ThemePack.slnx -v:minimal` -> 0 warnings / 0 errors
+tests: `dotnet test tests\ThemePack.S0.Tests\ThemePack.S0.Tests.csproj --no-build` -> 26 passed / 0 failed / 0 skipped
+S0Harness host: PASS_LOCAL / 38 checks / exit 0 (artifacts/refactor-verify/s0)
+S1 preview matrix (rebuilt after refactor): PASS / 12 renders / 12 checks; PNG identical to pre-refactor evidence: 12/12
+preview exe rebuilt with source paths changed; PNG pixels byte-identical; PNG hash compare: preview-png-hash-compare.txt
+NOTE: build/test logs from running the final gate were on the lead terminal, not persisted here; reproduced commands in README.

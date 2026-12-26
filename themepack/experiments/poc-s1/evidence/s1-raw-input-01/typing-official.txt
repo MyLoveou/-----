@@ -1,0 +1,7 @@
+﻿2026-12-27T04:28:14.3127716+08:00 session=1
+2026-12-27T04:28:15.8143227+08:00 form focused foreground=ThemePack S1 Typing Host
+2026-12-27T04:28:15.9111523+08:00 shot 01-focused.png ok
+2026-12-27T04:28:18.1460492+08:00 after typing edit=[] foreground=ThemePack S1 Typing Host
+2026-12-27T04:28:18.2345985+08:00 shot 02-candidate.png ok
+2026-12-27T04:28:19.8034782+08:00 after space edit=[你好]
+2026-12-27T04:28:19.8927699+08:00 shot 03-after-space.png ok

@@ -1,0 +1,1 @@
+﻿COLLECT_S1_OK files=25 local=D:\Project\灵感项目\桌面主题包\themepack\experiments\poc-s1\evidence\preview-vm-01

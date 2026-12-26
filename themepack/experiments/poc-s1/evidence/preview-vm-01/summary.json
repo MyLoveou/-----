@@ -1,0 +1,430 @@
+﻿{
+    "schema":  "themepack-s1-preview-evidence/v0.1",
+    "at":  "2026-12-27T03:13:29.0705889+08:00",
+    "runContext":  "vm",
+    "machine":  "THEMEPACKLAB",
+    "os":  "Microsoft Windows NT 10.0.26300.0",
+    "exe":  "C:\\ThemePack\\s1-preview\\ThemePack.InputPreview.exe",
+    "exeSha256":  "99F6235295496F0773983305BF6D817CDEF2C16DCB85E257107EB76B30A5D04E",
+    "inputsDir":  "C:\\ThemePack\\s1-preview\\inputs",
+    "outDir":  "C:\\ThemePack\\evidence\\s1-preview-vm-01",
+    "themes":  [
+                   "theme-aurora-dark.json",
+                   "theme-lumen-light.json"
+               ],
+    "contexts":  [
+                     "context-english.json",
+                     "context-pinyin-zh.json"
+                 ],
+    "dpis":  [
+                 96,
+                 144,
+                 192
+             ],
+    "renders":  [
+                    {
+                        "theme":  "theme-aurora-dark",
+                        "context":  "context-english",
+                        "dpi":  96,
+                        "themeId":  "dev.themepack.s1.aurora",
+                        "themeName":  "Aurora Night",
+                        "preset":  "dark",
+                        "layout":  "horizontal",
+                        "windowDip":  {
+                                          "width":  570.811,
+                                          "height":  111.648
+                                      },
+                        "bitmapPx":  {
+                                         "width":  627,
+                                         "height":  168
+                                     },
+                        "candidateCount":  4,
+                        "highlighted":  1,
+                        "fonts":  {
+                                      "text":  "Microsoft YaHei UI",
+                                      "label":  "Segoe UI Semibold",
+                                      "comment":  "Segoe UI"
+                                  },
+                        "elapsedMs":  132,
+                        "png":  "theme-aurora-dark__context-english__dpi96.png",
+                        "pngBytes":  10685,
+                        "report":  "theme-aurora-dark__context-english__dpi96.report.json"
+                    },
+                    {
+                        "theme":  "theme-aurora-dark",
+                        "context":  "context-english",
+                        "dpi":  144,
+                        "themeId":  "dev.themepack.s1.aurora",
+                        "themeName":  "Aurora Night",
+                        "preset":  "dark",
+                        "layout":  "horizontal",
+                        "windowDip":  {
+                                          "width":  570.811,
+                                          "height":  111.648
+                                      },
+                        "bitmapPx":  {
+                                         "width":  941,
+                                         "height":  252
+                                     },
+                        "candidateCount":  4,
+                        "highlighted":  1,
+                        "fonts":  {
+                                      "text":  "Microsoft YaHei UI",
+                                      "label":  "Segoe UI Semibold",
+                                      "comment":  "Segoe UI"
+                                  },
+                        "elapsedMs":  17,
+                        "png":  "theme-aurora-dark__context-english__dpi144.png",
+                        "pngBytes":  18716,
+                        "report":  "theme-aurora-dark__context-english__dpi144.report.json"
+                    },
+                    {
+                        "theme":  "theme-aurora-dark",
+                        "context":  "context-english",
+                        "dpi":  192,
+                        "themeId":  "dev.themepack.s1.aurora",
+                        "themeName":  "Aurora Night",
+                        "preset":  "dark",
+                        "layout":  "horizontal",
+                        "windowDip":  {
+                                          "width":  570.811,
+                                          "height":  111.648
+                                      },
+                        "bitmapPx":  {
+                                         "width":  1254,
+                                         "height":  336
+                                     },
+                        "candidateCount":  4,
+                        "highlighted":  1,
+                        "fonts":  {
+                                      "text":  "Microsoft YaHei UI",
+                                      "label":  "Segoe UI Semibold",
+                                      "comment":  "Segoe UI"
+                                  },
+                        "elapsedMs":  18,
+                        "png":  "theme-aurora-dark__context-english__dpi192.png",
+                        "pngBytes":  20156,
+                        "report":  "theme-aurora-dark__context-english__dpi192.report.json"
+                    },
+                    {
+                        "theme":  "theme-aurora-dark",
+                        "context":  "context-pinyin-zh",
+                        "dpi":  96,
+                        "themeId":  "dev.themepack.s1.aurora",
+                        "themeName":  "Aurora Night",
+                        "preset":  "dark",
+                        "layout":  "horizontal",
+                        "windowDip":  {
+                                          "width":  741.436,
+                                          "height":  111.648
+                                      },
+                        "bitmapPx":  {
+                                         "width":  798,
+                                         "height":  168
+                                     },
+                        "candidateCount":  6,
+                        "highlighted":  0,
+                        "fonts":  {
+                                      "text":  "Microsoft YaHei UI",
+                                      "label":  "Segoe UI Semibold",
+                                      "comment":  "Segoe UI"
+                                  },
+                        "elapsedMs":  22,
+                        "png":  "theme-aurora-dark__context-pinyin-zh__dpi96.png",
+                        "pngBytes":  13809,
+                        "report":  "theme-aurora-dark__context-pinyin-zh__dpi96.report.json"
+                    },
+                    {
+                        "theme":  "theme-aurora-dark",
+                        "context":  "context-pinyin-zh",
+                        "dpi":  144,
+                        "themeId":  "dev.themepack.s1.aurora",
+                        "themeName":  "Aurora Night",
+                        "preset":  "dark",
+                        "layout":  "horizontal",
+                        "windowDip":  {
+                                          "width":  741.436,
+                                          "height":  111.648
+                                      },
+                        "bitmapPx":  {
+                                         "width":  1197,
+                                         "height":  252
+                                     },
+                        "candidateCount":  6,
+                        "highlighted":  0,
+                        "fonts":  {
+                                      "text":  "Microsoft YaHei UI",
+                                      "label":  "Segoe UI Semibold",
+                                      "comment":  "Segoe UI"
+                                  },
+                        "elapsedMs":  18,
+                        "png":  "theme-aurora-dark__context-pinyin-zh__dpi144.png",
+                        "pngBytes":  25823,
+                        "report":  "theme-aurora-dark__context-pinyin-zh__dpi144.report.json"
+                    },
+                    {
+                        "theme":  "theme-aurora-dark",
+                        "context":  "context-pinyin-zh",
+                        "dpi":  192,
+                        "themeId":  "dev.themepack.s1.aurora",
+                        "themeName":  "Aurora Night",
+                        "preset":  "dark",
+                        "layout":  "horizontal",
+                        "windowDip":  {
+                                          "width":  741.436,
+                                          "height":  111.648
+                                      },
+                        "bitmapPx":  {
+                                         "width":  1595,
+                                         "height":  336
+                                     },
+                        "candidateCount":  6,
+                        "highlighted":  0,
+                        "fonts":  {
+                                      "text":  "Microsoft YaHei UI",
+                                      "label":  "Segoe UI Semibold",
+                                      "comment":  "Segoe UI"
+                                  },
+                        "elapsedMs":  21,
+                        "png":  "theme-aurora-dark__context-pinyin-zh__dpi192.png",
+                        "pngBytes":  25804,
+                        "report":  "theme-aurora-dark__context-pinyin-zh__dpi192.report.json"
+                    },
+                    {
+                        "theme":  "theme-lumen-light",
+                        "context":  "context-english",
+                        "dpi":  96,
+                        "themeId":  "dev.themepack.s1.lumen",
+                        "themeName":  "Lumen Paper",
+                        "preset":  "light",
+                        "layout":  "vertical",
+                        "windowDip":  {
+                                          "width":  300,
+                                          "height":  255.316
+                                      },
+                        "bitmapPx":  {
+                                         "width":  346,
+                                         "height":  302
+                                     },
+                        "candidateCount":  4,
+                        "highlighted":  1,
+                        "fonts":  {
+                                      "text":  "Microsoft YaHei UI",
+                                      "label":  "Segoe UI Semibold",
+                                      "comment":  "Segoe UI"
+                                  },
+                        "elapsedMs":  14,
+                        "png":  "theme-lumen-light__context-english__dpi96.png",
+                        "pngBytes":  12523,
+                        "report":  "theme-lumen-light__context-english__dpi96.report.json"
+                    },
+                    {
+                        "theme":  "theme-lumen-light",
+                        "context":  "context-english",
+                        "dpi":  144,
+                        "themeId":  "dev.themepack.s1.lumen",
+                        "themeName":  "Lumen Paper",
+                        "preset":  "light",
+                        "layout":  "vertical",
+                        "windowDip":  {
+                                          "width":  300,
+                                          "height":  255.316
+                                      },
+                        "bitmapPx":  {
+                                         "width":  519,
+                                         "height":  452
+                                     },
+                        "candidateCount":  4,
+                        "highlighted":  1,
+                        "fonts":  {
+                                      "text":  "Microsoft YaHei UI",
+                                      "label":  "Segoe UI Semibold",
+                                      "comment":  "Segoe UI"
+                                  },
+                        "elapsedMs":  17,
+                        "png":  "theme-lumen-light__context-english__dpi144.png",
+                        "pngBytes":  21150,
+                        "report":  "theme-lumen-light__context-english__dpi144.report.json"
+                    },
+                    {
+                        "theme":  "theme-lumen-light",
+                        "context":  "context-english",
+                        "dpi":  192,
+                        "themeId":  "dev.themepack.s1.lumen",
+                        "themeName":  "Lumen Paper",
+                        "preset":  "light",
+                        "layout":  "vertical",
+                        "windowDip":  {
+                                          "width":  300,
+                                          "height":  255.316
+                                      },
+                        "bitmapPx":  {
+                                         "width":  692,
+                                         "height":  603
+                                     },
+                        "candidateCount":  4,
+                        "highlighted":  1,
+                        "fonts":  {
+                                      "text":  "Microsoft YaHei UI",
+                                      "label":  "Segoe UI Semibold",
+                                      "comment":  "Segoe UI"
+                                  },
+                        "elapsedMs":  19,
+                        "png":  "theme-lumen-light__context-english__dpi192.png",
+                        "pngBytes":  23753,
+                        "report":  "theme-lumen-light__context-english__dpi192.report.json"
+                    },
+                    {
+                        "theme":  "theme-lumen-light",
+                        "context":  "context-pinyin-zh",
+                        "dpi":  96,
+                        "themeId":  "dev.themepack.s1.lumen",
+                        "themeName":  "Lumen Paper",
+                        "preset":  "light",
+                        "layout":  "vertical",
+                        "windowDip":  {
+                                          "width":  300,
+                                          "height":  343.504
+                                      },
+                        "bitmapPx":  {
+                                         "width":  346,
+                                         "height":  390
+                                     },
+                        "candidateCount":  6,
+                        "highlighted":  0,
+                        "fonts":  {
+                                      "text":  "Microsoft YaHei UI",
+                                      "label":  "Segoe UI Semibold",
+                                      "comment":  "Segoe UI"
+                                  },
+                        "elapsedMs":  15,
+                        "png":  "theme-lumen-light__context-pinyin-zh__dpi96.png",
+                        "pngBytes":  17168,
+                        "report":  "theme-lumen-light__context-pinyin-zh__dpi96.report.json"
+                    },
+                    {
+                        "theme":  "theme-lumen-light",
+                        "context":  "context-pinyin-zh",
+                        "dpi":  144,
+                        "themeId":  "dev.themepack.s1.lumen",
+                        "themeName":  "Lumen Paper",
+                        "preset":  "light",
+                        "layout":  "vertical",
+                        "windowDip":  {
+                                          "width":  300,
+                                          "height":  343.504
+                                      },
+                        "bitmapPx":  {
+                                         "width":  519,
+                                         "height":  585
+                                     },
+                        "candidateCount":  6,
+                        "highlighted":  0,
+                        "fonts":  {
+                                      "text":  "Microsoft YaHei UI",
+                                      "label":  "Segoe UI Semibold",
+                                      "comment":  "Segoe UI"
+                                  },
+                        "elapsedMs":  16,
+                        "png":  "theme-lumen-light__context-pinyin-zh__dpi144.png",
+                        "pngBytes":  31338,
+                        "report":  "theme-lumen-light__context-pinyin-zh__dpi144.report.json"
+                    },
+                    {
+                        "theme":  "theme-lumen-light",
+                        "context":  "context-pinyin-zh",
+                        "dpi":  192,
+                        "themeId":  "dev.themepack.s1.lumen",
+                        "themeName":  "Lumen Paper",
+                        "preset":  "light",
+                        "layout":  "vertical",
+                        "windowDip":  {
+                                          "width":  300,
+                                          "height":  343.504
+                                      },
+                        "bitmapPx":  {
+                                         "width":  692,
+                                         "height":  780
+                                     },
+                        "candidateCount":  6,
+                        "highlighted":  0,
+                        "fonts":  {
+                                      "text":  "Microsoft YaHei UI",
+                                      "label":  "Segoe UI Semibold",
+                                      "comment":  "Segoe UI"
+                                  },
+                        "elapsedMs":  19,
+                        "png":  "theme-lumen-light__context-pinyin-zh__dpi192.png",
+                        "pngBytes":  31272,
+                        "report":  "theme-lumen-light__context-pinyin-zh__dpi192.report.json"
+                    }
+                ],
+    "failed":  [
+
+               ],
+    "checks":  [
+                   {
+                       "name":  "exe exists and hash recorded",
+                       "ok":  true,
+                       "detail":  null
+                   },
+                   {
+                       "name":  "all renders produced",
+                       "ok":  true,
+                       "detail":  "renders=12 failed=0"
+                   },
+                   {
+                       "name":  "all PNGs non-trivial",
+                       "ok":  true,
+                       "detail":  null
+                   },
+                   {
+                       "name":  "DPI 150% geometry theme-aurora-dark / context-english",
+                       "ok":  true,
+                       "detail":  null
+                   },
+                   {
+                       "name":  "DPI 200% geometry theme-aurora-dark / context-english",
+                       "ok":  true,
+                       "detail":  null
+                   },
+                   {
+                       "name":  "DPI 150% geometry theme-aurora-dark / context-pinyin-zh",
+                       "ok":  true,
+                       "detail":  null
+                   },
+                   {
+                       "name":  "DPI 200% geometry theme-aurora-dark / context-pinyin-zh",
+                       "ok":  true,
+                       "detail":  null
+                   },
+                   {
+                       "name":  "DPI 150% geometry theme-lumen-light / context-english",
+                       "ok":  true,
+                       "detail":  null
+                   },
+                   {
+                       "name":  "DPI 200% geometry theme-lumen-light / context-english",
+                       "ok":  true,
+                       "detail":  null
+                   },
+                   {
+                       "name":  "DPI 150% geometry theme-lumen-light / context-pinyin-zh",
+                       "ok":  true,
+                       "detail":  null
+                   },
+                   {
+                       "name":  "DPI 200% geometry theme-lumen-light / context-pinyin-zh",
+                       "ok":  true,
+                       "detail":  null
+                   },
+                   {
+                       "name":  "distinct highlighted-index render (english highlight 1)",
+                       "ok":  true,
+                       "detail":  null
+                   }
+               ],
+    "status":  "PASS",
+    "notG1":  true,
+    "note":  "S1 read-only candidate renderer spike only. Not WeaselTSF/Server/librime integration; no in-host candidate window, click or commit; no G1/D17 conclusion. Headless WIC PNGs rendered without touching user config/TSF."
+}

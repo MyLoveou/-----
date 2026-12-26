@@ -1,0 +1,38 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261226155730
+用户名: DESKTOP-6E6TFQ9\cwt
+RunAs 用户: DESKTOP-6E6TFQ9\cwt
+配置名称: 
+计算机: DESKTOP-6E6TFQ9 (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File D:\Project\灵感项目\桌面主题包\vm\guest-check.ps1
+进程 ID: 40060
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+
+ComputerName   : THEMEPACKLAB
+User           : THEMEPACKLAB\labadmin
+Caption        : Microsoft Windows 11 专业版
+Version        : 10.0.26300
+Build          : 26300
+UptimeMinutes  : 1.9
+CPUs           : 4
+RAMGB          : 2.8
+FreeGB         : 102.03
+TimeZone       : China Standard Time
+IsAdmin        : True
+PendingReboot  : False
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : d6eef7f3-fb93-4ffc-a955-ea926d1c2c65
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261226155740
+**********************

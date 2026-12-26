@@ -1,0 +1,14 @@
+﻿checkpoint created
+
+
+Name               : clean
+SnapshotType       : Standard
+ParentSnapshotName : 
+CreationTime       : 2026/12/26 16:01:48
+IsAutomatic        : 
+Notes              : ThemePack Windows 11 clean test lab. Never run shell-modification tests on the host. Use checkpoin
+                     ts; clean baseline is the first checkpoint.
+
+
+
+

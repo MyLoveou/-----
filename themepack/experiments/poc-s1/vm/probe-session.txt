@@ -1,0 +1,102 @@
+﻿--- quser
+ 用户名                会话名             ID  状态    空闲时间   登录时间
+ labadmin              console             1  运行中      无     2026/12/26 16:00
+--- sessions
+ 会话名               用户名                 ID  状态   类型        设备 
+>services                                            0  断开                        
+ console                   labadmin                  1  运行中                      
+ 31c5ce94259d4006a9e4                            65536  侦听                        
+--- explorer
+
+  Id SessionId MainWindowTitle
+  -- --------- ---------------
+3420         1                
+
+
+--- active console session
+THEMEPACKLAB\labadmin
+--- default input profile
+
+PSChildName                            PSComputerName       RunspaceId                          
+-----------                            --------------       ----------                          
+Category                               ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+LanguageProfile                        ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+Category                               ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+Category                               ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{046B8C80-1647-40F7-9B21-B93B81AABC1B} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{A3F4CDED-B1E9-41EE-9CA6-7B4D0DE6CB0A} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{13A016DF-560B-46CD-947A-4C3AF1E0E35D} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{A3F4CDED-B1E9-41EE-9CA6-7B4D0DE6CB0A} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{24AF3031-852D-40A2-BC09-8992898CE722} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{A3F4CDED-B1E9-41EE-9CA6-7B4D0DE6CB0A} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{25504FB4-7BAB-4BC1-9C69-CF81890F0EF5} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{A3F4CDED-B1E9-41EE-9CA6-7B4D0DE6CB0A} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{34745C63-B2F0-4784-8B67-5E12C8701A31} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{A3F4CDED-B1E9-41EE-9CA6-7B4D0DE6CB0A} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{364215D9-75BC-11D7-A6EF-00065B84435C} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{A3F4CDED-B1E9-41EE-9CA6-7B4D0DE6CB0A} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+{364215DA-75BC-11D7-A6EF-00065B84435C} ThemePack-Win11-26H2 7d6b987c-8a31-47ad-9a48-68a3a926d069
+--- language profile ps1
+[CmdletBinding()]
+param(
+  [Parameter(Mandatory = $true)]
+  [string]$Tip,
+
+  [switch]$Uninstall,
+
+  [switch]$Library
+)
+
+$ErrorActionPreference = 'Stop'
+
+function Get-LanguageId([object]$Language) {
+  try {
+    return ([Globalization.CultureInfo]::GetCultureInfo(
+        $Language.LanguageTag).LCID).ToString('X4')
+  } catch {
+    return $null
+  }
+}
+
+# Return codes: 0 unchanged, 1 changed, 2 target language absent.
+function Update-WeaselLanguageList(
+  [System.Collections.IEnumerable]$LanguageList,
+  [string]$ProfileTip,
+  [switch]$Remove,
+  [string[]]$LegacyLayouts = @()) {
+  $changed = $false
+  $profileLanguageId, $profileGuid = $ProfileTip -split ':', 2
+
+  if (-not $Remove) {
+    $target = @($LanguageList | Where-Object {
+        (Get-LanguageId $_) -ieq $profileLanguageId
+      }) | Select-Object -First 1
+    if ($null -eq $target) {
+      return 2
+    }
+  }
+
+  foreach ($language in $LanguageList) {
+    $remaining = @()
+    foreach ($tip in $language.InputMethodTips) {
+      $id = $tip.Substring($tip.IndexOf(':') + 1)
+      if ($Remove -and ($id -ieq $profileGuid -or $LegacyLayouts -icontains $id)) {
+        continue
+      }
+      if (-not $Remove -and $LegacyLayouts -icontains $id) {
+        $tip = $tip.Substring(0, $tip.IndexOf(':') + 1) + $profileGuid
+        $id = $profileGuid
+      }
+      if ($id -ieq $profileGuid -and $remaining -icontains $tip) {
+        continue
+      }
+      $remaining += $tip
+    }
+    if (($remaining -join ',') -cne ($language.InputMethodTips -join ',')) {
+      $language.InputMethodTips.Clear()
+      foreach ($tip in $remaining) {
+        [void]$language.InputMethodTips.Add($tip)
+      }
+
+
+

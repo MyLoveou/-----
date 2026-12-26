@@ -1,0 +1,30 @@
+﻿成功: 成功创建计划任务 "TP-S1-Probe"。
+成功: 尝试运行 "TP-S1-Probe"。
+--- task info
+
+
+
+
+
+--- output
+time=2026-12-27T04:19:54.1039054+08:00
+user=THEMEPACKLAB\labadmin session=1
+languages=zh-Hans-CN:0804:{81D4E9C9-1D3B-41BC-9E6C-4B40BF79E35E}{FA550B04-5AD7-411F-A5AC-CA038EC515D7},0804:{A3F4CDED-B1E9-41EE-9CA6-7B4D0DE6CB0A}{3D02CAB6-2B8E-4781-BA20-1C9267529467}
+foreground=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+screenshot=ok 1920x1080
+
+
+Name           : probe-desktop.png
+Length         : 2539819
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 96220ea7-4bc8-4cf6-b5d9-b59035446257
+
+
+Name           : probe.txt
+Length         : 373
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 96220ea7-4bc8-4cf6-b5d9-b59035446257
+
+
+
+

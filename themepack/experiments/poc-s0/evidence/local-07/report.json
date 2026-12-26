@@ -1,0 +1,270 @@
+{
+  "schema": "themepack-s0-evidence/v1",
+  "generatedAt": "2026-12-26T19:05:02.078Z",
+  "durationMs": 5482.1,
+  "status": "PASS_LOCAL",
+  "stage": "M0 S0 partial prototype (host local sandbox run; NOT VM, NOT G1)",
+  "runContext": "host",
+  "environment": {
+    "machine": "DESKTOP-6E6TFQ9",
+    "user": "cwt",
+    "os": "Microsoft Windows 10.0.26300",
+    "processArchitecture": "X64",
+    "framework": ".NET 10.0.16",
+    "dotnetRoot": "D:\\Project\\灵感项目\\桌面主题包\\themepack\\.tools\\dotnet",
+    "sdkPinned": "10.0.405",
+    "workerRuntime": "D:\\Project\\灵感项目\\桌面主题包\\themepack\\src\\ThemePack.FakeWorker\\bin\\Debug\\net10.0-windows\\ThemePack.FakeWorker.exe"
+  },
+  "dataRoots": {
+    "happy": "D:\\Project\\灵感项目\\桌面主题包\\themepack\\experiments\\poc-s0\\evidence\\local-07\\data-root",
+    "fault": "D:\\Project\\灵感项目\\桌面主题包\\themepack\\experiments\\poc-s0\\evidence\\local-07\\fault-root"
+  },
+  "steps": [
+    {
+      "step": "status.initial",
+      "ms": 14.9
+    },
+    {
+      "step": "apply.A",
+      "ms": 645.8,
+      "txId": "tx-01MASVVSP3NZ38WW6MFTJK3RS7"
+    },
+    {
+      "step": "apply.B",
+      "ms": 618.8,
+      "txId": "tx-01MASVVTBA4WJT1HG8Q65ZMZAR"
+    },
+    {
+      "step": "rollback.A",
+      "ms": 576.9,
+      "txId": "tx-01MASVVTZTHFGB07Y0N0NP7AD5"
+    },
+    {
+      "step": "disable",
+      "ms": 100.2
+    },
+    {
+      "step": "re-enable.apply.A",
+      "ms": 534.8
+    },
+    {
+      "step": "profile.apply.wallpaper.playback-rate",
+      "ms": 123.3,
+      "opId": "op-01MASVVW6QA8BJCGFXS6RVM7DM"
+    },
+    {
+      "step": "worker.auto-restart (kill widgets)",
+      "killedPid": 20360,
+      "newPid": 11684
+    },
+    {
+      "step": "fault.first-frame.apply.B",
+      "ms": 1527.2,
+      "error": "E_WORKER_FIRST_FRAME_TIMEOUT"
+    }
+  ],
+  "checks": [
+    {
+      "name": "control rejects wrong token",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "token not in log after rejected auth",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pipe name not in log after rejected auth",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "initial status has no active",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A is active",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A has 2 live workers",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A profile revision 1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "baseline captured on first apply",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "previous is null after first apply",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "baseline snapshot contains pre-theme state",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "external wallpaper now reflects A",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "baseline.captured precedes worker hello/external write",
+      "ok": true,
+      "detail": {
+        "iBase": 734,
+        "iHello": 1684
+      }
+    },
+    {
+      "name": "B is active",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "previous is A after switch",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B has 2 live workers",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "rollback makes A active again",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "rollback freezes B as new previous",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "disable keeps Active but enabled=false",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "disable leaves zero workers",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "disable keeps baseline",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "disable keeps profile",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "re-enable makes A enabled with 2 workers",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "profile.apply commits new profile revision",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "profile.apply advances stateEpoch",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "profile.apply keeps workers (no restart)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "profile override persisted",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "killed worker is auto-restarted within timeout",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "auto-restart does not change Active epoch/profile/tx",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "auto-restart yields a new live worker PID",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "control token never in supervisor log",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "control pipe name never in supervisor log",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "firstFrame fault is reported",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A remains active after B firstFrame failure",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "failed B is not previous",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "external wallpaper restored to A",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "external widgets restored to A",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A still has two live workers",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B profile was not committed",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "knownLimitations": [
+    "Ran on the host in a temp data root, not in the Hyper-V Windows 11 26H2 VM; not M0/G1 evidence.",
+    "S0Harness hosts SupervisorRuntime in-process; a standalone Supervisor host + app.exit control exist and are smoke-tested, but no supervisor crash-recovery daemon/Job Object yet; fake workers are separate processes over real named pipes.",
+    "Job Object KILL_ON_JOB_CLOSE is implemented (per-worker Job, tested) and startup recovery + worker auto-restart/backoff exist; full recover fallback to Previous/degrade, health-watchdog and explicit DACL/peer validation are still not complete.",
+    "Only the S0 fake catalog and two fake surfaces (wallpaper/widgets) exist; no real theme compiler, mpv/WPF/TSF/CPU provider.",
+    "Worker auto-restart (3 attempts, fixed backoff, SafeMode on exhaustion) is implemented; full recover fallback to Previous/degrade, preview/layout-edit and disk-write-fault safe-mode recovery are not complete.",
+    "Metrics are Process-level CPU/WorkingSet/PrivateBytes/Handles/Threads; PSS and Job accounting are S4/M1 work, not measured here.",
+    "No VM evidence, no performance/security/license conclusion; not a release artifact."
+  ]
+}

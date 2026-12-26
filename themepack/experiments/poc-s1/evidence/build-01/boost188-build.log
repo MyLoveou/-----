@@ -1,0 +1,445 @@
+Performing configuration checks
+
+    - default address-model    : 64-bit (cached) [1]
+    - default architecture     : x86 (cached) [1]
+    - cxx11_hdr_ratio          : yes (cached) [2]
+    - cxx11_template_aliases   : yes (cached) [2]
+    - cxx11_decltype           : yes (cached) [2]
+    - cxx11_char16_t           : yes (cached) [2]
+    - cxx11_char32_t           : yes (cached) [2]
+    - std_wstreambuf builds    : yes [2]
+    - std_wstreambuf           : yes [2]
+    - compiler supports SSE2   : yes [2]
+    - compiler supports SSE4.1 : yes [2]
+    - cxx11_static_assert      : yes [2]
+    - has synchronization.lib  : yes [2]
+    - has std::atomic_ref      : no [2]
+    - has statx                : no [2]
+    - has statx syscall        : no [2]
+    - has BCrypt API           : yes [2]
+    - cxx11_rvalue_references  : yes [2]
+    - cxx11_scoped_enums       : yes [2]
+    - cxx11_noexcept           : yes [2]
+    - cxx11_nullptr            : yes [2]
+    - cxx11_defaulted_functions : yes [2]
+    - cxx11_defaulted_moves    : yes [2]
+    - cxx11_deleted_functions  : yes [2]
+    - cxx11_function_template_default_args : yes [2]
+    - cxx11_final              : yes [2]
+    - cxx11_override           : yes [2]
+    - has init_priority attribute : no [2]
+    - has stat::st_blksize     : no [2]
+    - has stat::st_mtim        : no [2]
+    - has stat::st_mtimensec   : no [2]
+    - has stat::st_mtimespec   : no [2]
+    - has stat::st_birthtim    : no [2]
+    - has stat::st_birthtimensec : no [2]
+    - has stat::st_birthtimespec : no [2]
+    - has fdopendir(O_NOFOLLOW) : no [2]
+    - has dirent::d_type       : no [2]
+    - has POSIX *at APIs       : no [2]
+    - has fallocate            : no [2]
+    - has_icu builds           : no [2]
+
+[1] msvc-14.3
+[2] msvc-14.3/release/x86_64/link-static/runtime-link-static/threadapi-win32/threading-multi/visibility-hidden
+
+Component configuration:
+
+    - contract                 : not building
+    - date_time                : building
+    - exception                : not building
+    - graph                    : not building
+    - graph_parallel           : not building
+    - headers                  : not building
+    - log                      : not building
+    - nowide                   : not building
+    - program_options          : not building
+    - regex                    : building
+    - serialization            : building
+    - test                     : not building
+    - thread                   : building
+    - type_erasure             : not building
+    - any                      : not building
+    - array                    : not building
+    - asio                     : not building
+    - assert                   : not building
+    - assign                   : not building
+    - atomic                   : building
+    - beast                    : not building
+    - bimap                    : not building
+    - bind                     : not building
+    - charconv                 : not building
+    - chrono                   : building
+    - cobalt                   : not building
+    - compat                   : not building
+    - concept_check            : not building
+    - container                : not building
+    - container_hash           : not building
+    - context                  : not building
+    - conversion               : not building
+    - core                     : not building
+    - coroutine                : not building
+    - coroutine2               : not building
+    - crc                      : not building
+    - describe                 : not building
+    - detail                   : not building
+    - dll                      : not building
+    - dynamic_bitset           : not building
+    - endian                   : not building
+    - fiber                    : not building
+    - filesystem               : building
+    - flyweight                : not building
+    - format                   : not building
+    - function                 : not building
+    - function_types           : not building
+    - geometry                 : not building
+    - hana                     : not building
+    - heap                     : not building
+    - integer                  : not building
+    - interprocess             : not building
+    - intrusive                : not building
+    - iostreams                : not building
+    - iterator                 : not building
+    - json                     : not building
+    - lambda2                  : not building
+    - lexical_cast             : not building
+    - locale                   : not building
+    - lockfree                 : not building
+    - logic                    : not building
+    - math                     : not building
+    - move                     : not building
+    - mp11                     : not building
+    - mpi                      : not building
+    - mpl                      : not building
+    - mqtt5                    : not building
+    - msm                      : not building
+    - multi_index              : not building
+    - mysql                    : not building
+    - optional                 : not building
+    - outcome                  : not building
+    - parameter                : not building
+    - pfr                      : not building
+    - poly_collection          : not building
+    - pool                     : not building
+    - predef                   : not building
+    - process                  : not building
+    - property_map             : not building
+    - ptr_container            : not building
+    - python                   : not building
+    - random                   : not building
+    - ratio                    : not building
+    - rational                 : not building
+    - redis                    : not building
+    - scope                    : not building
+    - signals2                 : not building
+    - smart_ptr                : not building
+    - sort                     : not building
+    - spirit                   : not building
+    - stacktrace               : not building
+    - stl_interfaces           : not building
+    - system                   : building
+    - throw_exception          : not building
+    - timer                    : not building
+    - tokenizer                : not building
+    - tuple                    : not building
+    - type_index               : not building
+    - unordered                : not building
+    - url                      : not building
+    - uuid                     : not building
+    - variant                  : not building
+    - variant2                 : not building
+    - wave                     : not building
+    - winapi                   : not building
+    - yap                      : not building
+
+...patience...
+...found 3711 targets...
+...updating 263 targets...
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_headers-1.88.0\boost_headers-config.cmake
+bin.v2\libs\headers\build\stage\boost_headers-config.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\system\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\error_code.obj
+error_code.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_headers-1.88.0\boost_headers-config-version.cmake
+bin.v2\libs\headers\build\stage\boost_headers-config-version.cmake
+        1 file(s) copied.
+msvc.archive bin.v2\libs\system\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_system-vc143-mt-s-x64-1_88.lib
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\libboost_system-vc143-mt-s-x64-1_88.lib
+bin.v2\libs\system\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_system-vc143-mt-s-x64-1_88.lib
+        1 file(s) copied.
+...on 100th target...
+compile-c-c++ bin.v2\libs\thread\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threadapi-win32\threading-multi\win32\tss_dll.obj
+tss_dll.cpp
+compile-c-c++ bin.v2\libs\regex\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\regex.obj
+regex.cpp
+compile-c-c++ bin.v2\libs\regex\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\regex_debug.obj
+regex_debug.cpp
+compile-c-c++ bin.v2\libs\regex\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\static_mutex.obj
+static_mutex.cpp
+compile-c-c++ bin.v2\libs\date_time\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\gregorian\greg_month.obj
+greg_month.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\BoostDetectToolset-1.88.0.cmake
+C:\ThemePackBuild\boost_1_88_0\tools\boost_install\BoostDetectToolset.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\thread\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threadapi-win32\threading-multi\win32\tss_pe.obj
+tss_pe.cpp
+compile-c-c++ bin.v2\libs\atomic\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\find_address_sse2.obj
+find_address_sse2.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_archive.obj
+basic_archive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\archive_exception.obj
+archive_exception.cpp
+compile-c-c++ bin.v2\libs\atomic\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\find_address_sse41.obj
+find_address_sse41.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\Boost-1.88.0\BoostConfig.cmake
+C:\ThemePackBuild\boost_1_88_0\tools\boost_install\BoostConfig.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_iserializer.obj
+basic_iserializer.cpp
+msvc.archive bin.v2\libs\date_time\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_date_time-vc143-mt-s-x64-1_88.lib
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\Boost-1.88.0\BoostConfigVersion.cmake
+bin.v2\tools\boost_install\BoostConfigVersion.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_pointer_oserializer.obj
+basic_pointer_oserializer.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_pointer_iserializer.obj
+basic_pointer_iserializer.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\libboost_date_time-vc143-mt-s-x64-1_88.lib
+bin.v2\libs\date_time\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_date_time-vc143-mt-s-x64-1_88.lib
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\atomic\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\wait_on_address.obj
+wait_on_address.cpp
+compile-c-c++ bin.v2\libs\chrono\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\chrono.obj
+chrono.cpp
+compile-c-c++ bin.v2\libs\chrono\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\thread_clock.obj
+thread_clock.cpp
+compile-c-c++ bin.v2\libs\atomic\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\lock_pool.obj
+lock_pool.cpp
+compile-c-c++ bin.v2\libs\chrono\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\process_cpu_clocks.obj
+process_cpu_clocks.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_iarchive.obj
+basic_iarchive.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_system-1.88.0\libboost_system-variant-vc143-mt-s-x64-1_88-static.cmake
+bin.v2\libs\system\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_system-variant-vc143-mt-s-x64-1_88-static.cmake
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_system-1.88.0\boost_system-config-version.cmake
+bin.v2\libs\system\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_system-config-version.cmake
+        1 file(s) copied.
+msvc.archive bin.v2\libs\atomic\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_atomic-vc143-mt-s-x64-1_88.lib
+msvc.archive bin.v2\libs\chrono\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_chrono-vc143-mt-s-x64-1_88.lib
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_xml_archive.obj
+basic_xml_archive.cpp
+compile-c-c++ bin.v2\libs\regex\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\wide_posix_api.obj
+wide_posix_api.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_system-1.88.0\boost_system-config.cmake
+bin.v2\libs\system\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_system-config.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_serializer_map.obj
+basic_serializer_map.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\libboost_chrono-vc143-mt-s-x64-1_88.lib
+bin.v2\libs\chrono\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_chrono-vc143-mt-s-x64-1_88.lib
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\libboost_atomic-vc143-mt-s-x64-1_88.lib
+bin.v2\libs\atomic\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_atomic-vc143-mt-s-x64-1_88.lib
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\regex\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\posix_api.obj
+posix_api.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_atomic-1.88.0\boost_atomic-config.cmake
+bin.v2\libs\atomic\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_atomic-config.cmake
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_chrono-1.88.0\libboost_chrono-variant-vc143-mt-s-x64-1_88-static.cmake
+bin.v2\libs\chrono\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_chrono-variant-vc143-mt-s-x64-1_88-static.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_oarchive.obj
+basic_oarchive.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_atomic-1.88.0\boost_atomic-config-version.cmake
+bin.v2\libs\atomic\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_atomic-config-version.cmake
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_date_time-1.88.0\boost_date_time-config.cmake
+bin.v2\libs\date_time\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_date_time-config.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_text_oprimitive.obj
+basic_text_oprimitive.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_atomic-1.88.0\libboost_atomic-variant-vc143-mt-s-x64-1_88-static.cmake
+bin.v2\libs\atomic\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_atomic-variant-vc143-mt-s-x64-1_88-static.cmake
+        1 file(s) copied.
+msvc.archive bin.v2\libs\regex\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_regex-vc143-mt-s-x64-1_88.lib
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_chrono-1.88.0\boost_chrono-config-version.cmake
+bin.v2\libs\chrono\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_chrono-config-version.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_oserializer.obj
+basic_oserializer.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_date_time-1.88.0\boost_date_time-config-version.cmake
+bin.v2\libs\date_time\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_date_time-config-version.cmake
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_chrono-1.88.0\boost_chrono-config.cmake
+bin.v2\libs\chrono\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_chrono-config.cmake
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\libboost_regex-vc143-mt-s-x64-1_88.lib
+bin.v2\libs\regex\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_regex-vc143-mt-s-x64-1_88.lib
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\binary_oarchive.obj
+binary_oarchive.cpp
+...on 200th target...
+compile-c-c++ bin.v2\libs\filesystem\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\codecvt_error_category.obj
+codecvt_error_category.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_date_time-1.88.0\libboost_date_time-variant-vc143-mt-s-x64-1_88-static.cmake
+bin.v2\libs\date_time\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_date_time-variant-vc143-mt-s-x64-1_88-static.cmake
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_regex-1.88.0\boost_regex-config.cmake
+bin.v2\libs\regex\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_regex-config.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\filesystem\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\utf8_codecvt_facet.obj
+utf8_codecvt_facet.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_regex-1.88.0\libboost_regex-variant-vc143-mt-s-x64-1_88-static.cmake
+bin.v2\libs\regex\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_regex-variant-vc143-mt-s-x64-1_88-static.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stl_port.obj
+stl_port.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_regex-1.88.0\boost_regex-config-version.cmake
+bin.v2\libs\regex\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_regex-config-version.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\extended_type_info_no_rtti.obj
+extended_type_info_no_rtti.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_text_iprimitive.obj
+basic_text_iprimitive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\extended_type_info_typeid.obj
+extended_type_info_typeid.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\extended_type_info.obj
+extended_type_info.cpp
+compile-c-c++ bin.v2\libs\filesystem\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\windows_file_codecvt.obj
+windows_file_codecvt.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\binary_iarchive.obj
+binary_iarchive.cpp
+compile-c-c++ bin.v2\libs\thread\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threadapi-win32\threading-multi\win32\thread.obj
+thread.cpp
+compile-c-c++ bin.v2\libs\filesystem\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\exception.obj
+exception.cpp
+compile-c-c++ bin.v2\libs\filesystem\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\path_traits.obj
+path_traits.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\polymorphic_iarchive.obj
+polymorphic_iarchive.cpp
+compile-c-c++ bin.v2\libs\filesystem\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\path.obj
+path.cpp
+compile-c-c++ bin.v2\libs\filesystem\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\unique_path.obj
+unique_path.cpp
+compile-c-c++ bin.v2\libs\filesystem\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\portability.obj
+portability.cpp
+compile-c-c++ bin.v2\libs\filesystem\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\directory.obj
+directory.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\polymorphic_oarchive.obj
+polymorphic_oarchive.cpp
+compile-c-c++ bin.v2\libs\filesystem\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\operations.obj
+operations.cpp
+msvc.archive bin.v2\libs\filesystem\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_filesystem-vc143-mt-s-x64-1_88.lib
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\polymorphic_binary_iarchive.obj
+polymorphic_binary_iarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\codecvt_null.obj
+codecvt_null.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\polymorphic_text_oarchive.obj
+polymorphic_text_oarchive.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\libboost_filesystem-vc143-mt-s-x64-1_88.lib
+bin.v2\libs\filesystem\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_filesystem-vc143-mt-s-x64-1_88.lib
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_filesystem-1.88.0\boost_filesystem-config.cmake
+bin.v2\libs\filesystem\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_filesystem-config.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\text_oarchive.obj
+text_oarchive.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_filesystem-1.88.0\boost_filesystem-config-version.cmake
+bin.v2\libs\filesystem\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_filesystem-config-version.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\polymorphic_binary_oarchive.obj
+polymorphic_binary_oarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\polymorphic_xml_iarchive.obj
+polymorphic_xml_iarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\void_cast.obj
+void_cast.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_filesystem-1.88.0\libboost_filesystem-variant-vc143-mt-s-x64-1_88-static.cmake
+bin.v2\libs\filesystem\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_filesystem-variant-vc143-mt-s-x64-1_88-static.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\xml_archive_exception.obj
+xml_archive_exception.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\polymorphic_text_iarchive.obj
+polymorphic_text_iarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\utf8_codecvt_facet.obj
+utf8_codecvt_facet.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\polymorphic_xml_oarchive.obj
+polymorphic_xml_oarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_text_woprimitive.obj
+basic_text_woprimitive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\text_iarchive.obj
+text_iarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\polymorphic_text_wiarchive.obj
+polymorphic_text_wiarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\polymorphic_text_woarchive.obj
+polymorphic_text_woarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\basic_text_wiprimitive.obj
+basic_text_wiprimitive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\xml_oarchive.obj
+xml_oarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\text_woarchive.obj
+text_woarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\polymorphic_xml_wiarchive.obj
+polymorphic_xml_wiarchive.cpp
+compile-c-c++ bin.v2\libs\thread\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threadapi-win32\threading-multi\future.obj
+future.cpp
+compile-c-c++ bin.v2\libs\thread\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threadapi-win32\threading-multi\win32\thread_primitives.obj
+thread_primitives.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\polymorphic_xml_woarchive.obj
+polymorphic_xml_woarchive.cpp
+msvc.archive bin.v2\libs\thread\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threadapi-win32\threading-multi\libboost_thread-vc143-mt-s-x64-1_88.lib
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\text_wiarchive.obj
+text_wiarchive.cpp
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\libboost_thread-vc143-mt-s-x64-1_88.lib
+bin.v2\libs\thread\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threadapi-win32\threading-multi\libboost_thread-vc143-mt-s-x64-1_88.lib
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_thread-1.88.0\boost_thread-config.cmake
+bin.v2\libs\thread\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threadapi-win32\threading-multi\stage\boost_thread-config.cmake
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_thread-1.88.0\boost_thread-config-version.cmake
+bin.v2\libs\thread\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threadapi-win32\threading-multi\stage\boost_thread-config-version.cmake
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_thread-1.88.0\libboost_thread-variant-vc143-mt-s-x64-1_88-static.cmake
+bin.v2\libs\thread\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threadapi-win32\threading-multi\libboost_thread-variant-vc143-mt-s-x64-1_88-static.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\xml_woarchive.obj
+xml_woarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\xml_iarchive.obj
+xml_iarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\xml_wiarchive.obj
+xml_wiarchive.cpp
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\xml_grammar.obj
+xml_grammar.cpp
+msvc.archive bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_serialization-vc143-mt-s-x64-1_88.lib
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\libboost_serialization-vc143-mt-s-x64-1_88.lib
+bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_serialization-vc143-mt-s-x64-1_88.lib
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_serialization-1.88.0\boost_serialization-config.cmake
+bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_serialization-config.cmake
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_serialization-1.88.0\boost_serialization-config-version.cmake
+bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_serialization-config-version.cmake
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_serialization-1.88.0\libboost_serialization-variant-vc143-mt-s-x64-1_88-static.cmake
+bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_serialization-variant-vc143-mt-s-x64-1_88-static.cmake
+        1 file(s) copied.
+compile-c-c++ bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\xml_wgrammar.obj
+xml_wgrammar.cpp
+msvc.archive bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_wserialization-vc143-mt-s-x64-1_88.lib
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\libboost_wserialization-vc143-mt-s-x64-1_88.lib
+bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_wserialization-vc143-mt-s-x64-1_88.lib
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_wserialization-1.88.0\boost_wserialization-config.cmake
+bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_wserialization-config.cmake
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_wserialization-1.88.0\boost_wserialization-config-version.cmake
+bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\stage\boost_wserialization-config-version.cmake
+        1 file(s) copied.
+common.copy C:\ThemePackBuild\boost_1_88_0\stage\lib\cmake\boost_wserialization-1.88.0\libboost_wserialization-variant-vc143-mt-s-x64-1_88-static.cmake
+bin.v2\libs\serialization\build\msvc-14.3\release\x86_64\link-static\runtime-link-static\threading-multi\libboost_wserialization-variant-vc143-mt-s-x64-1_88-static.cmake
+        1 file(s) copied.
+
+...updated 263 targets...
+EXIT=0 

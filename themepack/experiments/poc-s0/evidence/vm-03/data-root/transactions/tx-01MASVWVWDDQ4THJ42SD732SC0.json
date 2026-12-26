@@ -1,0 +1,27 @@
+{
+  "txFormatVersion": 1,
+  "txId": "tx-01MASVWVWDDQ4THJ42SD732SC0",
+  "kind": "rollback",
+  "state": "Committed",
+  "sessionId": "1",
+  "createdAt": "2026-12-26T19:05:31.789Z",
+  "updatedAt": "2026-12-26T19:05:32.209Z",
+  "completedAt": "2026-12-26T19:05:32.209Z",
+  "target": {
+    "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+    "themeId": "dev.themepack.s0.aurora",
+    "themeVersion": "1.0.0",
+    "profileId": "default",
+    "restoreFrom": "previous"
+  },
+  "preRef": "transactions/tx-01MASVWVWDDQ4THJ42SD732SC0.pre.json",
+  "result": {
+    "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+    "stateEpoch": 3,
+    "profileRevision": 2
+  },
+  "restoreGaps": [],
+  "steps": [],
+  "warnings": [],
+  "recovered": false
+}

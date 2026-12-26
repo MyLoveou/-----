@@ -1,0 +1,33 @@
+﻿2026-12-27T04:29:49.9133874+08:00 session=1
+2026-12-27T04:29:51.4249190+08:00 form focused foreground=ThemePack S1 Typing Host
+2026-12-27T04:29:51.5308796+08:00 shot 01-focused.png ok
+2026-12-27T04:29:53.7279063+08:00 after typing edit=[] foreground=ThemePack S1 Typing Host
+2026-12-27T04:29:53.8056544+08:00 shot 02-candidate.png ok
+2026-12-27T04:29:55.3606469+08:00 after space edit=[你好]
+2026-12-27T04:29:55.4372351+08:00 shot 03-after-space.png ok
+
+
+
+Name           : 01-focused.png
+Length         : 2246172
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : f46717f8-4914-4c82-8b7f-e3a92c1094e6
+
+Name           : 02-candidate.png
+Length         : 2250348
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : f46717f8-4914-4c82-8b7f-e3a92c1094e6
+
+Name           : 03-after-space.png
+Length         : 2246695
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : f46717f8-4914-4c82-8b7f-e3a92c1094e6
+
+Name           : typing-log.txt
+Length         : 465
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : f46717f8-4914-4c82-8b7f-e3a92c1094e6
+
+
+
+

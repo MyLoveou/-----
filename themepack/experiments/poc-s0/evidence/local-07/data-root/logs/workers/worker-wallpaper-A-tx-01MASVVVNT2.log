@@ -1,0 +1,20 @@
+{"ts":"2026-12-26T19:04:58.909Z","level":"info","evt":"startup","msg":"fake worker starting","workerId":"w-l-wallpaper-c1c9bd5f","bootId":"b-155e47f2f1df88a5bddddf7acafc578a","surface":"wallpaper","providerId":"fake.wallpaper","providerVersion":"0.1.0","role":"live","pid":22044,"fault":"none"}
+{"ts":"2026-12-26T19:04:58.949Z","level":"info","evt":"connect","msg":"connected to supervisor pipe"}
+{"ts":"2026-12-26T19:04:58.972Z","level":"info","evt":"handshake","msg":"hello sent","messageId":"m-01MASVVVTEVBPH5V6081HTK8BS","pid":22044}
+{"ts":"2026-12-26T19:04:58.983Z","level":"info","evt":"handshake","msg":"welcome received; handshake complete","supervisorVersion":"0.1.0-s0"}
+{"ts":"2026-12-26T19:04:59.126Z","level":"info","evt":"send","msg":"response sent","method":"describe","replyTo":"m-01MASVVVZGHTSSP3CG3W42TNXS","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:59.136Z","level":"info","evt":"send","msg":"event sent","event":"state","correlationId":"tx-01MASVVVNT29RD26B81VQHQZMW","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0"}
+{"ts":"2026-12-26T19:04:59.139Z","level":"info","evt":"send","msg":"response sent","method":"prepare","replyTo":"m-01MASVVVZPGPYECB85Z94RCA60","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:59.140Z","level":"info","evt":"request","msg":"request handled","method":"prepare","messageId":"m-01MASVVVZPGPYECB85Z94RCA60","correlationId":"tx-01MASVVVNT29RD26B81VQHQZMW","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:59.217Z","level":"info","evt":"external","msg":"external state written","file":"wallpaper.json","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0","configDigest":"sha256:c813ffbab4b9f9086b51961ca3dea78afd527abab125c7ecc8fca624cb00082b"}
+{"ts":"2026-12-26T19:04:59.219Z","level":"info","evt":"send","msg":"response sent","method":"commit","replyTo":"m-01MASVVW1ZCV2NJXYNE3GHGB26","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:59.219Z","level":"info","evt":"send","msg":"event sent","event":"state","correlationId":"tx-01MASVVVNT29RD26B81VQHQZMW","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0"}
+{"ts":"2026-12-26T19:04:59.226Z","level":"info","evt":"send","msg":"event sent","event":"firstFrame","correlationId":"tx-01MASVVVNT29RD26B81VQHQZMW","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0"}
+{"ts":"2026-12-26T19:04:59.227Z","level":"info","evt":"request","msg":"request handled","method":"commit","messageId":"m-01MASVVW1ZCV2NJXYNE3GHGB26","correlationId":"tx-01MASVVVNT29RD26B81VQHQZMW","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:59.281Z","level":"info","evt":"send","msg":"response sent","method":"health","replyTo":"m-01MASVVW4FBR4XS9WSGTGRPVSK","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:59.413Z","level":"info","evt":"external","msg":"external state written","file":"wallpaper.json","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0","configDigest":"sha256:18a8841b6116fe2aed31126b54c6d2cda6b5d91e7f51a84147c54adb82d82928"}
+{"ts":"2026-12-26T19:04:59.413Z","level":"info","evt":"applyDelta","msg":"in-place delta digest recorded","generation":"sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0","configDigest":"sha256:18a8841b6116fe2aed31126b54c6d2cda6b5d91e7f51a84147c54adb82d82928"}
+{"ts":"2026-12-26T19:04:59.415Z","level":"info","evt":"send","msg":"response sent","method":"applyDelta","replyTo":"m-01MASVVW84GKZYM6994XN7AQ08","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:59.415Z","level":"info","evt":"request","msg":"request handled","method":"applyDelta","messageId":"m-01MASVVW84GKZYM6994XN7AQ08","correlationId":"op-01MASVVW6QA8BJCGFXS6RVM7DM","ok":true,"code":""}
+{"ts":"2026-12-26T19:04:59.831Z","level":"info","evt":"stop","msg":"stop requested; sending stopping ack and closing","messageId":"m-01MASVVWNP9WWA9FFM08S74920","correlationId":"sys-stop-w-l-wallpaper-c1c9bd5f"}
+{"ts":"2026-12-26T19:04:59.835Z","level":"info","evt":"exit","msg":"fake worker stopping","state":"Active","stopRequested":true}

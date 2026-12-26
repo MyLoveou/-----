@@ -1,0 +1,93 @@
+# 桌面主题包 · 灵感项目
+
+> **状态：详细设计 v0.3（2026-12-26）· 技术路线与技术栈已确认；待 M0 PoC 验证；仍未进入实现。**
+> 详细设计入口：**[设计/00-设计基线与索引.md](设计/00-设计基线与索引.md)**。路线/栈决策：**[设计/11-技术路线与技术栈提案.md](设计/11-技术路线与技术栈提案.md)**（已确认）。
+>
+> 阶段提醒：当前只做需求/架构/技术方案/调研/落地设计，**不写业务代码、不装依赖、不启动样机、不改系统/在研小狼毫**。文中构建、性能、可行性结论都是待验证项，不是实测。
+
+## 这个灵感是什么
+
+把 Windows 桌面当作一个整体来换主题：**桌面动态壁纸、动态效果、桌面小组件、桌宠、输入法外观**是同一个主题下的五个表面，不是互不相干的几个软件。目标：
+
+- **一键部署**：一次应用，整套生效；失败能回滚。
+- **可更换**：整套换、按表面换、能换回上一个主题 / 安装前。
+- **可配置**：常用项在设置里改；改完还在；主题更新不覆盖用户改的值。
+- **可扩展、可集成**：主题描述要什么能力，引擎按能力选 provider；新后端不改主题，新主题不改核心。
+
+## 已确认的范围（2026-12-26）
+
+- **Windows-first**（Windows 11 x64 26H2；VM 基线 build 26300.9457，单主屏/单用户首版）。**跨平台（macOS/Linux）后续再考虑**（其他平台当前不成熟）；当前不启动跨平台实现或 PoC，只保留低成本 adapter/target 边界。分析见 [10](设计/10-桌面壁纸范围与跨平台打包分析.md)。
+- **动态壁纸只做桌面壁纸**：不做文件管理器、开始菜单、任务栏、窗口边框的动态背景；Windows 桌面仍由 Explorer 桌面窗口树（WorkerW/Progman/raised desktop）承载，这是桌面壁纸底层，不是 Explorer 换肤/注入。
+- **壳层不做**，不注入 Explorer；**Electron 排除**。
+- **路线 = 自研产品层 + 有限复用**（用户确认 [11](设计/11-技术路线与技术栈提案.md)）：
+  - 自研：Supervisor、编译器/CLI、Theme Source/ThemePack、作者工具链、Theme Manager、`wallpaper.native` 薄宿主、`widgets.native`、`pet.native`、自研候选窗 UI/主题渲染。
+  - 复用：输入法的 **WeaselTSF/CandidateList/IPC/WeaselServer 外壳**（替换 WeaselUI 为自研候选 UI/主题）、**librime** 引擎、**mpv** 媒体、必要的 Windows API/Win32。
+  - 不默认 fork Lively/Rainmeter/VPet 整包；它们只作历史调研参考/对照，不是 v1 依赖。
+- **v1 四个真实 provider**：`wallpaper.native`、`widgets.native`、`pet.native`、`input.weasel`；`effects` 随所属表面（无独立 worker/provider）；`shell` 不在 v1。**动态壁纸只做桌面**。
+- **技术栈**：.NET 10/C# + WPF；输入法 C++/Win32/COM/ATL/WTL/Direct2D + librime；mpv；TypeScript + React + Vite 浏览器 Studio + ASP.NET Core Authoring Service；Named Pipes + JSON Lines；JSON + JSON Schema；Windows WiX MSI + 便携构建。
+- **内核与创作者工具不强制同栈**：内核/运行时用 .NET 10/WPF + C++/TSF + mpv；作者用浏览器 Studio（TypeScript+React+Vite）或 CLI 写 Theme Source JSON，不需要 C#/.NET/WPF。Authoring Service 暂用 .NET 只是复用编译器/校验；未来可换前端/编辑器/服务实现，保持 Theme Source/ThemePack/CLI/管理 API 契约与唯一编译真源即可。
+- 用户明确：工期/人力/资源、安全/许可、当前未测性能**不作为现阶段门槛**；性能在实现阶段持续测量。需求/领域/架构/逐表面/作者工具文档已按栈完成 v0.3 回写，后续随 PoC 校正。
+
+## 当前设计文档
+
+| 文档 | 内容 |
+| --- | --- |
+| **[00 设计基线与索引](设计/00-设计基线与索引.md)** | 总入口：前提、范围、术语、已确认栈、基线架构、不可变原则、路线摘要、文档索引 |
+| [01 需求分析与用例](设计/01-需求分析与用例.md) | 85 条功能需求、15 条 NFR、16 个用例、MVP/v1 验收；v0.3 对齐自研路线 |
+| [02 领域模型与数据契约](设计/02-领域模型与数据契约.md) | 实体、Theme Source/ThemePack/Plan、Profile/Active/Previous/Baseline、状态机、IPC、错误码；v1 provider 仅四个 |
+| [03 系统架构与进程协议](设计/03-系统架构与进程协议.md) | Supervisor + 每表面 worker、ApplyTransaction/LiveMutation、effect-first、预览、layout-edit、协议 |
+| [04 各表面技术方案](设计/04-各表面技术方案.md) | 自研薄壁纸宿主 + mpv、WPF 组件/桌宠、C++ TSF 外壳 + 自研候选 UI；effects/shell；PoC 验收 |
+| [05 创作者工具链与预览](设计/05-创作者工具链与预览.md) | Theme Source、编译器、Studio、PreviewSession、真实预览、诊断、ThemePack 打包 |
+| [06 落地方案与验证计划](设计/06-落地方案与验证计划.md) | M0–M5、仓库/构建、VM/测试矩阵、验证门、范围门、风险、交付物 |
+| [07 评审修订记录](设计/07-评审修订记录.md) | 两轮评审 + v0.3 技术栈确认后的回写与未决项 |
+| [08 最优性与替代方案](设计/08-最优性与替代方案.md) | 决策前的最优性/替代方案分析（历史）；已由 11 的路线确认收敛 |
+| [09 自研为主路线评估与调研清单](设计/09-自研为主路线评估与调研清单.md) | 自研/复用边界与调研清单（历史+输入）；路线以 11 为准 |
+| [10 桌面壁纸范围与跨平台打包分析](设计/10-桌面壁纸范围与跨平台打包分析.md) | 只做桌面壁纸；Windows-first；跨平台/多目标打包为后续分析 |
+| [11 技术路线与技术栈提案](设计/11-技术路线与技术栈提案.md) | **已确认**的路线/栈：自研产品层 + 有限复用、.NET 10/WPF、C++/TSF、librime、mpv、TypeScript Studio |
+| [12 产品需求分析](设计/12-产品需求分析.md) | 产品级需求分析：问题/目标、5 个 persona、JTBD、8 段旅程、14 个 Epic、需求取舍、成功标准、Q1–Q10 |
+| [13 用例总览与索引](设计/13-详细用例规格.md) | **v2.0**：16 篇逐用例详细设计（`设计/用例/UC-01..UC-16-*.md`）的入口、不变式、验收追溯、待数据模型/内核统一的问题（U1–U19） |
+| [用例详细设计（16 篇）](设计/用例/00-用例详细设计模板与规范.md) | 每用例一文档：模板见 `用例/00`；UC-01..UC-16 各自的前置/主成功/详细行为/异常/后置/数据副作用/GWT/待确认 |
+| [14 数据模型详细设计](设计/14-数据模型详细设计.md) | **数据模型入口 v1.0**：ER/所有权、约定、U1–U19 裁决、不变量、存储/版本、schema 摘要、UC 追溯、待内核问题 |
+| [数据模型/README](设计/数据模型/README.md) | 字段级三章（主题源/编译产物；用户状态/偏好/包库；事务/预览/运行态）+ 运行态 JSON Schema（67 `$defs`）+ 16 valid/5 invalid 夹具 + 验证结果 |
+| [themepack/README](themepack/README.md) | **实现仓库（M0 S0 + hardening + S1 预览切片）**：.NET 10 本地工具链、FakeWorker/Supervisor、Job/恢复/自动重启、**自研候选窗 D2D/DWrite 渲染器 + 只读预览 harness（12 渲染/12 检查，主机+VM）**；26 xUnit、S0Harness 38 checks；**不是 G1** |
+| [设计/调研/00 调研指南](设计/调研/00-调研范围与阅读指南.md) | 底层原理调研入口（TSF、壁纸、透明窗口/命中、性能度量）与结论 |
+| [vm/README.md](vm/README.md) | 隔离测试 VM 配置（Hyper-V ThemePack-Win11-26H2、clean 检查点、使用限制） |
+| [决策记录.md](决策记录.md) | 用户拍板与阶段纠正的短记录 |
+
+### 底层原理调研（已用于 v0.3）
+
+- [01 TSF 输入法底层原理与自研边界](设计/调研/01-TSF输入法底层原理与自研边界.md)
+- [02 桌面壁纸层原理与薄宿主方案](设计/调研/02-桌面壁纸层原理与薄宿主方案.md)
+- [03 透明窗口与命中测试原理](设计/调研/03-透明窗口与命中测试原理.md)
+- [04 运行时性能与度量原理](设计/调研/04-运行时性能与度量原理.md)
+- [05 调研归纳与自研复用建议](设计/调研/05-调研归纳与自研复用建议.md)
+
+**关键结论**：TSF 纯外部进程不可行——v1 复用 WeaselTSF 外壳 + 自研候选 UI/主题 + librime；动态壁纸没有公开 API，目标 build 26300.9457 的 WorkerW/raised + 真实 mpv/D3D 表面必须在 M0 验证，静态 `IDesktopWallpaper` 兜底；pet/widget v1 用 WPF 分层小窗，DComp 仅作数据不达标后的局部渲染层备选；性能按 PSS/Private Commit/子进程聚合口径，在实现阶段持续测，当前无数字。
+
+## 当前状态与下一步
+
+- **已完成**：v0.2 两轮设计评审与回改；替代方案/自研路线分析；底层原理调研（4 份专题 + 归纳，均附证据标记/源码行号/官方 URL）；用户确认 Windows-first、动态壁纸只做桌面、技术路线/栈；**00–06 已按已确认路线完成 v0.3 回写**；07 记录回写；08/09 标为历史分析；10/11 状态更新；**详细需求分析与用例：12（产品分析）+ 13（用例总览/索引）+ `设计/用例/` 下 UC-01..UC-16 共 16 篇独立详细设计**；**数据模型：14 + `设计/数据模型/` 三章 + 运行态 JSON Schema/16 valid + 5 invalid 夹具（16/16、5/5、48/48 探针通过）**；01/02/03 已做相关收口；**实现阶段**：本地 .NET 10.0.405、`themepack/`、M0 S0 原型；Job Object、非终态事务/op 启动恢复、重启自动拉起 workers、worker 自动重启与 SafeMode；**主机 `local-07` 与隔离 Hyper-V VM `vm-03`（build 26300.9457）均 26/26 xUnit、38/38 S0Harness checks**；VM 已恢复 `clean` 并 probe 核对；**S1 第一切片**：自研候选窗渲染器（C++17/Direct2D/DirectWrite/WIC）与只读 `WeaselThemePreview` harness，2 主题×2 context×3 DPI = **12/12 renders、12/12 checks**，主机 `preview-local-01` 与 VM `preview-vm-01`（26300.9457）均通过，exe hash 一致；**S1 原始 Weasel x64 构建**：`weaselx64.dll`/`WeaselServer.exe`/`WeaselDeployer.exe` 从 pin 构建成功（Boost 1.88、prebuilt librime 1.19.0、MSVC 14.44、ATL+MFC）；**S1 VM 真实输入基线**：官方 Weasel 0.18.0 与我们的 build-01 TSF 均被加载，选中小狼毫 → `nihao` → 宿主进程内候选窗 → 空格提交 `你好`（候选窗仍是上游 WeaselUI）；证据 [build-01](themepack/experiments/poc-s1/evidence/build-01/README.md)、[s1-raw-input-01](themepack/experiments/poc-s1/evidence/s1-raw-input-01/README.md)。VM 预览/输入后均已恢复 clean。见 [S0](themepack/experiments/poc-s0/README.md)、[S1](themepack/experiments/poc-s1/README.md)。
+- **未做**：完整 S0 收尾（health watchdog、recover fallback、真实 ACL/对端校验、PSS/Job 记账、preview/Trial 等）；**S1 自研候选 UI 接缝尚未实现**：`weaselx64.dll` 仍是上游 WeaselUI，自研 renderer 未接入 WeaselPanel；未验证自研主题样式、点击选择、焦点/owned、多宿主矩阵、150–200% DPI、卸载/恢复后打字；未测我们的 WeaselServer/Deployer + 官方 data 组合；librime pin mismatch、Boost 1.88、主机 BuildTools 构建偏差待固化；无 D17/S1 go 结论；**S2–S4 尚未开始**；真实 `themec` 编译器/mpv/WPF/安装包；M1；G1 评审；真实桌面/性能/安全结论。VM 证据覆盖 S0 fake 控制面、S1 只读预览、S1 raw 输入基线（无真实 GPU），不是完整 M0/G1。
+- **下一步**：按顺序继续 S1：提取共享 renderer + `WeaselUI`/`WeaselPanel` 适配器 patch → VM 验证 in-host 自研候选窗/主题样式、点击选择/提交、焦点/owned、多宿主矩阵/150–200% DPI → 补测我们的 WeaselServer/Deployer + 官方 data → 固化 librime/Boost pin 与 build VM 方案 → S1 go 或 D17 范围门；随后 S2 mpv、S3 WPF、S4 资源账、M1。产品问题 Q1/Q3/Q4/Q5/Q6/Q9 等确认后再冻结对应默认；TSF/壁纸/编辑范围门触发时由用户拍板；不默认切回整包 fork。
+- **仍待 PoC 的未知**：TSF 外壳接缝与宿主兼容；`WeaselThemePreview` 自研渲染器只读预览；WorkerW/raised 在 26300.9457 真实表面；WPF alpha 命中/点击穿透/DPI/toolwindow；mpv 集成；.NET 10/WPF 多进程资源；多屏/混合 DPI 完整范围；等等（详见 00 §8、06 §5/§8）。
+- **当前不讨论/不设门槛**（用户明确）：工期/人力/资源、安全/许可、未测性能；发布前再处理安全/许可/SBOM/资产检查，性能在实现阶段持续测。
+
+## 历史调研（仅追溯）
+
+以下早期文档记录了 v0.2 之前的探索、源码门槛复核与候选假设，仅作历史参考；其中涉及 Lively/Rainmeter/VPet fork、跨平台或候选选择的旧结论已被 v0.3 路线取代。**冲突时以 00–06、11 为准。**
+
+- [研究分析.md](研究分析.md) — 概念/生态/对象模型/验收草案/候选路线（早期分析）。
+- [技术选型.md](技术选型.md) — WPF / WinUI 3 / Tauri / C++ Win32 / Qt / Avalonia 的取舍（早期，无实测）。
+- [选型门槛.md](选型门槛.md) — 开源/不易碎/性能/成熟/创作者便捷性门槛（早期）。
+- [内核集成路线.md](内核集成路线.md) — 早期「内核集成优先」与 fork 思路（已被 11 取代）。
+- [进程架构.md](进程架构.md) — 早期进程模型（控制面 + 每表面 worker；与 v0.3 一致的部分仍有效）。
+- [创作者便捷性.md](创作者便捷性.md) — 创作者便捷性 × 性能（与 v0.3 的 Studio/预览设计一致的部分仍有效）。
+- [系统壳层换肤与VM验证.md](系统壳层换肤与VM验证.md) — 壳层研究历史（首版不做）。
+- [research/README.md](research/README.md) 与 [research/reports/](research/reports/) — 首轮 7 个仓库只读源码调研（历史事实与源码引用仍有效）。
+- [决策记录.md](决策记录.md) — 决策时间线。
+
+## VM 与操作边界
+
+- Hyper-V `ThemePack-Win11-26H2`：Windows 11 专业版 26H2 build **26300.9457**，4 vCPU、8 GB 静态内存、128 GB VHDX、Gen2、Secure Boot + vTPM、1920×1080；`clean` 检查点已建；**尚未做任何主题/壳层测试**。详见 [vm/README.md](vm/README.md)。
+- **所有高风险/系统外观测试只在隔离 VM**，不在主机生效系统上做；在研的 [小狼毫皮肤](../小狼毫皮肤/README.md) 只读，**绝不修改**；不切换用户真实壁纸/输入法配置。VM 只做功能/相对比较，物理机做真实 GPU/HDR/多屏/性能/功耗结论（见 06 §6–§7）。
+- 当前只做了只读源码调研、文档/调研输出；**没有改动主机系统设置或在研小狼毫文件**；过去对 Wallpaper Engine 只做过只读查询，未切换壁纸/写配置。

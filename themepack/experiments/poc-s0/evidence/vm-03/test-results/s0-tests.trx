@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="0397383d-207e-4f9e-a4c5-04d943f79f02" name="labadmin@THEMEPACKLAB 2026-12-27 03:05:20" runUser="THEMEPACKLAB\labadmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-27T03:05:20.8058015+08:00" queuing="2026-12-27T03:05:20.8058020+08:00" start="2026-12-27T03:05:17.1238266+08:00" finish="2026-12-27T03:05:29.6404438+08:00" />
+  <TestSettings name="default" id="57e408d4-6955-43a8-b6ed-7f7e7a867f25">
+    <Deployment runDeploymentRoot="labadmin_THEMEPACKLAB_2026-12-27_03_05_20" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5e0ba84a-c602-4a4e-b399-5eb3cb43aab3" testId="563c6eaf-4cd6-b471-79aa-304015198aa5" testName="ThemePack.S0.Tests.S0ControlAndLifecycleTests.RestoreBaseline_ConflictNeedsConfirmation_ThenRestoresPreThemeExternal" computerName="THEMEPACKLAB" duration="00:00:00.7488101" startTime="2026-12-27T03:05:24.1410632+08:00" endTime="2026-12-27T03:05:24.8915801+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5e0ba84a-c602-4a4e-b399-5eb3cb43aab3" />
+    <UnitTestResult executionId="e3131513-32f6-4d5d-aade-ee9700d616a3" testId="7a91fe55-2d7e-8fb2-7153-a94ca87d9090" testName="ThemePack.S0.Tests.S0FailureTests.CrashBeforeCommit_RollsBack_To_A" computerName="THEMEPACKLAB" duration="00:00:00.8983921" startTime="2026-12-27T03:05:22.8318959+08:00" endTime="2026-12-27T03:05:23.7304967+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e3131513-32f6-4d5d-aade-ee9700d616a3" />
+    <UnitTestResult executionId="a5c4e4dc-03e4-4e88-b337-e60b88903cbc" testId="a98139fd-232e-bab9-7069-e9560f536f4d" testName="ThemePack.S0.Tests.S0ControlAndLifecycleTests.Disable_ThenReenable_PreservesProfileAndBaseline" computerName="THEMEPACKLAB" duration="00:00:00.9813404" startTime="2026-12-27T03:05:28.0698996+08:00" endTime="2026-12-27T03:05:29.0513584+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a5c4e4dc-03e4-4e88-b337-e60b88903cbc" />
+    <UnitTestResult executionId="f2ab9852-3ee1-4785-bfb4-ba3a0fb8977a" testId="e5761549-6ac3-da14-7333-77e62e6c8c4b" testName="ThemePack.S0.Tests.S0HardeningTests.KilledWorker_IsAutoRestartedWithoutChangingActiveState" computerName="THEMEPACKLAB" duration="00:00:01.3205789" startTime="2026-12-27T03:05:20.3903912+08:00" endTime="2026-12-27T03:05:21.7063015+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f2ab9852-3ee1-4785-bfb4-ba3a0fb8977a" />
+    <UnitTestResult executionId="3df2a838-7664-4dc1-803a-4e9060ed2692" testId="478738a2-75f7-30bc-d758-9b1b9be8274f" testName="ThemePack.S0.Tests.S0ProcessHostTests.StandaloneHost_AcceptsControlPipe_AppliesTheme_AndExitsCleanlyViaAppExit" computerName="THEMEPACKLAB" duration="00:00:02.3893612" startTime="2026-12-27T03:05:19.3492001+08:00" endTime="2026-12-27T03:05:21.7386969+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3df2a838-7664-4dc1-803a-4e9060ed2692" />
+    <UnitTestResult executionId="82311dcb-b4df-4f7d-a218-a30bbee4c3dd" testId="6a1335f1-13d1-60eb-8fe5-5aee531658e3" testName="ThemePack.S0.Tests.S0FailureTests.StaleGeneration_Fault_RejectedAsValidationFailure" computerName="THEMEPACKLAB" duration="00:00:00.5257665" startTime="2026-12-27T03:05:26.5992583+08:00" endTime="2026-12-27T03:05:27.1348491+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="82311dcb-b4df-4f7d-a218-a30bbee4c3dd" />
+    <UnitTestResult executionId="18519a7b-d759-4289-a7b7-2c7d2ff42700" testId="c14a1376-e55e-1d2f-86c0-5d34e54c30fc" testName="ThemePack.S0.Tests.S0ProfileTests.ProfileApply_FailedDelta_LeavesProfileAndActiveUnchanged" computerName="THEMEPACKLAB" duration="00:00:00.5290319" startTime="2026-12-27T03:05:22.8372182+08:00" endTime="2026-12-27T03:05:23.3664273+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="18519a7b-d759-4289-a7b7-2c7d2ff42700" />
+    <UnitTestResult executionId="bc6b4074-851b-487e-9ab9-2fcc4a2e1b7a" testId="9724c8aa-ad9c-60eb-2a0e-7a83ef0097ca" testName="ThemePack.S0.Tests.S0HardeningTests.JobObject_KillsProcessWhenHandleCloses" computerName="THEMEPACKLAB" duration="00:00:01.0468583" startTime="2026-12-27T03:05:19.3346357+08:00" endTime="2026-12-27T03:05:20.3842805+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc6b4074-851b-487e-9ab9-2fcc4a2e1b7a" />
+    <UnitTestResult executionId="5a04273a-f010-49f2-b547-62bf1e065e68" testId="3778f385-35e6-2117-2a20-6c55b18d277b" testName="ThemePack.S0.Tests.S0ControlAndLifecycleTests.SetUpAndSecondConcurrentApply_GetsBusy_WhileFirstFailsCleanly" computerName="THEMEPACKLAB" duration="00:00:02.4296682" startTime="2026-12-27T03:05:21.1204679+08:00" endTime="2026-12-27T03:05:23.5485864+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5a04273a-f010-49f2-b547-62bf1e065e68" />
+    <UnitTestResult executionId="1e71d971-9b50-449d-8013-b60646407484" testId="2767223e-7514-4f47-79bf-7ab5bd702e88" testName="ThemePack.S0.Tests.S0ProfileTests.ProfileApply_RevisionConflict_DoesNotApply" computerName="THEMEPACKLAB" duration="00:00:02.1571164" startTime="2026-12-27T03:05:19.2812803+08:00" endTime="2026-12-27T03:05:21.4403920+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1e71d971-9b50-449d-8013-b60646407484" />
+    <UnitTestResult executionId="df6d2909-5904-43e7-b3a1-f3b18f20f859" testId="b080fb37-540f-d208-4a4a-4bf4ce7523bc" testName="ThemePack.S0.Tests.S0ControlAndLifecycleTests.Uninstall_RemoveProfile_AndKeepProfileVariants" computerName="THEMEPACKLAB" duration="00:00:01.1496660" startTime="2026-12-27T03:05:26.9200135+08:00" endTime="2026-12-27T03:05:28.0697817+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="df6d2909-5904-43e7-b3a1-f3b18f20f859" />
+    <UnitTestResult executionId="ef8ea869-41ae-4e09-9e0a-984deb9c7fb8" testId="d3451969-8908-4cec-e53d-6594c5d18a94" testName="ThemePack.S0.Tests.S0SmokeTests.FirstFrameFailure_RollsBackToA_RestoresExternal" computerName="THEMEPACKLAB" duration="00:00:01.8356793" startTime="2026-12-27T03:05:24.4075277+08:00" endTime="2026-12-27T03:05:26.2436254+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef8ea869-41ae-4e09-9e0a-984deb9c7fb8" />
+    <UnitTestResult executionId="00a05180-bb47-42cb-91b3-e6611e99c2f0" testId="c60a06a6-25b5-1131-c344-f51d923ab05a" testName="ThemePack.S0.Tests.S0SmokeTests.ApplyFirst_A_Commits_And_BaselineIsCapturedBeforeExternalWrite" computerName="THEMEPACKLAB" duration="00:00:00.4999178" startTime="2026-12-27T03:05:28.3344743+08:00" endTime="2026-12-27T03:05:28.8345316+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="00a05180-bb47-42cb-91b3-e6611e99c2f0" />
+    <UnitTestResult executionId="709097da-fd22-4981-b271-9c6a4c4d439a" testId="205303c6-2d8d-b913-d728-59d9e83f0554" testName="ThemePack.S0.Tests.S0HardeningTests.CrashMidCommit_JobKillsWorkers_StartupRecoveryRestoresA_AndBAppliesAgain" computerName="THEMEPACKLAB" duration="00:00:03.5603258" startTime="2026-12-27T03:05:24.1417952+08:00" endTime="2026-12-27T03:05:27.7027047+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="709097da-fd22-4981-b271-9c6a4c4d439a" />
+    <UnitTestResult executionId="78329227-47d6-4501-aab1-c3f7045057df" testId="ca810669-02bd-796c-c4bf-7b90176d4d33" testName="ThemePack.S0.Tests.S0ControlAndLifecycleTests.ProcessMetrics_CaptureSupervisorAndWorkers" computerName="THEMEPACKLAB" duration="00:00:00.5900725" startTime="2026-12-27T03:05:23.5488066+08:00" endTime="2026-12-27T03:05:24.1409296+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="78329227-47d6-4501-aab1-c3f7045057df" />
+    <UnitTestResult executionId="eacc90b3-c925-43e8-afc0-25bf6f853c6b" testId="ef7187a9-259b-9092-d10f-f91253a5fd70" testName="ThemePack.S0.Tests.S0ControlAndLifecycleTests.SupervisorRestart_ReloadsPersistedActiveAndPrevious_ThenRollbackWorks" computerName="THEMEPACKLAB" duration="00:00:02.0135654" startTime="2026-12-27T03:05:24.8919543+08:00" endTime="2026-12-27T03:05:26.9199011+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eacc90b3-c925-43e8-afc0-25bf6f853c6b" />
+    <UnitTestResult executionId="539d91c3-ae87-4d7f-9fbf-78d3393fae3f" testId="96f64d13-f822-d11e-391f-b8047562a687" testName="ThemePack.S0.Tests.S0SmokeTests.PrepareFailure_LeavesActiveA_AndPreviousNull" computerName="THEMEPACKLAB" duration="00:00:01.0326530" startTime="2026-12-27T03:05:23.3671240+08:00" endTime="2026-12-27T03:05:24.4073710+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="539d91c3-ae87-4d7f-9fbf-78d3393fae3f" />
+    <UnitTestResult executionId="91c7da1a-2daf-4385-bb99-2ade58a30544" testId="ed1d2bd0-753f-4fb6-beb0-cdab9979c601" testName="ThemePack.S0.Tests.S0FailureTests.CommitFailure_RollsBack_To_A" computerName="THEMEPACKLAB" duration="00:00:01.0919855" startTime="2026-12-27T03:05:21.7392939+08:00" endTime="2026-12-27T03:05:22.8316846+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="91c7da1a-2daf-4385-bb99-2ade58a30544" />
+    <UnitTestResult executionId="78b724ab-17c3-4385-bc85-0666e0aec05a" testId="d9c8bb8b-17bc-9e90-ee5a-5d8a544ae370" testName="ThemePack.S0.Tests.S0FailureTests.PrepareHang_TimesOut_AndCleansCandidateWorkers" computerName="THEMEPACKLAB" duration="00:00:02.6699361" startTime="2026-12-27T03:05:23.9278200+08:00" endTime="2026-12-27T03:05:26.5990773+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="78b724ab-17c3-4385-bc85-0666e0aec05a" />
+    <UnitTestResult executionId="ba141610-11fb-433d-80bf-a990c2886be8" testId="d41ead82-c997-51a5-af90-1d084299b614" testName="ThemePack.S0.Tests.S0WorkerProtocolTests.WorkerDirectProtocol_PrepareCommitPauseResumeRollbackStop" computerName="THEMEPACKLAB" duration="00:00:01.8239766" startTime="2026-12-27T03:05:19.2804124+08:00" endTime="2026-12-27T03:05:21.1111501+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba141610-11fb-433d-80bf-a990c2886be8" />
+    <UnitTestResult executionId="06a0f24c-5ecc-4098-9c5d-7e2e1bf30d14" testId="ba4f33ee-72c5-c0b1-d4a1-defc8944552a" testName="ThemePack.S0.Tests.S0SmokeTests.Switch_A_to_B_Then_Rollback_RoundTrips" computerName="THEMEPACKLAB" duration="00:00:02.0902885" startTime="2026-12-27T03:05:26.2438404+08:00" endTime="2026-12-27T03:05:28.3343647+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06a0f24c-5ecc-4098-9c5d-7e2e1bf30d14" />
+    <UnitTestResult executionId="dd902de4-4ca6-4d9f-a8ec-57de592bac86" testId="60d74f03-5c12-a1e7-b4c6-6ef84610fd81" testName="ThemePack.S0.Tests.S0FailureTests.BadJsonHandshake_FailsWithoutChangingExternalState" computerName="THEMEPACKLAB" duration="00:00:00.1961549" startTime="2026-12-27T03:05:23.7308929+08:00" endTime="2026-12-27T03:05:23.9275774+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dd902de4-4ca6-4d9f-a8ec-57de592bac86" />
+    <UnitTestResult executionId="a8c2e8f6-bc69-4c8d-9e23-9d911e22c2ea" testId="05b09b0d-9a1c-6fc5-397b-f217fb393008" testName="ThemePack.S0.Tests.S0ProfileTests.ProfileApply_InPlace_IsEffectFirst_AndPersists" computerName="THEMEPACKLAB" duration="00:00:00.6337760" startTime="2026-12-27T03:05:22.2030321+08:00" endTime="2026-12-27T03:05:22.8370738+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a8c2e8f6-bc69-4c8d-9e23-9d911e22c2ea" />
+    <UnitTestResult executionId="c12c7821-f3a6-4a82-92e9-31703327bd67" testId="0ade11b9-f6a5-c9fd-4129-4733d6d4074a" testName="ThemePack.S0.Tests.S0ControlAndLifecycleTests.ControlPipe_RejectsWrongToken_AcceptsAuthedCalls_AndNeverLogsToken" computerName="THEMEPACKLAB" duration="00:00:00.5483431" startTime="2026-12-27T03:05:29.0514832+08:00" endTime="2026-12-27T03:05:29.6005696+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c12c7821-f3a6-4a82-92e9-31703327bd67" />
+    <UnitTestResult executionId="6e516381-9f4e-49ac-95fd-e83ef74eb663" testId="720c8036-e0c3-3f9d-77f7-06eae9e7f29a" testName="ThemePack.S0.Tests.S0HardeningTests.AutoRestartExhausted_SetsSafeMode_AndStopsRetrying" computerName="THEMEPACKLAB" duration="00:00:02.4350668" startTime="2026-12-27T03:05:21.7064695+08:00" endTime="2026-12-27T03:05:24.1416639+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6e516381-9f4e-49ac-95fd-e83ef74eb663" />
+    <UnitTestResult executionId="825e71f0-bf19-4bcc-b51c-4e816e224ca5" testId="8bbfea02-9ca1-6016-d885-50ac3c7ecb9b" testName="ThemePack.S0.Tests.S0ProfileTests.ProfileApply_Rebuild_ChangesOnlyTargetSurface" computerName="THEMEPACKLAB" duration="00:00:00.7614024" startTime="2026-12-27T03:05:21.4406554+08:00" endTime="2026-12-27T03:05:22.2024704+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="825e71f0-bf19-4bcc-b51c-4e816e224ca5" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="ThemePack.S0.Tests.S0ControlAndLifecycleTests.ControlPipe_RejectsWrongToken_AcceptsAuthedCalls_AndNeverLogsToken" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="0ade11b9-f6a5-c9fd-4129-4733d6d4074a">
+      <Execution id="c12c7821-f3a6-4a82-92e9-31703327bd67" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0ControlAndLifecycleTests" name="ControlPipe_RejectsWrongToken_AcceptsAuthedCalls_AndNeverLogsToken" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0ProfileTests.ProfileApply_Rebuild_ChangesOnlyTargetSurface" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="8bbfea02-9ca1-6016-d885-50ac3c7ecb9b">
+      <Execution id="825e71f0-bf19-4bcc-b51c-4e816e224ca5" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0ProfileTests" name="ProfileApply_Rebuild_ChangesOnlyTargetSurface" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0WorkerProtocolTests.WorkerDirectProtocol_PrepareCommitPauseResumeRollbackStop" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="d41ead82-c997-51a5-af90-1d084299b614">
+      <Execution id="ba141610-11fb-433d-80bf-a990c2886be8" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0WorkerProtocolTests" name="WorkerDirectProtocol_PrepareCommitPauseResumeRollbackStop" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0ControlAndLifecycleTests.SupervisorRestart_ReloadsPersistedActiveAndPrevious_ThenRollbackWorks" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="ef7187a9-259b-9092-d10f-f91253a5fd70">
+      <Execution id="eacc90b3-c925-43e8-afc0-25bf6f853c6b" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0ControlAndLifecycleTests" name="SupervisorRestart_ReloadsPersistedActiveAndPrevious_ThenRollbackWorks" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0ControlAndLifecycleTests.Uninstall_RemoveProfile_AndKeepProfileVariants" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="b080fb37-540f-d208-4a4a-4bf4ce7523bc">
+      <Execution id="df6d2909-5904-43e7-b3a1-f3b18f20f859" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0ControlAndLifecycleTests" name="Uninstall_RemoveProfile_AndKeepProfileVariants" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0FailureTests.StaleGeneration_Fault_RejectedAsValidationFailure" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="6a1335f1-13d1-60eb-8fe5-5aee531658e3">
+      <Execution id="82311dcb-b4df-4f7d-a218-a30bbee4c3dd" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0FailureTests" name="StaleGeneration_Fault_RejectedAsValidationFailure" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0FailureTests.CommitFailure_RollsBack_To_A" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="ed1d2bd0-753f-4fb6-beb0-cdab9979c601">
+      <Execution id="91c7da1a-2daf-4385-bb99-2ade58a30544" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0FailureTests" name="CommitFailure_RollsBack_To_A" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0ProfileTests.ProfileApply_RevisionConflict_DoesNotApply" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="2767223e-7514-4f47-79bf-7ab5bd702e88">
+      <Execution id="1e71d971-9b50-449d-8013-b60646407484" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0ProfileTests" name="ProfileApply_RevisionConflict_DoesNotApply" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0ProfileTests.ProfileApply_InPlace_IsEffectFirst_AndPersists" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="05b09b0d-9a1c-6fc5-397b-f217fb393008">
+      <Execution id="a8c2e8f6-bc69-4c8d-9e23-9d911e22c2ea" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0ProfileTests" name="ProfileApply_InPlace_IsEffectFirst_AndPersists" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0ControlAndLifecycleTests.Disable_ThenReenable_PreservesProfileAndBaseline" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="a98139fd-232e-bab9-7069-e9560f536f4d">
+      <Execution id="a5c4e4dc-03e4-4e88-b337-e60b88903cbc" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0ControlAndLifecycleTests" name="Disable_ThenReenable_PreservesProfileAndBaseline" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0ControlAndLifecycleTests.ProcessMetrics_CaptureSupervisorAndWorkers" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="ca810669-02bd-796c-c4bf-7b90176d4d33">
+      <Execution id="78329227-47d6-4501-aab1-c3f7045057df" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0ControlAndLifecycleTests" name="ProcessMetrics_CaptureSupervisorAndWorkers" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0FailureTests.CrashBeforeCommit_RollsBack_To_A" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="7a91fe55-2d7e-8fb2-7153-a94ca87d9090">
+      <Execution id="e3131513-32f6-4d5d-aade-ee9700d616a3" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0FailureTests" name="CrashBeforeCommit_RollsBack_To_A" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0ProcessHostTests.StandaloneHost_AcceptsControlPipe_AppliesTheme_AndExitsCleanlyViaAppExit" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="478738a2-75f7-30bc-d758-9b1b9be8274f">
+      <Execution id="3df2a838-7664-4dc1-803a-4e9060ed2692" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0ProcessHostTests" name="StandaloneHost_AcceptsControlPipe_AppliesTheme_AndExitsCleanlyViaAppExit" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0ProfileTests.ProfileApply_FailedDelta_LeavesProfileAndActiveUnchanged" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="c14a1376-e55e-1d2f-86c0-5d34e54c30fc">
+      <Execution id="18519a7b-d759-4289-a7b7-2c7d2ff42700" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0ProfileTests" name="ProfileApply_FailedDelta_LeavesProfileAndActiveUnchanged" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0HardeningTests.JobObject_KillsProcessWhenHandleCloses" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="9724c8aa-ad9c-60eb-2a0e-7a83ef0097ca">
+      <Execution id="bc6b4074-851b-487e-9ab9-2fcc4a2e1b7a" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0HardeningTests" name="JobObject_KillsProcessWhenHandleCloses" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0FailureTests.BadJsonHandshake_FailsWithoutChangingExternalState" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="60d74f03-5c12-a1e7-b4c6-6ef84610fd81">
+      <Execution id="dd902de4-4ca6-4d9f-a8ec-57de592bac86" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0FailureTests" name="BadJsonHandshake_FailsWithoutChangingExternalState" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0FailureTests.PrepareHang_TimesOut_AndCleansCandidateWorkers" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="d9c8bb8b-17bc-9e90-ee5a-5d8a544ae370">
+      <Execution id="78b724ab-17c3-4385-bc85-0666e0aec05a" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0FailureTests" name="PrepareHang_TimesOut_AndCleansCandidateWorkers" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0SmokeTests.FirstFrameFailure_RollsBackToA_RestoresExternal" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="d3451969-8908-4cec-e53d-6594c5d18a94">
+      <Execution id="ef8ea869-41ae-4e09-9e0a-984deb9c7fb8" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0SmokeTests" name="FirstFrameFailure_RollsBackToA_RestoresExternal" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0HardeningTests.CrashMidCommit_JobKillsWorkers_StartupRecoveryRestoresA_AndBAppliesAgain" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="205303c6-2d8d-b913-d728-59d9e83f0554">
+      <Execution id="709097da-fd22-4981-b271-9c6a4c4d439a" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0HardeningTests" name="CrashMidCommit_JobKillsWorkers_StartupRecoveryRestoresA_AndBAppliesAgain" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0ControlAndLifecycleTests.RestoreBaseline_ConflictNeedsConfirmation_ThenRestoresPreThemeExternal" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="563c6eaf-4cd6-b471-79aa-304015198aa5">
+      <Execution id="5e0ba84a-c602-4a4e-b399-5eb3cb43aab3" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0ControlAndLifecycleTests" name="RestoreBaseline_ConflictNeedsConfirmation_ThenRestoresPreThemeExternal" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0SmokeTests.ApplyFirst_A_Commits_And_BaselineIsCapturedBeforeExternalWrite" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="c60a06a6-25b5-1131-c344-f51d923ab05a">
+      <Execution id="00a05180-bb47-42cb-91b3-e6611e99c2f0" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0SmokeTests" name="ApplyFirst_A_Commits_And_BaselineIsCapturedBeforeExternalWrite" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0SmokeTests.Switch_A_to_B_Then_Rollback_RoundTrips" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="ba4f33ee-72c5-c0b1-d4a1-defc8944552a">
+      <Execution id="06a0f24c-5ecc-4098-9c5d-7e2e1bf30d14" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0SmokeTests" name="Switch_A_to_B_Then_Rollback_RoundTrips" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0HardeningTests.AutoRestartExhausted_SetsSafeMode_AndStopsRetrying" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="720c8036-e0c3-3f9d-77f7-06eae9e7f29a">
+      <Execution id="6e516381-9f4e-49ac-95fd-e83ef74eb663" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0HardeningTests" name="AutoRestartExhausted_SetsSafeMode_AndStopsRetrying" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0HardeningTests.KilledWorker_IsAutoRestartedWithoutChangingActiveState" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="e5761549-6ac3-da14-7333-77e62e6c8c4b">
+      <Execution id="f2ab9852-3ee1-4785-bfb4-ba3a0fb8977a" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0HardeningTests" name="KilledWorker_IsAutoRestartedWithoutChangingActiveState" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0ControlAndLifecycleTests.SetUpAndSecondConcurrentApply_GetsBusy_WhileFirstFailsCleanly" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="3778f385-35e6-2117-2a20-6c55b18d277b">
+      <Execution id="5a04273a-f010-49f2-b547-62bf1e065e68" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0ControlAndLifecycleTests" name="SetUpAndSecondConcurrentApply_GetsBusy_WhileFirstFailsCleanly" />
+    </UnitTest>
+    <UnitTest name="ThemePack.S0.Tests.S0SmokeTests.PrepareFailure_LeavesActiveA_AndPreviousNull" storage="c:\themepack\themepack\tests\themepack.s0.tests\bin\debug\net10.0-windows\themepack.s0.tests.dll" id="96f64d13-f822-d11e-391f-b8047562a687">
+      <Execution id="539d91c3-ae87-4d7f-9fbf-78d3393fae3f" />
+      <TestMethod codeBase="C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ThemePack.S0.Tests.S0SmokeTests" name="PrepareFailure_LeavesActiveA_AndPreviousNull" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="563c6eaf-4cd6-b471-79aa-304015198aa5" executionId="5e0ba84a-c602-4a4e-b399-5eb3cb43aab3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7a91fe55-2d7e-8fb2-7153-a94ca87d9090" executionId="e3131513-32f6-4d5d-aade-ee9700d616a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a98139fd-232e-bab9-7069-e9560f536f4d" executionId="a5c4e4dc-03e4-4e88-b337-e60b88903cbc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e5761549-6ac3-da14-7333-77e62e6c8c4b" executionId="f2ab9852-3ee1-4785-bfb4-ba3a0fb8977a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="478738a2-75f7-30bc-d758-9b1b9be8274f" executionId="3df2a838-7664-4dc1-803a-4e9060ed2692" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6a1335f1-13d1-60eb-8fe5-5aee531658e3" executionId="82311dcb-b4df-4f7d-a218-a30bbee4c3dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c14a1376-e55e-1d2f-86c0-5d34e54c30fc" executionId="18519a7b-d759-4289-a7b7-2c7d2ff42700" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9724c8aa-ad9c-60eb-2a0e-7a83ef0097ca" executionId="bc6b4074-851b-487e-9ab9-2fcc4a2e1b7a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3778f385-35e6-2117-2a20-6c55b18d277b" executionId="5a04273a-f010-49f2-b547-62bf1e065e68" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2767223e-7514-4f47-79bf-7ab5bd702e88" executionId="1e71d971-9b50-449d-8013-b60646407484" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b080fb37-540f-d208-4a4a-4bf4ce7523bc" executionId="df6d2909-5904-43e7-b3a1-f3b18f20f859" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d3451969-8908-4cec-e53d-6594c5d18a94" executionId="ef8ea869-41ae-4e09-9e0a-984deb9c7fb8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c60a06a6-25b5-1131-c344-f51d923ab05a" executionId="00a05180-bb47-42cb-91b3-e6611e99c2f0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="205303c6-2d8d-b913-d728-59d9e83f0554" executionId="709097da-fd22-4981-b271-9c6a4c4d439a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ca810669-02bd-796c-c4bf-7b90176d4d33" executionId="78329227-47d6-4501-aab1-c3f7045057df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ef7187a9-259b-9092-d10f-f91253a5fd70" executionId="eacc90b3-c925-43e8-afc0-25bf6f853c6b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="96f64d13-f822-d11e-391f-b8047562a687" executionId="539d91c3-ae87-4d7f-9fbf-78d3393fae3f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ed1d2bd0-753f-4fb6-beb0-cdab9979c601" executionId="91c7da1a-2daf-4385-bb99-2ade58a30544" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d9c8bb8b-17bc-9e90-ee5a-5d8a544ae370" executionId="78b724ab-17c3-4385-bc85-0666e0aec05a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d41ead82-c997-51a5-af90-1d084299b614" executionId="ba141610-11fb-433d-80bf-a990c2886be8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba4f33ee-72c5-c0b1-d4a1-defc8944552a" executionId="06a0f24c-5ecc-4098-9c5d-7e2e1bf30d14" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="60d74f03-5c12-a1e7-b4c6-6ef84610fd81" executionId="dd902de4-4ca6-4d9f-a8ec-57de592bac86" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="05b09b0d-9a1c-6fc5-397b-f217fb393008" executionId="a8c2e8f6-bc69-4c8d-9e23-9d911e22c2ea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ade11b9-f6a5-c9fd-4129-4733d6d4074a" executionId="c12c7821-f3a6-4a82-92e9-31703327bd67" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="720c8036-e0c3-3f9d-77f7-06eae9e7f29a" executionId="6e516381-9f4e-49ac-95fd-e83ef74eb663" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8bbfea02-9ca1-6016-d885-50ac3c7ecb9b" executionId="825e71f0-bf19-4bcc-b51c-4e816e224ca5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="26" executed="26" passed="26" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:01.83]   Discovering: ThemePack.S0.Tests&#xD;
+[xUnit.net 00:00:01.85]   Discovered:  ThemePack.S0.Tests&#xD;
+[xUnit.net 00:00:01.86]   Starting:    ThemePack.S0.Tests&#xD;
+[xUnit.net 00:00:12.21]   Finished:    ThemePack.S0.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

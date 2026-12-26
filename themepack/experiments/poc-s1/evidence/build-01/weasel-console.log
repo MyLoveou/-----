@@ -1,0 +1,85 @@
+适用于 .NET Framework MSBuild 版本 17.14.51+25f168cee
+生成启动时间为 2026/12/27 3:48:29。
+
+     1>项目“C:\ThemePackBuild\weasel\WeaselTSF\WeaselTSF.vcxproj”在节点 1 上(Build 个目标)。
+     1>项目“C:\ThemePackBuild\weasel\WeaselTSF\WeaselTSF.vcxproj”(1)正在节点 1 上生成“C:\ThemePackBuild\weasel\WeaselIPC\WeaselIPC.vcxproj”(2) (默认目标)。
+     2>PrepareForBuild:
+         已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
+       InitializeBuildStatus:
+         正在创建“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\unsuccessfulbuild”执行 Touch 任务。
+       ClCompile:
+         所有输出均为最新。
+         所有输出均为最新。
+       Lib:
+         所有输出均为最新。
+         WeaselIPC.vcxproj -> C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselIPC.lib
+       FinalizeBuildStatus:
+         正在删除文件“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\unsuccessfulbuild”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\WeaselIPC.lastbuildstate”执行 Touch 任务。
+     2>已完成生成项目“C:\ThemePackBuild\weasel\WeaselIPC\WeaselIPC.vcxproj”(默认目标)的操作。
+     1>项目“C:\ThemePackBuild\weasel\WeaselTSF\WeaselTSF.vcxproj”(1)正在节点 1 上生成“C:\ThemePackBuild\weasel\WeaselUI\WeaselUI.vcxproj”(3) (默认目标)。
+     3>PrepareForBuild:
+         已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
+       InitializeBuildStatus:
+         正在创建“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\unsuccessfulbuild”执行 Touch 任务。
+       ClCompile:
+         所有输出均为最新。
+       Lib:
+         所有输出均为最新。
+         WeaselUI.vcxproj -> C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselUI.lib
+       FinalizeBuildStatus:
+         正在删除文件“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\unsuccessfulbuild”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\WeaselUI.lastbuildstate”执行 Touch 任务。
+     3>已完成生成项目“C:\ThemePackBuild\weasel\WeaselUI\WeaselUI.vcxproj”(默认目标)的操作。
+     1>PrepareForBuild:
+         已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
+       InitializeBuildStatus:
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\WeaselTSF.tlog\unsuccessfulbuild”执行 Touch 任务。
+       ClCompile:
+         所有输出均为最新。
+         所有输出均为最新。
+         所有输出均为最新。
+       ResourceCompile:
+         C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe /D WIN64 /D _UNICODE /D UNICODE /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=18 /D VERSION_PATCH=0 /D PRODUCT_VERSION=0.18.0.0 /D FILE_VERSION=0.18.0.0 /l"0x0409" /IC:\ThemePackBuild\weasel\\include /nologo /fo"C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\WeaselTSF.res" WeaselTSF.rc 
+       Link:
+         C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\link.exe /ERRORREPORT:QUEUE /OUT:"C:\ThemePackBuild\weasel\output\weaselx64.dll" /INCREMENTAL:NO /NOLOGO /LIBPATH:C:\ThemePackBuild\weasel\\lib /LIBPATH:C:\ThemePackBuild\boost_1_88_0\stage\lib Usp10.lib d2d1.lib dwrite.lib d3d11.lib dxgi.lib dcomp.lib shcore.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /DEF:"WeaselTSF.def" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /manifestinput:"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\Include\Manifest\PerMonitorHighDPIAware.manifest" /DEBUG /PDB:"C:\ThemePackBuild\weasel\output\weaselx64.pdb" /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF /LTCG:incremental /LTCGOUT:"C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\weaselx64.iobj" /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:\ThemePackBuild\weasel\output\weaselx64.lib" /MACHINE:X64 /DLL C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\WeaselTSF.res
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\CandidateList.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\Compartment.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\Composition.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\DisplayAttribute.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\DisplayAttributeInfo.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\DisplayAttributeProvider.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\dllmain.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\EditSession.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\EnumDisplayAttributeInfo.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\Globals.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\KeyEvent.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\KeyEventSink.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\LanguageBar.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\Register.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\Server.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\stdafx.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\TextEditSink.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\ThreadMgrEventSink.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\WeaselTSF.obj
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselIPC.lib
+         C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselUI.lib
+           正在创建库 C:\ThemePackBuild\weasel\output\weaselx64.lib 和对象 C:\ThemePackBuild\weasel\output\weaselx64.exp
+         正在生成代码
+         Previous IPDB not found, fall back to full compilation.
+         All 5709 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+         已完成代码的生成
+         WeaselTSF.vcxproj -> C:\ThemePackBuild\weasel\output\weaselx64.dll
+       FinalizeBuildStatus:
+         正在删除文件“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\WeaselTSF.tlog\unsuccessfulbuild”。
+         正在对“C:\ThemePackBuild\weasel\msbuild\Release\x64\WeaselTSF\WeaselTSF.tlog\WeaselTSF.lastbuildstate”执行 Touch 任务。
+     1>已完成生成项目“C:\ThemePackBuild\weasel\WeaselTSF\WeaselTSF.vcxproj”(Build 个目标)的操作。
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:02.72
+EXIT=0 

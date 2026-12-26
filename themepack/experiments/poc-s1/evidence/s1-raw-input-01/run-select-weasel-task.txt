@@ -1,0 +1,8 @@
+﻿2026-12-27T04:27:35.5827135+08:00 session=1
+2026-12-27T04:27:37.0051811+08:00 click indicator foreground=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+2026-12-27T04:27:37.1057339+08:00 shot 01-menu.png ok
+2026-12-27T04:27:38.6149838+08:00 click weasel foreground=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+2026-12-27T04:27:38.6960143+08:00 shot 02-after.png ok
+2026-12-27T04:27:39.0939729+08:00 shot 03-after-esc.png ok
+
+

@@ -1,0 +1,2 @@
+﻿inputs: context-english.json:662, context-pinyin-zh.json:859, theme-aurora-dark.json:1658, theme-lumen-light.json:1628
+STAGE_S1_OK guest=C:\ThemePack\s1-preview

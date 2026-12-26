@@ -1,0 +1,150 @@
+{
+  "previewFormatVersion": 1,
+  "previewId": "pv-01JAF3K8Z6Q2R7T9V1W2X3Y4ZF",
+  "sourceSessionId": "ss-01JAF3K8Z6Q2R7T9V1W2X3Y4ZA",
+  "target": "desktop-trial",
+  "status": "active",
+  "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+  "lastGoodGeneration": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+  "surfaces": [
+    "wallpaper",
+    "widgets",
+    "pet"
+  ],
+  "degradedSurfaces": [],
+  "harnesses": [
+    {
+      "harnessId": "weasel-theme-preview",
+      "kind": "input-preview",
+      "capability": "input.preview.native",
+      "status": "active",
+      "version": "0.1.0",
+      "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+      "lastGoodGeneration": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256"
+    }
+  ],
+  "trial": {
+    "startedAt": "2026-12-26T10:10:00.000Z",
+    "restorePoint": {
+      "capturedAt": "2026-12-26T10:09:59.500Z",
+      "active": {
+        "stateFormatVersion": 1,
+        "kind": "active",
+        "sessionId": "1",
+        "userSidHash": "sha256:1a452e58a0cf3007cd9ea12b1795913e364a5a7d8fe7d017ba592479df9547b6",
+        "stateEpoch": 44,
+        "updatedAt": "2026-12-26T10:05:01.000Z",
+        "themeId": "dev.lumina.aurora",
+        "themeVersion": "1.2.0",
+        "generation": "sha256:eb3606f1224091b94acb857642a052b1788ce055e2643ecd045128f6631c9e39",
+        "profileId": "default",
+        "profileRevision": 8,
+        "presetId": "dark",
+        "resolvedProfileDigest": "sha256:efc731c05f5bfa163648aeace75fb42f3b0cf691030f12992c34b655d3e5f086",
+        "enabled": true,
+        "safeMode": false,
+        "disabledSurfaces": [
+          "input"
+        ],
+        "bindings": [
+          {
+            "surface": "wallpaper",
+            "routeId": "video",
+            "providerId": "wallpaper.native",
+            "providerVersion": "0.1.0",
+            "capabilityVersions": {
+              "wallpaper.video": "1.0.0"
+            },
+            "configDigest": "sha256:b76e5cf33f53cae5d9239794387a696c9a2d39fe5175efdeaacf13b5e127d966"
+          },
+          {
+            "surface": "widgets",
+            "routeId": "native",
+            "providerId": "widgets.native",
+            "providerVersion": "0.1.0",
+            "capabilityVersions": {
+              "widgets.clock": "1.0.0"
+            },
+            "configDigest": "sha256:fb25ea35dff9abbf7d6aa51a71272d626a82cd9fe843598a7690c2829df9eb77"
+          }
+        ],
+        "degradations": [
+          {
+            "surface": "input",
+            "code": "E_CAP_UNAVAILABLE",
+            "routeId": null,
+            "detail": "optional surface input dropped: input.weasel 未安装或不可用"
+          },
+          {
+            "surface": "pet",
+            "code": "E_WORKER_BACKOFF_EXHAUSTED",
+            "routeId": "native",
+            "detail": "桌宠 worker 连续 5 次退避重启耗尽，Supervisor HealthMonitor 停止该 worker 并降级"
+          }
+        ],
+        "transactionId": "tx-01JAF3K8Z6Q2R7T9V1W2X3Y4Z5",
+        "appliedAt": "2026-12-26T10:00:01.000Z",
+        "lastHealthyAt": "2026-12-26T10:05:00.000Z"
+      }
+    },
+    "pausedLiveWorkerIds": [
+      "w-l-wallpaper-3f9a2c11",
+      "w-l-widgets-7c2e1a90"
+    ]
+  },
+  "frames": [
+    {
+      "surface": "wallpaper",
+      "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+      "capturedAt": "2026-12-26T10:10:04.000Z",
+      "imageRef": {
+        "path": "previews/pv-01JAF3K8Z6Q2R7T9V1W2X3Y4ZF/frames/wallpaper-0001.png",
+        "sha256": "be18ab54a18b16ee01a63748a724695e88ca032b4d9b1757b51583b71d4cd062",
+        "width": 1920,
+        "height": 1080,
+        "mime": "image/png"
+      },
+      "routeId": "video",
+      "fidelity": "exact",
+      "captureMethod": "desktop-window-capture",
+      "presentedAt": "2026-12-26T10:10:04.080Z",
+      "stale": false
+    },
+    {
+      "surface": "widgets",
+      "generation": "sha256:b670f2a6a8b2f1d8b863f7059730ac587ce9abaa35ea6c213c8ae9508a625256",
+      "capturedAt": "2026-12-26T10:10:04.500Z",
+      "imageRef": {
+        "path": "previews/pv-01JAF3K8Z6Q2R7T9V1W2X3Y4ZF/frames/widgets-0001.png",
+        "sha256": "31ead2f24ca75327d74781f77ef1981e711a68f3647367d81106f58be0ec51aa",
+        "width": 768,
+        "height": 312,
+        "mime": "image/png"
+      },
+      "routeId": "native",
+      "fidelity": "exact",
+      "captureMethod": "desktop-window-capture",
+      "presentedAt": "2026-12-26T10:10:04.560Z",
+      "stale": false
+    }
+  ],
+  "diagnostics": [],
+  "metrics": [
+    {
+      "sampledAt": "2026-12-26T10:10:05.000Z",
+      "surface": "wallpaper",
+      "windowMs": 2000,
+      "cpuMs": 22.0,
+      "privateBytes": 201326592,
+      "workingSetBytes": 260046848,
+      "gpuMs": 11.4,
+      "frames": 119,
+      "droppedFrames": 1
+    }
+  ],
+  "degraded": false,
+  "expiresAt": "2026-12-26T10:40:00.000Z",
+  "endReason": null,
+  "createdAt": "2026-12-26T10:10:00.000Z",
+  "updatedAt": "2026-12-26T10:10:06.000Z"
+}

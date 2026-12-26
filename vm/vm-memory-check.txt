@@ -1,0 +1,50 @@
+﻿
+
+VMCheckpointId          : 00000000-0000-0000-0000-000000000000
+VMCheckpointName        : 
+ResourcePoolName        : Primordial
+Buffer                  : 20
+DynamicMemoryEnabled    : True
+Maximum                 : 1099511627776
+MaximumPerNumaNode      : 31246
+Minimum                 : 536870912
+Priority                : 50
+Startup                 : 8589934592
+HugePagesEnabled        : False
+MemoryEncryptionPolicy  : Disabled
+MemoryEncryptionEnabled : False
+BackingType             : Physical
+Name                    : 内存
+Id                      : Microsoft:D76A7D0E-D9FC-4E88-A802-5F2445A2C328\4764334d-e001-4176-82ee-5594ec9b530e
+VMId                    : d76a7d0e-d9fc-4e88-a802-5f2445a2c328
+VMName                  : ThemePack-Win11-26H2
+VMSnapshotId            : 00000000-0000-0000-0000-000000000000
+VMSnapshotName          : 
+CimSession              : CimSession: .
+ComputerName            : DESKTOP-6E6TFQ9
+IsDeleted               : False
+
+
+
+
+
+Name   Enabled Status
+----   ------- ------
+来宾服务接口   False       
+检测信号      True       
+键值对交换     True       
+关闭        True       
+时间同步      True       
+VSS       True       
+
+
+
+
+
+SwitchName  : Default Switch
+Status      : {Ok}
+IPAddresses : {172.31.174.196, fe80::d716:2f24:28f4:6a09}
+
+
+
+

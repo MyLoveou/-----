@@ -1,0 +1,11 @@
+﻿
+Name            Id SessionId MainWindowTitle MainWindowHandle Path                                                                                                     
+----            -- --------- --------------- ---------------- ----                                                                                                     
+Notepad       7292         1                                0 C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2605.34.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+Notepad      11068         1                                0 C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2605.34.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+S1TestHost   10856         1                                0 C:\ThemePack\typing\S1TestHost.exe                                                                       
+WeaselServer   900         0                                0 C:\Program Files\Rime\weasel-0.18.0\WeaselServer.exe                                                     
+
+
+--- event log app errors
+

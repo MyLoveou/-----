@@ -1,0 +1,18 @@
+﻿S1 preview: status=PASS renders=12 checks=12/12 out=C:\ThemePack\evidence\s1-preview-vm-01
+
+
+exitCode       : 0
+evidence       : C:\ThemePack\evidence\s1-preview-vm-01
+status         : PASS
+renders        : 12
+checks         : 12
+exeSha256      : 99F6235295496F0773983305BF6D817CDEF2C16DCB85E257107EB76B30A5D04E
+computer       : THEMEPACKLAB
+build          : 26300.9457
+time           : 2026-12-27T03:13:29.2661371+08:00
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : b093bf1e-e6a7-41cb-9cf0-d78461f22a30
+
+
+
+

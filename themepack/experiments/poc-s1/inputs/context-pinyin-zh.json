@@ -1,0 +1,47 @@
+{
+  "format": "themepack-candidate-context/0.1",
+  "name": "pinyin-zh-horizontal",
+  "preedit": "ni hao",
+  "highlighted": 0,
+  "page": {
+    "current": 1,
+    "total": 2
+  },
+  "status": {
+    "ascii_mode": false,
+    "full_shape": false,
+    "composition": "active"
+  },
+  "candidates": [
+    {
+      "label": "1.",
+      "text": "你好",
+      "comment": "nǐ hǎo"
+    },
+    {
+      "label": "2.",
+      "text": "拟好",
+      "comment": "nǐ hǎo"
+    },
+    {
+      "label": "3.",
+      "text": "你号",
+      "comment": "nǐ hào"
+    },
+    {
+      "label": "4.",
+      "text": "尼豪",
+      "comment": "ní háo"
+    },
+    {
+      "label": "5.",
+      "text": "你耗",
+      "comment": "nǐ hào"
+    },
+    {
+      "label": "6.",
+      "text": "泥壕",
+      "comment": "ní háo"
+    }
+  ]
+}

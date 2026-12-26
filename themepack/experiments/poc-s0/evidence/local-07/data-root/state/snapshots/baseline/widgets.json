@@ -1,0 +1,10 @@
+{
+  "surface": "widgets",
+  "generation": "pre-theme",
+  "themeId": "pre-theme",
+  "themeVersion": "0.0.0",
+  "routeId": "baseline",
+  "configDigest": "sha256:4a5c7025be60c48d4b4239b9b94eacdb8a077460b7dd20bf797e02ee6f63bc2a",
+  "writtenBy": "baseline-fixture",
+  "writtenAt": "2026-12-26T19:04:56.645Z"
+}

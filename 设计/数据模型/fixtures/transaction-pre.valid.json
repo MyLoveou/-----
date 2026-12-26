@@ -1,0 +1,96 @@
+{
+  "txFormatVersion": 1,
+  "txId": "tx-01JAF3K8Z6Q2R7T9V1W2X3Y4Z5",
+  "kind": "apply",
+  "sessionId": "1",
+  "capturedAt": "2026-12-26T10:00:00.000Z",
+  "active": {
+    "stateFormatVersion": 1,
+    "kind": "active",
+    "sessionId": "1",
+    "userSidHash": "sha256:1a452e58a0cf3007cd9ea12b1795913e364a5a7d8fe7d017ba592479df9547b6",
+    "stateEpoch": 41,
+    "updatedAt": "2026-12-24T09:00:04.000Z",
+    "themeId": "dev.lumina.aurora",
+    "themeVersion": "1.1.0",
+    "generation": "sha256:58f0fb877c24fb015ec7c48f636b6c9a8dcaeae0f6ca9e13eb1a49076a408d45",
+    "profileId": "default",
+    "profileRevision": 6,
+    "presetId": "dark",
+    "resolvedProfileDigest": "sha256:ceb8918be8746fd31c246f54b9f32c0852372c479241d5bbb396dd12f13ad5bb",
+    "enabled": true,
+    "safeMode": false,
+    "disabledSurfaces": ["input"],
+    "bindings": [
+      {
+        "surface": "wallpaper",
+        "routeId": "static",
+        "providerId": "wallpaper.native",
+        "providerVersion": "0.1.0",
+        "capabilityVersions": { "wallpaper.image": "1.0.0" },
+        "configDigest": "sha256:08462978ad4e7d417e179b482f6d6c9e3c975be68869e171f21e1080084a4731"
+      },
+      {
+        "surface": "widgets",
+        "routeId": "native",
+        "providerId": "widgets.native",
+        "providerVersion": "0.1.0",
+        "capabilityVersions": { "widgets.clock": "1.0.0" },
+        "configDigest": "sha256:3b50135b800c4c06043c872af5953d1b656151aff79742d781e3b9c3e527654c"
+      },
+      {
+        "surface": "pet",
+        "routeId": "native",
+        "providerId": "pet.native",
+        "providerVersion": "0.1.0",
+        "capabilityVersions": { "pet.asset.png-sequence": "1.0.0", "pet.drag": "1.0.0" },
+        "configDigest": "sha256:fe752fd30dd1b05fffc3f2588ccfc58af5541c19779a4982b65d9d1655b9d84d"
+      }
+    ],
+    "degradations": [
+      {
+        "surface": "input",
+        "code": "E_CAP_UNAVAILABLE",
+        "routeId": null,
+        "detail": "optional surface input dropped: input.weasel 未安装或不可用"
+      }
+    ],
+    "transactionId": "tx-01JAF3K8Z6Q2R7T9V1W2X3Y4Z2",
+    "appliedAt": "2026-12-24T09:00:00.000Z",
+    "lastHealthyAt": "2026-12-24T09:00:04.000Z"
+  },
+  "previous": null,
+  "profile": {
+    "profileFormatVersion": 1,
+    "profileId": "default",
+    "themeId": "dev.lumina.aurora",
+    "revision": 6,
+    "presetId": "dark",
+    "overrides": {
+      "widgets.clock-01.show-seconds": false,
+      "wallpaper.playback-rate": 1.0,
+      "widgets.clock-01.legacy-shadow": true
+    },
+    "disabledSurfaces": ["input"],
+    "updatedAt": "2026-12-24T08:59:00.000Z"
+  },
+  "externalSnapshots": [
+    {
+      "surface": "input",
+      "providerId": "input.weasel",
+      "kind": "managed-config",
+      "snapshotRef": "snap-ime-01JAF3K8Z6Q2R7T9V1W2X3Y4ZM",
+      "digest": "sha256:3038a5194736ed9e7bf4be19b180e23f90f6f9081370dbc2b531bb280bb12edb",
+      "capturedAt": "2026-12-24T08:55:00.000Z"
+    }
+  ],
+  "configDigests": {
+    "wallpaper": "sha256:08462978ad4e7d417e179b482f6d6c9e3c975be68869e171f21e1080084a4731",
+    "widgets": "sha256:3b50135b800c4c06043c872af5953d1b656151aff79742d781e3b9c3e527654c",
+    "pet": "sha256:fe752fd30dd1b05fffc3f2588ccfc58af5541c19779a4982b65d9d1655b9d84d"
+  },
+  "flags": {
+    "allowPartial": false,
+    "allowOverwriteExternal": false
+  }
+}

@@ -1,0 +1,25 @@
+﻿
+
+ComputerName   : THEMEPACKLAB
+User           : THEMEPACKLAB\labadmin
+OSTitle        : Microsoft Windows 11 专业版
+Version        : 26H2
+Build          : 26300.9457
+ProductName    : Windows 10 Pro
+EditionID      : Professional
+UptimeMinutes  : 0.6
+Processors     : 1
+VisibleRAMGB   : 8
+FreeC_GB       : 102.03
+Timezone       : China Standard Time
+ShowSeconds    : 1
+Licenses       : {Windows(R), Professional edition | status=5 | reason=3221549108}
+Video          : {Microsoft Hyper-V Video 1920x1080 drv=10.0.26100.1150}
+Network        : {以太网 172.31.174.196 gw=172.31.160.1}
+PendingReboot  : False
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : d8b4970a-d315-43e7-81c6-430eff587e83
+
+
+
+

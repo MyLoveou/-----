@@ -1,0 +1,5 @@
+C:\ThemePack\themepack\tests\ThemePack.S0.Tests\bin\Debug\net10.0-windows\ThemePack.S0.Tests.dll (.NETCoreApp,Version=v10.0)鐨勬祴璇曡繍琛?
+鎬诲叡 1 涓祴璇曟枃浠朵笌鎸囧畾妯″紡鐩稿尮閰嶃€?
+缁撴灉鏂囦欢: C:\ThemePack\evidence\vm-03\test-results\s0-tests.trx
+
+宸查€氳繃! - 澶辫触:     0锛岄€氳繃:    26锛屽凡璺宠繃:     0锛屾€昏:    26锛屾寔缁椂闂? 10 s - ThemePack.S0.Tests.dll (net10.0)

@@ -1,0 +1,15 @@
+# Keep text files stable across Windows/Linux checkouts; binaries are explicit.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.dll binary
+*.exe binary
+*.lib binary
+*.pdb binary
+*.zip binary
+*.7z binary
+*.iso binary
+*.pdf binary

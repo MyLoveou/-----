@@ -1,0 +1,29 @@
+{
+  "txFormatVersion": 1,
+  "txId": "tx-01MASVWX8H17X7PHCM9DFTY6P1",
+  "kind": "apply",
+  "sessionId": "1",
+  "capturedAt": "2026-12-26T19:05:33.227Z",
+  "externalSnapshots": [
+    {
+      "surface": "wallpaper",
+      "providerId": "fake.wallpaper",
+      "kind": "fake-external",
+      "snapshotRef": "state/snapshots/tx-01MASVWX8H17X7PHCM9DFTY6P1/pre/wallpaper.json",
+      "digest": "sha256:538d7a269a91ce5d71d14df42747ef1dc320e80f8fd7bcfe66ba0825ec5ab7fe",
+      "capturedAt": "2026-12-26T19:05:33.225Z"
+    },
+    {
+      "surface": "widgets",
+      "providerId": "fake.widgets",
+      "kind": "fake-external",
+      "snapshotRef": "state/snapshots/tx-01MASVWX8H17X7PHCM9DFTY6P1/pre/widgets.json",
+      "digest": "sha256:d9b7151e07c9575ea597be25f88a9f92d0d8673d17b954b5115200abb326bb00",
+      "capturedAt": "2026-12-26T19:05:33.227Z"
+    }
+  ],
+  "configDigests": {},
+  "allowPartial": false,
+  "allowOverwriteExternal": false,
+  "targetThemeId": "dev.themepack.s0.aurora"
+}

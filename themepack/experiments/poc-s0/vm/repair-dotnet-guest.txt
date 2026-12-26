@@ -1,0 +1,8 @@
+﻿dotnet-install: Extracting the archive.
+dotnet-install: Binaries of dotnet can be found in C:\ThemePack\themepack\.tools\dotnet\
+dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+dotnet-install: Installed version is 10.0.405
+dotnet-install: Installation finished
+10.0.405 [C:\ThemePack\themepack\.tools\dotnet\sdk]
+

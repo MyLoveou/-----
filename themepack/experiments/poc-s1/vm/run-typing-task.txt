@@ -1,0 +1,19 @@
+﻿成功: 成功创建计划任务 "TP-S1-Typing"。
+成功: 尝试运行 "TP-S1-Typing"。
+--- typing log
+2026-12-27T04:20:47.0926872+08:00 user=THEMEPACKLAB\labadmin session=1
+2026-12-27T04:20:47.2373708+08:00 languages=zh-Hans-CN:0804:{81D4E9C9-1D3B-41BC-9E6C-4B40BF79E35E}{FA550B04-5AD7-411F-A5AC-CA038EC515D7},0804:{A3F4CDED-B1E9-41EE-9CA6-7B4D0DE6CB0A}{3D02CAB6-2B8E-4781-BA20-1C9267529467}
+2026-12-27T04:20:47.3734710+08:00 notepad pid=11068
+2026-12-27T04:21:02.5559791+08:00 notepad hwnd=0
+2026-12-27T04:21:02.5619925+08:00 ERROR: no notepad window
+
+
+
+Name           : typing-log.txt
+Length         : 458
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 3b8e2d33-36ac-4029-85c3-4d98487a222a
+
+
+
+

@@ -1,0 +1,37 @@
+{
+  "format": "themepack-candidate-context/0.1",
+  "name": "english-ascii-mode",
+  "preedit": "theme",
+  "highlighted": 1,
+  "page": {
+    "current": 1,
+    "total": 3
+  },
+  "status": {
+    "ascii_mode": true,
+    "full_shape": false,
+    "composition": "active"
+  },
+  "candidates": [
+    {
+      "label": "1.",
+      "text": "theme",
+      "comment": "noun"
+    },
+    {
+      "label": "2.",
+      "text": "the",
+      "comment": "article"
+    },
+    {
+      "label": "3.",
+      "text": "them",
+      "comment": "pronoun"
+    },
+    {
+      "label": "4.",
+      "text": "these",
+      "comment": "determiner"
+    }
+  ]
+}

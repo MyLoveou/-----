@@ -1,0 +1,30 @@
+{
+  "baselineFormatVersion": 1,
+  "kind": "baseline",
+  "baselineId": "bl-01JAF3K8Z6Q2R7T9V1W2X3Y4Z9",
+  "userSidHash": "sha256:1a452e58a0cf3007cd9ea12b1795913e364a5a7d8fe7d017ba592479df9547b6",
+  "capturedAt": "2026-12-20T08:00:00.000Z",
+  "captureComplete": true,
+  "source": "first-takeover",
+  "externalSnapshots": [
+    {
+      "surface": "wallpaper",
+      "providerId": "wallpaper.native",
+      "kind": "wallpaper-native-snapshot",
+      "snapshotRef": "snapshots/20261220T080000Z/wallpaper-primary",
+      "digest": "sha256:0f6fa1ef53614c29509c3444635a10934987b6713fa1c4de7ece57676f6e3a17",
+      "displayId": "primary",
+      "capturedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "surface": "input",
+      "providerId": "input.weasel",
+      "kind": "weasel-managed-config",
+      "snapshotRef": "snapshots/20261220T080000Z/weasel-managed-config",
+      "digest": "sha256:c31ecbbffba6bc4553dad21990be50630bd949ae02a673e700947e23e59dbdbb",
+      "capturedAt": "2026-12-20T08:00:00.000Z"
+    }
+  ],
+  "externalDigest": "sha256:9f97051d64ed19b7d005d680f54ff77364b3c10f70bf3789cd1871e7d8e03286",
+  "gaps": []
+}

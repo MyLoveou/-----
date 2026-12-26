@@ -1,0 +1,20 @@
+{
+  "txFormatVersion": 1,
+  "txId": "tx-01MASVWVCS84G57TETR5H35W3E",
+  "kind": "apply",
+  "state": "HealthChecking",
+  "sessionId": "1",
+  "createdAt": "2026-12-26T19:05:31.289Z",
+  "updatedAt": "2026-12-26T19:05:31.696Z",
+  "target": {
+    "generation": "sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213",
+    "themeId": "dev.themepack.s0.lumen",
+    "themeVersion": "1.0.0",
+    "profileId": "default"
+  },
+  "preRef": "transactions/tx-01MASVWVCS84G57TETR5H35W3E.pre.json",
+  "restoreGaps": [],
+  "steps": [],
+  "warnings": [],
+  "recovered": false
+}

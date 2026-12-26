@@ -1,0 +1,16 @@
+﻿
+Name          Id MainWindowTitle Path                                                
+----          -- --------------- ----                                                
+WeaselServer 900                 C:\Program Files\Rime\weasel-0.18.0\WeaselServer.exe
+
+
+--- reg
+--- files
+
+Name          PSComputerName       RunspaceId                          
+----          --------------       ----------                          
+weasel-0.18.0 ThemePack-Win11-26H2 4fba5c36-f8f3-4ec2-9884-9de1be19bb0a
+--- log?
+
+
+

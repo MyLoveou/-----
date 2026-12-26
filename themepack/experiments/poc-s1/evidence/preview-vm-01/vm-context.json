@@ -1,0 +1,58 @@
+{
+  "stage": "S1 first slice: read-only candidate renderer / WeaselThemePreview feasibility",
+  "vmName": "ThemePack-Win11-26H2",
+  "host": "DESKTOP-6E6TFQ9",
+  "guest": {
+    "computer": "THEMEPACKLAB",
+    "user": "labadmin",
+    "os": "Windows 11 专业版 26H2",
+    "build": "26300.9457",
+    "ramGB": 8,
+    "vcpu": 4
+  },
+  "transport": "Hyper-V PowerShell Direct (elevated host helper; DPAPI credential)",
+  "artifact": {
+    "name": "ThemePack.InputPreview.exe",
+    "buildHost": "DESKTOP-6E6TFQ9 / MSVC 14.44.35207 (VS 2022 Build Tools)",
+    "runtime": "static CRT /MT; native x64; no .NET runtime required",
+    "sha256": "99F6235295496F0773983305BF6D817CDEF2C16DCB85E257107EB76B30A5D04E",
+    "builtOnHost": true
+  },
+  "run": {
+    "evidence": "experiments/poc-s1/evidence/preview-vm-01",
+    "at": "2026-12-27T03:13:29.0705889+08:00",
+    "status": "PASS",
+    "renders": 12,
+    "checks": 12,
+    "themes": [
+      "theme-aurora-dark.json",
+      "theme-lumen-light.json"
+    ],
+    "contexts": [
+      "context-english.json",
+      "context-pinyin-zh.json"
+    ],
+    "dpis": [
+      96,
+      144,
+      192
+    ]
+  },
+  "after": {
+    "restoredCheckpoint": "clean",
+    "restoredAt": "2026-12-27T03:13:54+08:00",
+    "verified": {
+      "dotnetInstalled": false,
+      "freeDiscGB": 102.06,
+      "ip": "172.31.174.196",
+      "checkpointCount": 1
+    }
+  },
+  "notG1": true,
+  "limitations": [
+    "Read-only headless candidate PNG renderer only; no WeaselTSF/CandidateList/IPC/WeaselServer/librime build or registration; no in-host window, click selection, commit, focus/DPI host matrix; no D17/G1 conclusion.",
+    "Built on host MSVC Build Tools and executed in VM; full Weasel C++ build must be done in a build VM/toolchain per S1 plan.",
+    "Approximate layered shadow; not full Weasel 22-color/icon/theme semantics; no themec output yet.",
+    "No host/user config writes; VM restored clean after run."
+  ]
+}
