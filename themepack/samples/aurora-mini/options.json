@@ -1,0 +1,6 @@
+[
+  {"id": "wallpaper.fit", "title": "Wallpaper fit", "type": "enum", "default": "cover", "constraints": {"values": ["cover", "contain"]}, "target": {"surface": "wallpaper"}, "applyMode": "in-place"},
+  {"id": "widgets.clock-01.show-seconds", "title": "Show seconds", "type": "boolean", "default": false, "target": {"surface": "widgets", "component": "clock-01"}, "applyMode": "in-place"},
+  {"id": "widgets.clock-01.geometry", "title": "Clock geometry", "type": "geometry", "default": {"displayId": "primary", "anchor": "top-right", "offset": {"x": -48, "y": 48, "unit": "px"}, "size": {"width": 240, "height": 120, "unit": "px"}, "opacity": 0.95}, "target": {"surface": "widgets", "component": "clock-01"}, "applyMode": "in-place", "layoutEdit": true},
+  {"id": "input.candidate.font-size", "title": "Candidate font size", "type": "number", "default": 16, "constraints": {"min": 12, "max": 28, "step": 1}, "target": {"surface": "input"}, "applyMode": "rebuild"}
+]

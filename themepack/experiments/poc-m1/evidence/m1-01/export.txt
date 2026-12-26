@@ -1,0 +1,3 @@
+warning W_CMP_CAPABILITY_FALLBACK [surfaces/wallpaper/spec.json]: preferred capability 'wallpaper.video' unavailable on target; using available route (first route 'static')
+warning W_CMP_CAPABILITY_FALLBACK [theme.json#/capabilities/prefer]: preferred global capability 'wallpaper.video' unavailable
+export: OK generation=sha256:27f3ecd50781dd5ccce14f311ba639cc17f45620d350b0cf9bc551320a9e780a zip=D:\Project\灵感项目\桌面主题包\themepack\experiments\poc-m1\evidence\m1-01\aurora-mini.themepack zipSha256=c77174d608d0a3ba915e26004a681b9cc3ed689c166bae9048c0156ff50f5c78

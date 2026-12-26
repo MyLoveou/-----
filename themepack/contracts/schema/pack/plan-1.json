@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/pack/plan-1.json",
+  "title": "ThemePack plan.json (pack format 1, draft)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "planVersion",
+    "themeId",
+    "generation",
+    "presets",
+    "defaultPreset",
+    "target",
+    "surfaces",
+    "optionBindings",
+    "extensions",
+    "warnings"
+  ],
+  "properties": {
+    "planVersion": {
+      "const": "1"
+    },
+    "themeId": {
+      "type": "string"
+    },
+    "generation": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "defaultPreset": {
+      "type": "string"
+    },
+    "target": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "array"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "surface",
+          "required",
+          "components",
+          "requirements",
+          "routes",
+          "policy"
+        ],
+        "properties": {
+          "surface": {
+            "enum": [
+              "wallpaper",
+              "widgets",
+              "pet",
+              "input"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "components": {
+            "type": "array"
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "capability",
+                "range",
+                "need"
+              ]
+            }
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "routeId",
+                "priority",
+                "requires",
+                "provider",
+                "artifacts",
+                "policy"
+              ],
+              "properties": {
+                "routeId": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "integer"
+                },
+                "requires": {
+                  "type": "array"
+                },
+                "provider": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "version"
+                  ]
+                },
+                "artifacts": {
+                  "type": "object"
+                },
+                "policy": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "policy": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "optionBindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "optionId",
+          "applyMode",
+          "targets"
+        ],
+        "properties": {
+          "optionId": {
+            "type": "string"
+          },
+          "applyMode": {
+            "enum": [
+              "in-place",
+              "rebuild"
+            ]
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "routeId",
+                "presetId",
+                "artifactPath",
+                "pointer"
+              ],
+              "properties": {
+                "routeId": {
+                  "type": "string"
+                },
+                "presetId": {
+                  "type": "string"
+                },
+                "artifactPath": {
+                  "type": "string"
+                },
+                "pointer": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

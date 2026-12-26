@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/source/tokens-0.1.json",
+  "title": "ThemePack tokens file (v0.1)",
+  "type": "object",
+  "additionalProperties": {
+    "$ref": "#/$defs/leaf"
+  },
+  "$defs": {
+    "leaf": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "$ref"
+          ],
+          "properties": {
+            "$ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "$type",
+            "$value"
+          ],
+          "properties": {
+            "$type": {
+              "enum": [
+                "color",
+                "font",
+                "number",
+                "duration",
+                "string"
+              ]
+            },
+            "$value": {}
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "surface": "input",
+  "required": false,
+  "requirements": [
+    {"capability": "input.candidate.color", "range": "^1.0", "need": "required"},
+    {"capability": "input.candidate.font", "range": "^1.0", "need": "required"},
+    {"capability": "input.candidate.layout", "range": "^1.0", "need": "required"}
+  ],
+  "candidate": {"layout": "horizontal", "cornerRadius": 12}
+}

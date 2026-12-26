@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/state/profile-1.json",
+  "title": "Profile v1 (draft; from 02 §5.1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profileFormatVersion",
+    "profileId",
+    "themeId",
+    "revision",
+    "presetId",
+    "overrides",
+    "disabledSurfaces"
+  ],
+  "properties": {
+    "profileFormatVersion": {
+      "const": 1
+    },
+    "profileId": {
+      "const": "default"
+    },
+    "themeId": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "presetId": {
+      "type": "string"
+    },
+    "overrides": {
+      "type": "object"
+    },
+    "disabledSurfaces": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "wallpaper",
+          "widgets",
+          "pet",
+          "input"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  }
+}

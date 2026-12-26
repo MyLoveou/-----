@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/pack/manifest-1.json",
+  "title": "ThemePack manifest.json (pack format 1, draft)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifestVersion",
+    "themeId",
+    "themeVersion",
+    "sourceSchemaVersion",
+    "metadata",
+    "compat",
+    "target",
+    "capabilities",
+    "presets",
+    "defaultPreset",
+    "previews",
+    "generation",
+    "build"
+  ],
+  "properties": {
+    "manifestVersion": {
+      "const": "1"
+    },
+    "themeId": {
+      "type": "string"
+    },
+    "themeVersion": {
+      "type": "string"
+    },
+    "sourceSchemaVersion": {
+      "const": "0.1"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "compat": {
+      "type": "object"
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "os",
+        "arch",
+        "minBuild",
+        "catalog"
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "required": [
+        "required",
+        "preferred"
+      ]
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "defaultPreset": {
+      "type": "string"
+    },
+    "previews": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "generation": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "build": {
+      "type": "object",
+      "required": [
+        "compilerVersion",
+        "catalogDigest",
+        "adapterVersions"
+      ]
+    }
+  }
+}

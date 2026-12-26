@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/pack/sourcemap-1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sourcemapVersion",
+    "artifacts"
+  ],
+  "properties": {
+    "sourcemapVersion": {
+      "const": "1"
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

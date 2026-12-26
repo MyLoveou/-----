@@ -1,0 +1,7 @@
+{
+  "componentId": "clock-01",
+  "surface": "widgets",
+  "kind": "clock",
+  "props": {"showSeconds": false},
+  "update": {"trigger": "time-tick", "maxHz": 1}
+}

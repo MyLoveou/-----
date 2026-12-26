@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/source/surface-spec-0.1.json",
+  "title": "ThemePack surface spec (v0.1)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "surface",
+    "requirements"
+  ],
+  "properties": {
+    "surface": {
+      "enum": [
+        "wallpaper",
+        "widgets",
+        "pet",
+        "input"
+      ]
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability",
+          "need"
+        ],
+        "properties": {
+          "capability": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string"
+          },
+          "need": {
+            "enum": [
+              "required",
+              "preferred",
+              "optional"
+            ]
+          }
+        }
+      }
+    },
+    "content": {
+      "type": "object"
+    },
+    "candidate": {
+      "type": "object"
+    },
+    "fallbacks": {
+      "type": "array"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "profileFormatVersion": 1,
+  "profileId": "default",
+  "themeId": "dev.themepack.aurora-mini",
+  "revision": 1,
+  "presetId": "dark",
+  "overrides": {
+    "wallpaper.fit": "cover",
+    "widgets.clock-01.show-seconds": false,
+    "widgets.clock-01.geometry": {
+      "displayId": "primary",
+      "anchor": "top-right",
+      "offset": {
+        "x": -48,
+        "y": 48,
+        "unit": "px"
+      },
+      "size": {
+        "width": 240,
+        "height": 120,
+        "unit": "px"
+      },
+      "opacity": 0.95
+    }
+  },
+  "disabledSurfaces": [],
+  "updatedAt": "2026-12-27T00:00:00.000Z"
+}

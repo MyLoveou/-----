@@ -1,0 +1,3 @@
+warning W_CMP_CAPABILITY_FALLBACK [surfaces/wallpaper/spec.json]: preferred capability 'wallpaper.video' unavailable on target; using available route (first route 'static')
+warning W_CMP_CAPABILITY_FALLBACK [theme.json#/capabilities/prefer]: preferred global capability 'wallpaper.video' unavailable
+validate: OK themeId=dev.themepack.aurora-mini

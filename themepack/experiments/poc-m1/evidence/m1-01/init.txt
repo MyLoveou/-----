@@ -1,0 +1,2 @@
+initialized source: D:\Project\灵感项目\桌面主题包\themepack\experiments\poc-m1\evidence\m1-01\source
+next: themec validate <dir> ; themec compile <dir> --out <pack-dir> ; themec export <dir> --out <file.themepack>

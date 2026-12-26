@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/source/component-0.1.json",
+  "title": "ThemePack component file (v0.1)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "componentId",
+    "surface",
+    "kind",
+    "props"
+  ],
+  "properties": {
+    "componentId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,31}$"
+    },
+    "surface": {
+      "enum": [
+        "widgets",
+        "pet"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "clock",
+        "date",
+        "system.cpu",
+        "system.memory",
+        "text.static"
+      ]
+    },
+    "props": {
+      "type": "object"
+    },
+    "update": {
+      "type": "object"
+    }
+  }
+}

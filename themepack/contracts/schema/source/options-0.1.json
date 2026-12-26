@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/source/options-0.1.json",
+  "title": "ThemePack options.json (v0.1)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "type",
+      "default",
+      "target"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*){1,3}$",
+        "maxLength": 64
+      },
+      "title": {
+        "type": "string"
+      },
+      "type": {
+        "enum": [
+          "boolean",
+          "enum",
+          "number",
+          "integer",
+          "string",
+          "color",
+          "assetRef",
+          "geometry"
+        ]
+      },
+      "default": {},
+      "constraints": {
+        "type": "object"
+      },
+      "target": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "surface"
+        ],
+        "properties": {
+          "surface": {
+            "enum": [
+              "wallpaper",
+              "widgets",
+              "pet",
+              "input"
+            ]
+          },
+          "component": {
+            "type": "string"
+          },
+          "selector": {
+            "type": "string"
+          }
+        }
+      },
+      "applyMode": {
+        "enum": [
+          "in-place",
+          "rebuild"
+        ]
+      },
+      "layoutEdit": {
+        "type": "boolean"
+      }
+    }
+  }
+}

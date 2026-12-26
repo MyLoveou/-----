@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/pack/assets-index-1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assetsVersion",
+    "assets"
+  ],
+  "properties": {
+    "assetsVersion": {
+      "const": "1"
+    },
+    "assets": {
+      "type": "object",
+      "patternProperties": {
+        "^sha256:[0-9a-f]{64}$": {
+          "type": "object",
+          "required": [
+            "mediaType",
+            "size",
+            "sha256"
+          ],
+          "properties": {
+            "mediaType": {
+              "type": "string"
+            },
+            "size": {
+              "type": "integer"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "width": {
+              "type": "integer"
+            },
+            "height": {
+              "type": "integer"
+            },
+            "license": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

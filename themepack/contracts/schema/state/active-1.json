@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/state/active-1.json",
+  "title": "ActiveState v1 core (draft; from 02 §5.2)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "stateFormatVersion",
+    "kind",
+    "sessionId",
+    "stateEpoch",
+    "themeId",
+    "generation",
+    "profileId",
+    "profileRevision",
+    "enabled",
+    "disabledSurfaces",
+    "bindings",
+    "degradations",
+    "transactionId"
+  ],
+  "properties": {
+    "stateFormatVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "active"
+    },
+    "sessionId": {
+      "type": "string"
+    },
+    "stateEpoch": {
+      "type": "integer"
+    },
+    "themeId": {
+      "type": "string"
+    },
+    "generation": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "profileId": {
+      "type": "string"
+    },
+    "profileRevision": {
+      "type": "integer"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "safeMode": {
+      "type": "boolean"
+    },
+    "disabledSurfaces": {
+      "type": "array"
+    },
+    "bindings": {
+      "type": "array"
+    },
+    "degradations": {
+      "type": "array"
+    },
+    "transactionId": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "surface": "widgets",
+  "required": true,
+  "components": ["clock-01"],
+  "requirements": [
+    {"capability": "widgets.clock", "range": "^1.0", "need": "required"},
+    {"capability": "widgets.date", "range": "^1.0", "need": "optional"}
+  ],
+  "settings": {}
+}

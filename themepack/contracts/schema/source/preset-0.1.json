@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/source/preset-0.1.json",
+  "title": "ThemePack preset file (v0.1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,31}$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/leaf"
+      }
+    },
+    "options": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "leaf": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "$ref"
+          ],
+          "properties": {
+            "$ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "$type",
+            "$value"
+          ],
+          "properties": {
+            "$type": {
+              "enum": [
+                "color",
+                "font",
+                "number",
+                "duration",
+                "string"
+              ]
+            },
+            "$value": {}
+          }
+        }
+      ]
+    }
+  }
+}

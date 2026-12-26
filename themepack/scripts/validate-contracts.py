@@ -1,0 +1,46 @@
+﻿#!/usr/bin/env python3
+"""Validate committed contract fixtures against JSON Schemas (draft 2020-12)."""
+import json, sys
+from pathlib import Path
+try:
+    import jsonschema
+except Exception as e:
+    print('jsonschema unavailable:', e); sys.exit(2)
+ROOT = Path(__file__).resolve().parent.parent
+CON = ROOT / 'contracts'
+S = CON / 'schema'
+def load(p): return json.loads(Path(p).read_text(encoding='utf-8'))
+def check(instance, schema_rel, label):
+    schema = load(S / schema_rel)
+    v = jsonschema.Draft202012Validator(schema)
+    errs = sorted(v.iter_errors(instance), key=lambda e: list(e.path))
+    if errs:
+        for e in errs[:8]:
+            print(f'FAIL {label}: {list(e.path)}: {e.message}'); return False
+        return False
+    print(f'OK   {label}')
+    return True
+src = ROOT / 'samples' / 'aurora-mini'
+ok = True
+ok &= check(load(src/'theme.json'), 'source/theme-0.1.json', 'source/theme.json')
+for rel in ['tokens/base.json','tokens/modes/dark.json','tokens/modes/light.json']:
+    ok &= check(load(src/rel), 'source/tokens-0.1.json', 'source/'+rel)
+ok &= check(load(src/'options.json'), 'source/options-0.1.json', 'source/options.json')
+ok &= check(load(src/'assets.json'), 'source/assets-0.1.json', 'source/assets.json')
+for p in sorted((src/'presets').glob('*.json')):
+    ok &= check(load(p), 'source/preset-0.1.json', 'source/presets/'+p.name)
+for p in sorted((src/'surfaces').glob('*/spec.json')):
+    ok &= check(load(p), 'source/surface-spec-0.1.json', 'source/surfaces/'+p.parent.name+'/spec.json')
+for p in sorted((src/'components').glob('*.json')):
+    ok &= check(load(p), 'source/component-0.1.json', 'source/components/'+p.name)
+pack = CON / 'fixtures' / 'golden-pack-aurora-mini'
+ok &= check(load(pack/'manifest.json'), 'pack/manifest-1.json', 'pack/manifest.json')
+ok &= check(load(pack/'plan.json'), 'pack/plan-1.json', 'pack/plan.json')
+ok &= check(load(pack/'sourcemap.json'), 'pack/sourcemap-1.json', 'pack/sourcemap.json')
+ok &= check(load(pack/'assets/index.json'), 'pack/assets-index-1.json', 'pack/assets/index.json')
+ok &= check(load(pack/'integrity.json'), 'pack/integrity-1.json', 'pack/integrity.json')
+ok &= check(load(CON/'fixtures/catalog-win-x64-26300.json'), 'capabilities/catalog-1.json', 'fixtures/catalog')
+ok &= check(load(CON/'fixtures/profile.example.json'), 'state/profile-1.json', 'fixtures/profile.example.json')
+ok &= check(load(CON/'fixtures/active.example.json'), 'state/active-1.json', 'fixtures/active.example.json')
+print('CONTRACTS_OK' if ok else 'CONTRACTS_FAILED')
+sys.exit(0 if ok else 1)

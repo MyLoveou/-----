@@ -1,0 +1,30 @@
+M1 themec v0 evidence - 2026-12-27T06:46:39.6090300+08:00
+host=DESKTOP-6E6TFQ9 (host sandbox; no VM/native-system writes; artifacts/evidence only)
+PASS themec build 
+themec version: themec 0.1.0 (source schema 0.1, pack manifest 1, plan 1)
+PASS version 
+PASS init exit 0 
+PASS init output equals samples/aurora-mini (bytes) files=14
+PASS validate exit 0 + ok 
+PASS sample validate exit 0 
+PASS compile exit 0 compile: OK generation=sha256:27f3ecd50781dd5ccce14f311ba639cc17f45620d350b0cf9bc551320a9e780a files=13 out=D:\Project\灵感项目\桌面主题包\themepack\experiments\poc-m1\evidence\m1-01\pack
+PASS IR emitted 
+generation=sha256:27f3ecd50781dd5ccce14f311ba639cc17f45620d350b0cf9bc551320a9e780a
+PASS compile-b exit 0 
+PASS compile twice -> byte-identical pack files=13
+PASS compiled pack equals golden-pack fixture files=13
+PASS verify pack dir exit 0 
+PASS verify pack json ok+generation 
+PASS export exit 0 
+PASS export-b exit 0 
+PASS export twice -> identical zip sha256 zipSha256=C77174D608D0A3BA915E26004A681B9CC3ED689C166BAE9048C0156FF50F5C78
+PASS verify .themepack zip exit 0 
+PASS negative token ref -> E_CMP_TOKEN_UNRESOLVED exit 1 
+PASS negative token cycle -> E_CMP_TOKEN_CYCLE exit 1 
+PASS negative unknown capability -> E_CMP_CAPABILITY_UNKNOWN exit 1 
+PASS negative unavailable capability -> E_CMP_CAPABILITY_UNAVAILABLE exit 1 
+PASS tampered artifact -> E_PACK_INTEGRITY_FAILED exit 1 
+PASS extra exe in pack -> E_PACK_FORBIDDEN_FILE exit 1 
+PASS manifest generation mismatch -> E_PACK_GENERATION_MISMATCH exit 1 
+PASS JSON Schema contract validation 
+SUMMARY pass=25 fail=0 generation=sha256:27f3ecd50781dd5ccce14f311ba639cc17f45620d350b0cf9bc551320a9e780a zipSha256=C77174D608D0A3BA915E26004A681B9CC3ED689C166BAE9048C0156FF50F5C78

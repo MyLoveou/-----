@@ -1,0 +1,10 @@
+﻿{
+  "surface": "wallpaper",
+  "required": true,
+  "content": {"kind": "image", "asset": "bg-aurora", "fit": "cover"},
+  "requirements": [
+    {"capability": "wallpaper.gif", "range": "^1.0", "need": "required"},
+    {"capability": "wallpaper.video", "range": "^1.0", "need": "preferred"}
+  ],
+  "fallbacks": []
+}

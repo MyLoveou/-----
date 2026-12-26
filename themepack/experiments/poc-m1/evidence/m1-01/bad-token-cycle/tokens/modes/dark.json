@@ -1,0 +1,4 @@
+{
+  "color.surface.bg": {"$type": "color", "$value": "#0B1020"},
+  "color.accent": {"$type": "color", "$value": "#6EA8FF"}
+}

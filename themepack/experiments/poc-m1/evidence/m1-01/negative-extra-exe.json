@@ -1,0 +1,1 @@
+{"command":"verify","diagnostics":[{"code":"E_PACK_FORBIDDEN_FILE","message":"forbidden file type in pack: evil.exe","severity":"error","sourceRef":null},{"code":"E_PACK_FORBIDDEN_FILE","message":"PE executable content is not allowed in a pack","severity":"error","sourceRef":null}],"generation":null,"ok":false,"themeId":null}

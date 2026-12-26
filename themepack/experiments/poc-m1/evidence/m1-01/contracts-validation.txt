@@ -1,0 +1,21 @@
+OK   source/theme.json
+OK   source/tokens/base.json
+OK   source/tokens/modes/dark.json
+OK   source/tokens/modes/light.json
+OK   source/options.json
+OK   source/assets.json
+OK   source/presets/dark.json
+OK   source/presets/light.json
+OK   source/surfaces/input/spec.json
+OK   source/surfaces/wallpaper/spec.json
+OK   source/surfaces/widgets/spec.json
+OK   source/components/clock-01.json
+OK   pack/manifest.json
+OK   pack/plan.json
+OK   pack/sourcemap.json
+OK   pack/assets/index.json
+OK   pack/integrity.json
+OK   fixtures/catalog
+OK   fixtures/profile.example.json
+OK   fixtures/active.example.json
+CONTRACTS_OK

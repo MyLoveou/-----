@@ -1,0 +1,1 @@
+{"command":"verify","diagnostics":[{"code":"E_PACK_GENERATION_MISMATCH","message":"manifest.generation differs from integrity","severity":"error","sourceRef":null}],"generation":null,"ok":false,"themeId":null}

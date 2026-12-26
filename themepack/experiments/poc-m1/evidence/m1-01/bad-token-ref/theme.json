@@ -1,0 +1,28 @@
+{
+  "$schema": "https://themepack.invalid/schema/source/theme-0.1.json",
+  "schemaVersion": "0.1",
+  "id": "dev.themepack.aurora-mini",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "Aurora Mini",
+    "description": "Minimal M1 sample theme: static wallpaper + clock widget + optional input style.",
+    "author": {"name": "ThemePack"},
+    "license": "CC-BY-4.0",
+    "tags": ["sample", "m1", "dark"]
+  },
+  "compat": {"minSupervisor": ">=0.1.0 <1.0.0", "platforms": [{"os": "windows", "arch": "x64", "minBuild": 26300}]},
+  "tokens": {"entry": "tokens/base.json", "modes": {"dark": "tokens/modes/dark.json", "light": "tokens/modes/light.json"}, "defaultMode": "dark"},
+  "surfaces": [
+    {"surface": "wallpaper", "spec": "surfaces/wallpaper/spec.json", "required": true},
+    {"surface": "widgets", "spec": "surfaces/widgets/spec.json", "required": true},
+    {"surface": "input", "spec": "surfaces/input/spec.json", "required": false}
+  ],
+  "components": ["clock-01"],
+  "options": "options.json",
+  "presets": ["dark", "light"],
+  "defaultPreset": "dark",
+  "assets": "assets.json",
+  "capabilities": {"require": [{"capability": "wallpaper.image", "range": "^1.0"}, {"capability": "widgets.clock", "range": "^1.0"}], "prefer": [{"capability": "wallpaper.video", "range": "^1.0"}]},
+  "extensions": {},
+  "previews": {"cover": "previews/cover.png"}
+}

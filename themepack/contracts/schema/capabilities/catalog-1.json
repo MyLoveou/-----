@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/capabilities/catalog-1.json",
+  "title": "ThemePack capability catalog (win-x64-26300, draft)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "compilerVersion",
+    "catalog",
+    "providers",
+    "capabilities",
+    "surfaces",
+    "routes"
+  ],
+  "properties": {
+    "compilerVersion": {
+      "type": "string"
+    },
+    "catalog": {
+      "type": "string"
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "wallpaper.native",
+          "widgets.native",
+          "pet.native",
+          "input.weasel"
+        ]
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "wallpaper",
+          "widgets",
+          "pet",
+          "input"
+        ]
+      }
+    },
+    "routes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

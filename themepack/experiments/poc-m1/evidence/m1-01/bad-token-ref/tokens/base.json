@@ -1,0 +1,12 @@
+﻿{
+  "color.surface.bg": {"$type": "color", "$value": "#0B1020"},
+  "color.surface.fg": {"$type": "color", "$value": "#E8EEF9"},
+  "color.accent": {"$type": "color", "$value": "#6EA8FF"},
+  "color.candidate.bg": {"$type": "color", "$value": "#1B2332"},
+  "color.candidate.highlight": {"$type": "color", "$value": "#6EA8FF"},
+  "color.candidate.text": {"$ref": "color.missing.fg"},
+  "typography.font.family": {"$type": "font", "$value": "Microsoft YaHei UI"},
+  "typography.candidate.size": {"$type": "number", "$value": 16},
+  "radius.card": {"$type": "number", "$value": 12},
+  "space.gap": {"$type": "number", "$value": 8}
+}

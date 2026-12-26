@@ -1,0 +1,8 @@
+{
+  "color.surface.bg": {"$type": "color", "$value": "#F4F7FF"},
+  "color.surface.fg": {"$type": "color", "$value": "#1B2332"},
+  "color.accent": {"$type": "color", "$value": "#2F6FED"},
+  "color.candidate.bg": {"$type": "color", "$value": "#FFFFFF"},
+  "color.candidate.highlight": {"$type": "color", "$value": "#2F6FED"},
+  "color.candidate.text": {"$type": "color", "$value": "#1B2332"}
+}

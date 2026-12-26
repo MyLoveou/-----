@@ -1,0 +1,34 @@
+{
+  "stateFormatVersion": 1,
+  "kind": "active",
+  "sessionId": "1",
+  "userSidHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "stateEpoch": 1,
+  "updatedAt": "2026-12-27T00:00:00.000Z",
+  "themeId": "dev.themepack.aurora-mini",
+  "themeVersion": "1.0.0",
+  "generation": "sha256:27f3ecd50781dd5ccce14f311ba639cc17f45620d350b0cf9bc551320a9e780a",
+  "profileId": "default",
+  "profileRevision": 1,
+  "presetId": "dark",
+  "resolvedProfileDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "enabled": true,
+  "safeMode": false,
+  "disabledSurfaces": [],
+  "bindings": [
+    {
+      "surface": "wallpaper",
+      "routeId": "static",
+      "providerId": "wallpaper.native",
+      "providerVersion": "0.1.0",
+      "capabilityVersions": {
+        "wallpaper.image": "1.0.0"
+      },
+      "configDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  ],
+  "degradations": [],
+  "transactionId": "tx-01J00000000000000000000000",
+  "appliedAt": "2026-12-27T00:00:00.000Z",
+  "lastHealthyAt": "2026-12-27T00:00:05.000Z"
+}
