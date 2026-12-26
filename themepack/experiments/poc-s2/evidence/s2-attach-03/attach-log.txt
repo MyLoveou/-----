@@ -1,0 +1,28 @@
+﻿2026-12-27T05:48:40.3550803+08:00 started mpv pid=3232
+2026-12-27T05:48:44.3720748+08:00 === mpv windows before ===
+2026-12-27T05:48:44.3720748+08:00 hwnd=0x202C8 class=mpv title='ThemePackS2Mpv' pid=3232 vis=True style=0x14CF0000 ex=0x00000100 rect=(40,40)-(680,400) parent=0x0
+2026-12-27T05:48:44.3785614+08:00 chosen mpv hwnd=0x202C8
+2026-12-27T05:48:44.6677871+08:00 shot 01-top-level-mpv.png
+2026-12-27T05:48:44.6727867+08:00 progman=0x10100 defview=0x10104
+2026-12-27T05:48:44.6863216+08:00 styles before attach: style=0x14CF0000 ex=0x00000100 -> style=0x54CF0000 ex=0x00080100
+2026-12-27T05:48:44.6918273+08:00 SetParent -> oldParent=0x1000C
+2026-12-27T05:48:44.7038266+08:00 SetWindowPos after=defView ok=True flags=NOACTIVATE|FRAMECHANGED|SHOWWINDOW
+2026-12-27T05:48:47.2080031+08:00 mpv window after attach: hwnd=0x202C8 class=mpv title='ThemePackS2Mpv' pid=3232 vis=True style=0x54CF0000 ex=0x00080100 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:48:47.2140031+08:00 foreground after attach: class=Windows.UI.Core.CoreWindow title='新通知'
+2026-12-27T05:48:47.2140031+08:00 === Progman tree after attach ===
+2026-12-27T05:48:47.2170125+08:00 Progman: hwnd=0x10100 class=Progman title='Program Manager' pid=3420 vis=True style=0x96000000 ex=0x00200080 rect=(0,0)-(1920,1080) parent=0x0
+2026-12-27T05:48:47.2170125+08:00   child: hwnd=0x10104 class=SHELLDLL_DefView title='' pid=3420 vis=True style=0x56010000 ex=0x00080000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:48:47.2170125+08:00   child: hwnd=0x10106 class=SysListView32 title='FolderView' pid=3420 vis=True style=0x56003A40 ex=0x00000000 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:48:47.2170125+08:00   child: hwnd=0x1010A class=SysHeader32 title='' pid=3420 vis=False style=0x400108C2 ex=0x00000000 rect=(0,0)-(0,0) parent=0x10106
+2026-12-27T05:48:47.2170125+08:00   child: hwnd=0x202C8 class=mpv title='ThemePackS2Mpv' pid=3232 vis=True style=0x54CF0000 ex=0x00080100 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:48:47.2170125+08:00 
+2026-12-27T05:48:47.5515266+08:00 shot 02-raised-attached.png
+2026-12-27T05:48:49.8765443+08:00 shot 03-raised-attached-later.png
+2026-12-27T05:48:49.8785487+08:00 mpv still alive pid=3232
+2026-12-27T05:48:50.6027059+08:00 === Progman tree after mpv stop ===
+2026-12-27T05:48:50.6027059+08:00 Progman: hwnd=0x10100 class=Progman title='Program Manager' pid=3420 vis=True style=0x96000000 ex=0x00200080 rect=(0,0)-(1920,1080) parent=0x0
+2026-12-27T05:48:50.6027059+08:00   child: hwnd=0x10104 class=SHELLDLL_DefView title='' pid=3420 vis=True style=0x56010000 ex=0x00080000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:48:50.6027059+08:00   child: hwnd=0x10106 class=SysListView32 title='FolderView' pid=3420 vis=True style=0x56003A40 ex=0x00000000 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:48:50.6027059+08:00   child: hwnd=0x1010A class=SysHeader32 title='' pid=3420 vis=False style=0x400108C2 ex=0x00000000 rect=(0,0)-(0,0) parent=0x10106
+2026-12-27T05:48:50.6027059+08:00 
+2026-12-27T05:48:50.7388002+08:00 shot 04-after-stop.png

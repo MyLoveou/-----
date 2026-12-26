@@ -1,0 +1,63 @@
+﻿2026-12-27T05:45:51.5505219+08:00 session=1
+2026-12-27T05:45:51.5565975+08:00 === BEFORE 0x052C ===
+2026-12-27T05:45:51.5646704+08:00 == TOP (selected classes, EnumWindows z-order; z=0 topmost)
+2026-12-27T05:45:51.5646704+08:00 z=5 hwnd=0x100D8 class=Shell_TrayWnd title='' pid=3420 vis=True style=0x96000000 ex=0x00000088 rect=(0,1032)-(1920,1080) parent=0x0
+2026-12-27T05:45:51.5646704+08:00 z=25 hwnd=0x10214 class=WorkerW title='' pid=7124 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:51.5664158+08:00 z=29 hwnd=0x101C8 class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:51.5664158+08:00 z=32 hwnd=0x201A8 class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:51.5664158+08:00 z=33 hwnd=0x3019C class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:51.5664158+08:00 z=34 hwnd=0x1019E class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:51.5664158+08:00 z=44 hwnd=0x10118 class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:51.5664158+08:00 z=45 hwnd=0x10110 class=WorkerW title='' pid=3420 vis=False style=0x84000000 ex=0x08000080 rect=(0,0)-(0,0) parent=0x0
+2026-12-27T05:45:51.5664158+08:00 z=46 hwnd=0x1010E class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:51.5664158+08:00 z=47 hwnd=0x100FA class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:51.5664158+08:00 z=48 hwnd=0x100F8 class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:51.5664158+08:00 z=58 hwnd=0x10100 class=Progman title='Program Manager' pid=3420 vis=True style=0x96000000 ex=0x00200080 rect=(0,0)-(1920,1080) parent=0x0
+2026-12-27T05:45:51.5664158+08:00 == Progman children (hwnd=0x10100)
+2026-12-27T05:45:51.5664158+08:00 z=0 hwnd=0x10104 class=SHELLDLL_DefView title='' pid=3420 vis=True style=0x56010000 ex=0x00080000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:45:51.5664158+08:00 z=1 hwnd=0x10106 class=SysListView32 title='FolderView' pid=3420 vis=True style=0x56003A40 ex=0x00000000 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:45:51.5664158+08:00 z=2 hwnd=0x1010A class=SysHeader32 title='' pid=3420 vis=False style=0x400108C2 ex=0x00000000 rect=(0,0)-(0,0) parent=0x10106
+2026-12-27T05:45:51.5664158+08:00 == WorkerW children #0 hwnd=0x10214
+2026-12-27T05:45:51.5664158+08:00 == WorkerW children #1 hwnd=0x101C8
+2026-12-27T05:45:51.5664158+08:00 == WorkerW children #2 hwnd=0x201A8
+2026-12-27T05:45:51.5664158+08:00 == WorkerW children #3 hwnd=0x3019C
+2026-12-27T05:45:51.5664158+08:00 == WorkerW children #4 hwnd=0x1019E
+2026-12-27T05:45:51.5664158+08:00 == WorkerW children #5 hwnd=0x10118
+2026-12-27T05:45:51.5664158+08:00 == WorkerW children #6 hwnd=0x10110
+2026-12-27T05:45:51.5664158+08:00 == WorkerW children #7 hwnd=0x1010E
+2026-12-27T05:45:51.5664158+08:00 == WorkerW children #8 hwnd=0x100FA
+2026-12-27T05:45:51.5664158+08:00 == WorkerW children #9 hwnd=0x100F8
+2026-12-27T05:45:51.5664158+08:00 
+2026-12-27T05:45:51.5822147+08:00 === sent 0x052C to Progman: ok=0 result=0 ===
+2026-12-27T05:45:52.4080420+08:00 === AFTER 0x052C ===
+2026-12-27T05:45:52.4080420+08:00 == TOP (selected classes, EnumWindows z-order; z=0 topmost)
+2026-12-27T05:45:52.4080420+08:00 z=5 hwnd=0x100D8 class=Shell_TrayWnd title='' pid=3420 vis=True style=0x96000000 ex=0x00000088 rect=(0,1032)-(1920,1080) parent=0x0
+2026-12-27T05:45:52.4080420+08:00 z=25 hwnd=0x10214 class=WorkerW title='' pid=7124 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:52.4080420+08:00 z=29 hwnd=0x101C8 class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:52.4080420+08:00 z=32 hwnd=0x201A8 class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:52.4080420+08:00 z=33 hwnd=0x3019C class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:52.4080420+08:00 z=34 hwnd=0x1019E class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:52.4080420+08:00 z=44 hwnd=0x10118 class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:52.4080420+08:00 z=45 hwnd=0x10110 class=WorkerW title='' pid=3420 vis=False style=0x84000000 ex=0x08000080 rect=(0,0)-(0,0) parent=0x0
+2026-12-27T05:45:52.4080420+08:00 z=46 hwnd=0x1010E class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:52.4080420+08:00 z=47 hwnd=0x100FA class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:52.4080420+08:00 z=48 hwnd=0x100F8 class=WorkerW title='' pid=3420 vis=False style=0x04C00000 ex=0x00000100 rect=(0,0)-(136,39) parent=0x0
+2026-12-27T05:45:52.4080420+08:00 z=58 hwnd=0x10100 class=Progman title='Program Manager' pid=3420 vis=True style=0x96000000 ex=0x00200080 rect=(0,0)-(1920,1080) parent=0x0
+2026-12-27T05:45:52.4080420+08:00 == Progman children (hwnd=0x10100)
+2026-12-27T05:45:52.4080420+08:00 z=0 hwnd=0x10104 class=SHELLDLL_DefView title='' pid=3420 vis=True style=0x56010000 ex=0x00080000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:45:52.4080420+08:00 z=1 hwnd=0x10106 class=SysListView32 title='FolderView' pid=3420 vis=True style=0x56003A40 ex=0x00000000 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:45:52.4080420+08:00 z=2 hwnd=0x1010A class=SysHeader32 title='' pid=3420 vis=False style=0x400108C2 ex=0x00000000 rect=(0,0)-(0,0) parent=0x10106
+2026-12-27T05:45:52.4080420+08:00 == WorkerW children #0 hwnd=0x10214
+2026-12-27T05:45:52.4080420+08:00 == WorkerW children #1 hwnd=0x101C8
+2026-12-27T05:45:52.4080420+08:00 == WorkerW children #2 hwnd=0x201A8
+2026-12-27T05:45:52.4080420+08:00 == WorkerW children #3 hwnd=0x3019C
+2026-12-27T05:45:52.4080420+08:00 == WorkerW children #4 hwnd=0x1019E
+2026-12-27T05:45:52.4080420+08:00 == WorkerW children #5 hwnd=0x10118
+2026-12-27T05:45:52.4080420+08:00 == WorkerW children #6 hwnd=0x10110
+2026-12-27T05:45:52.4080420+08:00 == WorkerW children #7 hwnd=0x1010E
+2026-12-27T05:45:52.4080420+08:00 == WorkerW children #8 hwnd=0x100FA
+2026-12-27T05:45:52.4080420+08:00 == WorkerW children #9 hwnd=0x100F8
+2026-12-27T05:45:52.4080420+08:00 
+2026-12-27T05:45:52.5355833+08:00 screenshot=desktop-baseline.png
+
+

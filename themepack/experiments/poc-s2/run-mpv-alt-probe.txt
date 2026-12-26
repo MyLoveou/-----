@@ -1,0 +1,19 @@
+﻿2026-12-27T05:49:51.3980223+08:00 started mpv pid=2116
+2026-12-27T05:49:55.4224102+08:00 mpv=0x302CC progman=0x10100 defview=0x10104 folder=0x10106
+2026-12-27T05:49:55.4514561+08:00 mode A plain child of Progman below DefView ok=True style=0x54CF0000
+2026-12-27T05:49:57.9606661+08:00 hwnd=0x302CC class=mpv title='ThemePackS2Mpv' pid=2116 vis=True style=0x54CF0000 ex=0x00000100 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:49:57.9626657+08:00 foreground=Windows.UI.Core.CoreWindow '新通知'
+2026-12-27T05:49:58.3446955+08:00 shot A-progman-plain.png
+2026-12-27T05:49:58.3486943+08:00 mode B plain child of DefView below FolderView ok=True
+2026-12-27T05:50:00.8489125+08:00 hwnd=0x302CC class=mpv title='ThemePackS2Mpv' pid=2116 vis=True style=0x54CF0000 ex=0x00000100 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:50:01.1434335+08:00 shot B-defview-plain.png
+2026-12-27T05:50:02.6672097+08:00 shot B-defview-plain-later.png
+2026-12-27T05:50:03.4922202+08:00 === tree after stop ===
+2026-12-27T05:50:03.4942260+08:00 Progman: hwnd=0x10100 class=Progman title='Program Manager' pid=3420 vis=True style=0x96000000 ex=0x00200080 rect=(0,0)-(1920,1080) parent=0x0
+2026-12-27T05:50:03.4942260+08:00   child: hwnd=0x10104 class=SHELLDLL_DefView title='' pid=3420 vis=True style=0x56010000 ex=0x00080000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:50:03.4942260+08:00   child: hwnd=0x10106 class=SysListView32 title='FolderView' pid=3420 vis=True style=0x56003A40 ex=0x00000000 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:50:03.4942260+08:00   child: hwnd=0x1010A class=SysHeader32 title='' pid=3420 vis=False style=0x400108C2 ex=0x00000000 rect=(0,0)-(0,0) parent=0x10106
+2026-12-27T05:50:03.4942260+08:00 
+2026-12-27T05:50:03.6190437+08:00 shot C-after-stop.png
+
+

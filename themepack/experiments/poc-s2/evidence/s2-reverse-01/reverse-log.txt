@@ -1,0 +1,23 @@
+﻿2026-12-27T05:51:00.5686435+08:00 started mpv pid=4724
+2026-12-27T05:51:04.5987744+08:00 mpv=0x402DE progman=0x10100 defview=0x10104
+2026-12-27T05:51:04.7477849+08:00 shot 01-mpv-top-level.png
+2026-12-27T05:51:04.7517867+08:00 E: SetParent(DefView -> mpv) oldParent=0x10100
+2026-12-27T05:51:04.7567852+08:00 E: SetWindowPos(DefView top) ok=True
+2026-12-27T05:51:07.2642716+08:00 DefView now: hwnd=0x10104 class=SHELLDLL_DefView title='' pid=3420 vis=True style=0x56010000 ex=0x00080000 rect=(0,0)-(1920,1080) parent=0x402DE
+2026-12-27T05:51:07.2642716+08:00 mpv now: hwnd=0x402DE class=mpv title='ThemePackS2Mpv' pid=4724 vis=True style=0x14CF0000 ex=0x00000100 rect=(0,0)-(1834,1032) parent=0x0
+2026-12-27T05:51:07.2642716+08:00 === Progman tree during E ===
+2026-12-27T05:51:07.2682615+08:00 Progman: hwnd=0x10100 class=Progman title='Program Manager' pid=3420 vis=True style=0x96000000 ex=0x00200080 rect=(0,0)-(1920,1080) parent=0x0
+2026-12-27T05:51:07.2682615+08:00 
+2026-12-27T05:51:07.2702661+08:00 foreground=Windows.UI.Core.CoreWindow '新通知'
+2026-12-27T05:51:07.3507679+08:00 shot 02-reverse-defview-under-mpv.png
+2026-12-27T05:51:09.4085329+08:00 shot 03-reverse-later.png
+2026-12-27T05:51:09.4095356+08:00 restore: SetParent(DefView -> Progman) oldParent=0x402DE
+2026-12-27T05:51:10.6397798+08:00 DefView restored: hwnd=0x10104 class=SHELLDLL_DefView title='' pid=3420 vis=True style=0x56010000 ex=0x00080000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:51:10.7213105+08:00 shot 04-restored.png
+2026-12-27T05:51:11.5477592+08:00 === tree after stop ===
+2026-12-27T05:51:11.5477592+08:00 Progman: hwnd=0x10100 class=Progman title='Program Manager' pid=3420 vis=True style=0x96000000 ex=0x00200080 rect=(0,0)-(1920,1080) parent=0x0
+2026-12-27T05:51:11.5477592+08:00   child: hwnd=0x10104 class=SHELLDLL_DefView title='' pid=3420 vis=True style=0x56010000 ex=0x00080000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:51:11.5477592+08:00   child: hwnd=0x10106 class=SysListView32 title='FolderView' pid=3420 vis=True style=0x56003A40 ex=0x00000000 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:51:11.5477592+08:00   child: hwnd=0x1010A class=SysHeader32 title='' pid=3420 vis=False style=0x400108C2 ex=0x00000000 rect=(0,0)-(0,0) parent=0x10106
+2026-12-27T05:51:11.5477592+08:00 
+2026-12-27T05:51:11.6697221+08:00 shot 05-after-stop.png

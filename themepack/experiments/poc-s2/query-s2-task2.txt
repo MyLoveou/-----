@@ -1,0 +1,24 @@
+﻿--- dir
+
+Name                          Length
+----                          ------
+01-top-level-mpv.png         3404192
+02-raised-attached.png        959827
+03-raised-attached-later.png  994514
+04-after-stop.png            3262942
+attach-log.txt                  2785
+
+
+--- session procs
+
+Name         Id SessionId StartTime          MainWindowTitle
+----         -- --------- ---------          ---------------
+powershell 9492         0 2026/12/27 5:47:05                
+
+
+--- task result
+登录状态:                           只使用交互方式
+上次运行时间:                       2026/12/27 5:46:27
+上次结果:                           0
+计划任务状态:                       已启用
+
