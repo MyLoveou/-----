@@ -1,0 +1,49 @@
+﻿2026-12-27T06:38:49.0555111+08:00 snapshot label=idle sample=1 rows=39 rows=39 queryOk=39 pss=504060795 privateWs=301666304 sharedWs=1393979392 ws=1697234944 commit=595402752 handles=19569 threads=517
+2026-12-27T06:38:50.1861054+08:00 snapshot label=idle sample=2 rows=39 rows=39 queryOk=39 pss=504063721 privateWs=301670400 sharedWs=1393971200 ws=1697239040 commit=595402752 handles=19569 threads=517
+2026-12-27T06:38:51.3203572+08:00 snapshot label=idle sample=3 rows=39 rows=39 queryOk=39 pss=503594432 privateWs=301182976 sharedWs=1394098176 ws=1696649216 commit=595402752 handles=19569 threads=517
+2026-12-27T06:38:51.3820589+08:00 echo worker[0] pid=8032 assigned=True err=0
+2026-12-27T06:38:52.4261503+08:00 echo idle workers=1 rows=1 queryOk=1 pss=4991843 privateWs=2551808 sharedWs=17084416 ws=19673088 commit=5226496 handles=194 threads=8
+2026-12-27T06:38:52.8485671+08:00 echo summary workers=1 rounds=50 ok=50 fail=0 wallMs=14.9 rows=1 queryOk=1 pss=5158600 privateWs=2682880 sharedWs=17334272 ws=19992576 commit=5402624 handles=194 threads=8 jobCpuMs=15.62
+2026-12-27T06:38:52.9156831+08:00 echo worker[0] pid=10520 assigned=True err=0
+2026-12-27T06:38:52.9461969+08:00 echo worker[1] pid=8784 assigned=True err=0
+2026-12-27T06:38:53.9883783+08:00 echo idle workers=2 rows=2 queryOk=2 pss=10217742 privateWs=5332992 sharedWs=34201600 ws=39608320 commit=10420224 handles=388 threads=16
+2026-12-27T06:38:54.4166250+08:00 echo summary workers=2 rounds=50 ok=100 fail=0 wallMs=18.3 rows=2 queryOk=2 pss=10364600 privateWs=5427200 sharedWs=34570240 ws=40071168 commit=10731520 handles=388 threads=16 jobCpuMs=46.88
+2026-12-27T06:38:54.4750488+08:00 echo worker[0] pid=5328 assigned=True err=0
+2026-12-27T06:38:54.5142513+08:00 echo worker[1] pid=2948 assigned=True err=0
+2026-12-27T06:38:54.5457276+08:00 echo worker[2] pid=5364 assigned=True err=0
+2026-12-27T06:38:54.5776222+08:00 echo worker[3] pid=2940 assigned=True err=0
+2026-12-27T06:38:55.6265832+08:00 echo idle workers=4 rows=4 queryOk=4 pss=20372872 privateWs=10596352 sharedWs=68452352 ws=79163392 commit=20897792 handles=776 threads=32
+2026-12-27T06:38:56.0918426+08:00 echo summary workers=4 rounds=50 ok=200 fail=0 wallMs=43.3 rows=4 queryOk=4 pss=20746168 privateWs=10866688 sharedWs=69173248 ws=80171008 commit=21602304 handles=776 threads=32 jobCpuMs=125.00
+2026-12-27T06:38:56.1457584+08:00 spawn name=s2-host pid=4548 assigned=True err=0
+2026-12-27T06:38:56.1605849+08:00 spawn name=s2-host sample=1 pids=4548 rows=1 queryOk=1 pss=4121878 privateWs=2265088 sharedWs=13000704 ws=15171584 commit=4804608 handles=181 threads=8
+2026-12-27T06:38:57.1992589+08:00 spawn name=s2-host sample=2 pids=4548;8548 rows=2 queryOk=2 pss=149911818 privateWs=135426048 sharedWs=101425152 ws=236920832 commit=154857472 handles=819 threads=54
+2026-12-27T06:38:58.2161662+08:00 spawn name=s2-host sample=3 pids=4548;8548 rows=2 queryOk=2 pss=134737307 privateWs=120246272 sharedWs=101462016 ws=221777920 commit=139644928 handles=819 threads=54
+2026-12-27T06:38:59.2505195+08:00 spawn name=s2-host sample=4 pids=4548;8548 rows=2 queryOk=2 pss=132883003 privateWs=118448128 sharedWs=101068800 ws=219586560 commit=138760192 handles=821 threads=54
+2026-12-27T06:39:00.2831873+08:00 spawn name=s2-host sample=5 pids=4548;8548 rows=2 queryOk=2 pss=131653618 privateWs=117219328 sharedWs=101064704 ws=218353664 commit=138772480 handles=821 threads=54
+2026-12-27T06:39:01.3037707+08:00 spawn name=s2-host sample=6 pids=4548;8548 rows=2 queryOk=2 pss=130760105 privateWs=116326400 sharedWs=101060608 ws=217456640 commit=138977280 handles=821 threads=54
+2026-12-27T06:39:02.3233591+08:00 spawn name=s2-host sample=7 pids=4548;8548 rows=2 queryOk=2 pss=129969583 privateWs=115560448 sharedWs=100888576 ws=216518656 commit=139116544 handles=823 threads=54
+2026-12-27T06:39:03.3476632+08:00 spawn name=s2-host sample=8 pids=4548;8548 rows=2 queryOk=2 pss=134451204 privateWs=120090624 sharedWs=100548608 ws=220708864 commit=144547840 handles=824 threads=54
+2026-12-27T06:39:04.3680456+08:00 spawn name=s2-host sample=9 pids=4548;8548 rows=2 queryOk=2 pss=132753131 privateWs=118439936 sharedWs=100216832 ws=218726400 commit=144658432 handles=822 threads=54
+2026-12-27T06:39:05.3863268+08:00 spawn name=s2-host sample=10 pids=4548;8548 rows=2 queryOk=2 pss=131516149 privateWs=117243904 sharedWs=99930112 ws=217243648 commit=144826368 handles=824 threads=54
+2026-12-27T06:39:06.4066406+08:00 spawn name=s2-host sample=11 pids=4548;8548 rows=2 queryOk=2 pss=109209919 privateWs=94941184 sharedWs=99905536 ws=194916352 commit=122531840 handles=824 threads=54
+2026-12-27T06:39:07.4293472+08:00 spawn name=s2-host sample=12 pids=4548;8548 rows=2 queryOk=2 pss=109891619 privateWs=95657984 sharedWs=99659776 ws=195387392 commit=123318272 handles=824 threads=54
+2026-12-27T06:39:08.4499644+08:00 spawn name=s2-host sample=13 pids=4548;8548 rows=2 queryOk=2 pss=109747097 privateWs=95547392 sharedWs=99422208 ws=195039232 commit=123248640 handles=826 threads=54
+2026-12-27T06:39:09.4659156+08:00 spawn name=s2-host sample=14 pids=4548;8548 rows=2 queryOk=2 pss=114659379 privateWs=100491264 sharedWs=99201024 ws=199761920 commit=128520192 handles=826 threads=54
+2026-12-27T06:39:10.4902422+08:00 spawn name=s2-host sample=15 pids=4548;8548 rows=2 queryOk=2 pss=115647693 privateWs=101511168 sharedWs=98979840 ws=200560640 commit=129077248 handles=826 threads=54
+2026-12-27T06:39:11.5125279+08:00 spawn name=s2-host sample=16 pids=4548;8548 rows=2 queryOk=2 pss=114750090 privateWs=100638720 sharedWs=98803712 ws=199512064 commit=129089536 handles=821 threads=53
+2026-12-27T06:39:12.5340298+08:00 spawn name=s2-host sample=17 pids=4548;8548 rows=2 queryOk=2 pss=108935533 privateWs=94855168 sharedWs=98586624 ws=193511424 commit=123363328 handles=823 threads=53
+2026-12-27T06:39:13.5553344+08:00 spawn name=s2-host sample=18 pids=4548;8548 rows=2 queryOk=2 pss=108728400 privateWs=94679040 sharedWs=98369536 ws=193118208 commit=123199488 handles=821 threads=53
+2026-12-27T06:39:14.5775299+08:00 spawn name=s2-host sample=19 pids=4548;8548 rows=2 queryOk=2 pss=108596165 privateWs=94576640 sharedWs=98160640 ws=192806912 commit=123068416 handles=823 threads=53
+2026-12-27T06:39:15.5970772+08:00 spawn name=s2-host sample=20 pids=4548;8548 rows=2 queryOk=2 pss=113968369 privateWs=99979264 sharedWs=97947648 ws=197996544 commit=128335872 handles=823 threads=53
+2026-12-27T06:39:16.6061535+08:00 spawn name=s2-host job-before-kill userMs=74765.62 kernelMs=484.38 active=2 total=2 terminated=0
+2026-12-27T06:39:17.4115728+08:00 spawn summary name=s2-host rows=2 queryOk=2 pss=113968369 privateWs=99979264 sharedWs=97947648 ws=197996544 commit=128335872 handles=823 threads=53 jobCpuMs=75250.00
+2026-12-27T06:39:17.4782980+08:00 spawn name=supervisor-idle pid=9084 assigned=True err=0
+2026-12-27T06:39:17.4970313+08:00 spawn name=supervisor-idle sample=1 pids=9084;2892 rows=2 queryOk=1 pss=1653984 privateWs=774144 sharedWs=6160384 ws=16474112 commit=4587520 handles=268 threads=10
+2026-12-27T06:39:18.5135094+08:00 spawn name=supervisor-idle sample=2 pids=9084;2892 rows=2 queryOk=2 pss=14547716 privateWs=9322496 sharedWs=36585472 ws=45977600 commit=13131776 handles=372 threads=15
+2026-12-27T06:39:19.5218329+08:00 spawn name=supervisor-idle sample=3 pids=9084;2892 rows=2 queryOk=2 pss=14560003 privateWs=9330688 sharedWs=36614144 ws=46014464 commit=13131776 handles=372 threads=15
+2026-12-27T06:39:20.5301888+08:00 spawn name=supervisor-idle sample=4 pids=9084;2892 rows=2 queryOk=2 pss=14417810 privateWs=9175040 sharedWs=36708352 ws=45953024 commit=13131776 handles=372 threads=15
+2026-12-27T06:39:21.5397408+08:00 spawn name=supervisor-idle sample=5 pids=9084;2892 rows=2 queryOk=2 pss=14417810 privateWs=9175040 sharedWs=36708352 ws=45953024 commit=13131776 handles=372 threads=15
+2026-12-27T06:39:22.5495544+08:00 spawn name=supervisor-idle sample=6 pids=9084;2892 rows=2 queryOk=2 pss=14366905 privateWs=9134080 sharedWs=36638720 ws=45842432 commit=13131776 handles=372 threads=15
+2026-12-27T06:39:23.5582796+08:00 spawn name=supervisor-idle sample=7 pids=9084;2892 rows=2 queryOk=2 pss=14395579 privateWs=9170944 sharedWs=36581376 ws=45821952 commit=13131776 handles=372 threads=15
+2026-12-27T06:39:24.5598929+08:00 spawn name=supervisor-idle job-before-kill userMs=156.25 kernelMs=78.12 active=1 total=1 terminated=0
+2026-12-27T06:39:25.3652749+08:00 spawn summary name=supervisor-idle rows=2 queryOk=2 pss=14395579 privateWs=9170944 sharedWs=36581376 ws=45821952 commit=13131776 handles=372 threads=15 jobCpuMs=234.38

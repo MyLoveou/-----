@@ -1,0 +1,1 @@
+{"seq":1,"at":"2026-12-26T22:39:17.940Z","event":"supervisor.started","txId":null,"data":{"pid":9084,"version":"0.1.0-s0","dataRoot":"C:\\ThemePack\\evidence\\s4-baseline-03\\supervisor-data","hasActive":false,"hasPrevious":false,"baselineCaptured":false}}

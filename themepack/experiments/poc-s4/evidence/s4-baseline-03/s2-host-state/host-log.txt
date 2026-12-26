@@ -1,0 +1,8 @@
+﻿2026-12-27T06:38:56.1677837+08:00 host start pid=4548 mpv=C:\ThemePack\s2\mpv.exe video=C:\ThemePack\s2\test-pattern.mp4
+2026-12-27T06:38:56.1791293+08:00 mpv started pid=8548
+2026-12-27T06:38:56.1939915+08:00 ipc connected
+2026-12-27T06:38:56.1952515+08:00 mpv-out: 鈼?Video  --vid=1  (h264 1280x720 30 fps 1414 kbps) [default]
+2026-12-27T06:38:56.2012497+08:00 mpv-out: [vo/gpu-next/d3d11] Using a software adapter
+2026-12-27T06:38:56.2213239+08:00 mpv-out: VO: [gpu-next] 1280x720 yuv420p
+2026-12-27T06:38:56.6728193+08:00 first frame observed time-pos=0.200 after 6000ms plan
+2026-12-27T06:38:56.7895778+08:00 phase=playing launch=1 pid=8548 time-pos=0.367

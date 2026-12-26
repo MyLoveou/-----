@@ -1,0 +1,10 @@
+snapshot label=idle samples=3
+sample=1 rows=39 queryOk=39 pss=504060795 privateWs=301666304 sharedWs=1393979392 ws=1697234944 commit=595402752 handles=19569 threads=517
+sample=2 rows=39 queryOk=39 pss=504063721 privateWs=301670400 sharedWs=1393971200 ws=1697239040 commit=595402752 handles=19569 threads=517
+sample=3 rows=39 queryOk=39 pss=503594432 privateWs=301182976 sharedWs=1394098176 ws=1696649216 commit=595402752 handles=19569 threads=517
+sumPssBytes: min=503594432 max=504063721 spread=469289 mean=503906316.0
+sumPrivateWsBytes: min=301182976 max=301670400 spread=487424 mean=301506560.0
+sumSharedWsBytes: min=1393971200 max=1394098176 spread=126976 mean=1394016256.0
+sumWsBytes: min=1696649216 max=1697239040 spread=589824 mean=1697041066.7
+sumPrivateCommitBytes: min=595402752 max=595402752 spread=0 mean=595402752.0
+rowCount: min=39 max=39 spread=0 mean=39.0
