@@ -1,0 +1,15 @@
+﻿2026-12-27T07:09:02.2395065+08:00 host start pid=9852 mpv=C:\ThemePack\s2\mpv.exe video=C:\ThemePack\s2\test-pattern.mp4
+2026-12-27T07:09:05.0594269+08:00 mpv started pid=9532
+2026-12-27T07:09:05.1463008+08:00 mpv-out: client removed during hook handling
+2026-12-27T07:09:05.1493886+08:00 ipc connected
+2026-12-27T07:09:05.1529411+08:00 mpv-out: 鈼?Video  --vid=1  (h264 1280x720 30 fps 1414 kbps) [default]
+2026-12-27T07:09:05.1592482+08:00 mpv-out: [vo/gpu-next/d3d11] Using a software adapter
+2026-12-27T07:09:05.2004423+08:00 mpv-out: VO: [gpu-next] 1280x720 yuv420p
+2026-12-27T07:09:05.7924411+08:00 first frame observed time-pos=0.400 after 6000ms plan
+2026-12-27T07:09:05.8312934+08:00 phase=playing launch=1 pid=9532 time-pos=0.400
+2026-12-27T07:09:10.2851893+08:00 ipc set_property pause=True -> {"request_id":5,"error":"success"}
+2026-12-27T07:09:10.2854575+08:00 fullscreen.pause fg=WindowsForms10.Window.8.app.0.3b1dea8_r8_ad1|S2 Fullscreen Pause Test
+2026-12-27T07:09:14.0959448+08:00 ipc set_property pause=False -> {"request_id":7,"error":"success"}
+2026-12-27T07:09:14.0961926+08:00 fullscreen.resume fg=Shell_TrayWnd|
+2026-12-27T07:09:30.3399440+08:00 mpv-out: Exiting... (Quit)
+2026-12-27T07:09:30.5706202+08:00 phase=stopped mpv exit=0 alive=False

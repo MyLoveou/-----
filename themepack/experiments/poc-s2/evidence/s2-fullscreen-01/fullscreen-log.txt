@@ -1,0 +1,17 @@
+﻿2026-12-27T07:09:02.2097881+08:00 host started pid=9852
+2026-12-27T07:09:09.0929929+08:00 playing mpvCpu=3.890625 -> 10.640625 (delta=6.75)
+2026-12-27T07:09:09.2326044+08:00 shot 01-playing.png
+2026-12-27T07:09:11.4117985+08:00 state phase=fullscreen-paused time_pos=4.700
+2026-12-27T07:09:11.9409006+08:00 shot 02-fullscreen-paused.png
+2026-12-27T07:09:13.9517241+08:00 paused-by-fullscreen mpvCpu=15.265625 -> 15.265625 (delta=0)
+2026-12-27T07:09:14.9922444+08:00 state phase=playing time_pos=4.733
+2026-12-27T07:09:15.5623577+08:00 shot 03-after-fullscreen-closed.png
+2026-12-27T07:09:17.5728219+08:00 resumed-by-fullscreen-close mpvCpu=20.296875 -> 28.234375 (delta=7.938)
+2026-12-27T07:09:17.6438413+08:00 shot 04-resumed-later.png
+2026-12-27T07:09:30.5879834+08:00 host exited=True exitCode=0 mpv=0
+2026-12-27T07:09:31.4372698+08:00 shot 05-after-stop.png
+2026-12-27T07:09:31.4372698+08:00 host-log fullscreen lines:
+2026-12-27T07:09:31.4728903+08:00   2026-12-27T07:09:05.8312934+08:00 phase=playing launch=1 pid=9532 time-pos=0.400
+2026-12-27T07:09:31.4728903+08:00   2026-12-27T07:09:10.2854575+08:00 fullscreen.pause fg=WindowsForms10.Window.8.app.0.3b1dea8_r8_ad1|S2 Fullscreen Pause Test
+2026-12-27T07:09:31.4728903+08:00   2026-12-27T07:09:14.0961926+08:00 fullscreen.resume fg=Shell_TrayWnd|
+2026-12-27T07:09:31.4728903+08:00   2026-12-27T07:09:30.5706202+08:00 phase=stopped mpv exit=0 alive=False

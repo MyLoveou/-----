@@ -64,6 +64,13 @@
 - Host 32s 正常退出 exit 0、mpv=0、`07-after-stop.png` 默认桌面；VM restore clean + probe。
 - 限制：全屏窗口是模拟，不是真实独占游戏/视频；未测锁屏/解锁/睡眠/Win+Tab/多屏；无暂停策略；仅一次；不是 S2 go。
 
+## 2026-12-27 round 6 · Host 全屏暂停/恢复策略（`evidence/s2-fullscreen-01/`）
+
+- 新 Host build `77b8785b…`（73,561,851 B）在 `--watch` 循环每 150ms 检测前景窗口：非 shell 类窗口覆盖其显示器 `rcMonitor` → IPC `pause true`、日志 `fullscreen.pause fg=...`、状态 `fullscreen-paused`；离开全屏 → `pause false`、`fullscreen.resume`、状态回 `playing/recovered`。
+- 实测：playing mpv CPU delta over 2s **6.75**；WinForms TopMost 无边框全屏窗口出现 → `fullscreen.pause fg=WindowsForms10...|S2 Fullscreen Pause Test`，state `fullscreen-paused time_pos=4.700`，**mpv CPU delta 0**（15.265625→15.265625）；关闭 → `fullscreen.resume fg=Shell_TrayWnd`，state `playing time_pos=4.733`，视频恢复，**CPU delta 7.938**（20.296875→28.234375）；Host 28s exit 0、mpv=0。
+- 限制：WinForms 模拟全屏（非真实独占游戏/全屏视频）；排除 `Windows.UI.Core.CoreWindow`（Start/UWP 全屏不触发）；未测多屏/DPI 变化/锁屏/睡眠/Win+Tab；CPU 2 点粗测非性能结论；无音频；未接 Supervisor 事件。**S2 未 go；H3/SPI 待 ADR。**
+- 证据 `evidence/s2-fullscreen-01/README.md`。
+
 ## 结论（当前）
 
 - **A（经典 WorkerW）/ A′（raised 子窗，真实 mpv/H1 直接挂载）在本 build 首次探针不成立**；E 的 naive 反向也不成立。尚未评估：**DComp 宿主**（按 06 在只 GDI/layered 不合成时先评估）、H2 `--wid` 容器、其它 z-order/样式组合、不同视频/硬解设置。不能凭当前证据断言 26300.9457 上动态壁纸“绝无可能”，但**离 S2 go 很远**。

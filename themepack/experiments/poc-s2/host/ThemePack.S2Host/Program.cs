@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO.Pipes;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 
@@ -114,11 +115,27 @@ internal static class Program
             WriteState(phase, timePos);
             Log($"phase={phase} launch={launch} pid={mpv.Id} time-pos={timePos:F3}");
             var recoveredAt = launch == 1 ? (DateTime?)null : DateTime.UtcNow;
+            var fullscreenPaused = false;
             while (DateTime.UtcNow < deadline && !mpv.HasExited)
             {
                 if (recoveredAt != null && (DateTime.UtcNow - recoveredAt.Value).TotalSeconds >= options.RecoveredHoldSeconds)
                 {
                     break;
+                }
+                var fullscreen = IsFullscreenForeground(out var fgDesc);
+                if (fullscreen != fullscreenPaused)
+                {
+                    fullscreenPaused = fullscreen;
+                    try
+                    {
+                        SetPaused(fullscreen);
+                        Log(fullscreen ? $"fullscreen.pause fg={fgDesc}" : $"fullscreen.resume fg={fgDesc}");
+                        WriteState(fullscreen ? "fullscreen-paused" : phase, TryGetTimePos() ?? 0);
+                    }
+                    catch (Exception ex)
+                    {
+                        Log($"fullscreen policy error: {ex.Message}");
+                    }
                 }
                 Thread.Sleep(150);
             }
@@ -144,6 +161,28 @@ internal static class Program
             Thread.Sleep(700);
         }
         throw new InvalidOperationException("too many mpv relaunches");
+    }
+
+    /// <summary>True when the foreground window covers its whole monitor and is not a shell window.</summary>
+    private static bool IsFullscreenForeground(out string description)
+    {
+        description = "";
+        var h = GetForegroundWindow();
+        if (h == IntPtr.Zero) return false;
+        var cls = new StringBuilder(256);
+        GetClassName(h, cls, 256);
+        var title = new StringBuilder(256);
+        GetWindowText(h, title, 256);
+        var className = cls.ToString();
+        description = $"{className}|{title}";
+        string[] shell = { "Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd", "Windows.UI.Core.CoreWindow", "ApplicationManager_DesktopShellWindow", "MultitaskingViewFrame" };
+        if (shell.Contains(className, StringComparer.OrdinalIgnoreCase)) return false;
+        if (!GetWindowRect(h, out var r)) return false;
+        var mon = MonitorFromWindow(h, 2);
+        var mi = new MONITORINFO { cbSize = Marshal.SizeOf<MONITORINFO>() };
+        if (!GetMonitorInfoW(mon, ref mi)) return false;
+        return r.Left <= mi.rcMonitor.Left + 1 && r.Top <= mi.rcMonitor.Top + 1
+            && r.Right >= mi.rcMonitor.Right - 1 && r.Bottom >= mi.rcMonitor.Bottom - 1;
     }
 
     private static Process StartMpv(HostOptions options, string pipePath)
@@ -308,6 +347,23 @@ internal static class Program
             File.AppendAllText(LogPath, $"{DateTimeOffset.Now:O} {message}\n", Encoding.UTF8);
         }
     }
+
+    [StructLayout(LayoutKind.Sequential)] private struct RECT { public int Left, Top, Right, Bottom; }
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct MONITORINFO
+    {
+        public int cbSize;
+        public RECT rcMonitor;
+        public RECT rcWork;
+        public uint dwFlags;
+    }
+
+    [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr h, StringBuilder s, int n);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+    [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr h, out RECT r);
+    [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr h, uint flags);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern bool GetMonitorInfoW(IntPtr mon, ref MONITORINFO mi);
 }
 
 internal sealed class HostOptions
