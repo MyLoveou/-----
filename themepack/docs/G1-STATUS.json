@@ -57,7 +57,7 @@
     "qualityGate": "203 C# / 65 C++ clean",
     "m1Run": "25 PASS / 0 FAIL",
     "contracts": "68 CONTRACTS_OK (round 27: +9 control result payloads)",
-    "docsLinks": "101 md, 0 broken (round 29)",
+    "docsLinks": "101 md, 0 broken (round 29; round 30 no content changes except closeout)",
     "s2HostSha256": "77b8785bfb62c1d4940ae9f3b5575529d6e145980b521e37e5a3d4ef1463bb3f",
     "evidenceDirs": {
       "S0": 2,
@@ -79,5 +79,7 @@
     }
   },
   "handoff": "设计/16-交付状态与交接.md",
-  "checklist": "设计/17-G1-评审检查表.md"
+  "checklist": "设计/17-G1-评审检查表.md",
+  "goalStatus": "blocked-awaiting-user-g1-decisions",
+  "blockingReason": "G1 not passed; ADR-001/002/003 and S1/S3 scope gates + M1 continuation need user/G1 approval; non-author reviewer rerun not done; author cannot self-approve."
 }
