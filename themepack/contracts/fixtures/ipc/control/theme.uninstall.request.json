@@ -1,0 +1,8 @@
+{
+  "id": "m-01MASVVSX8HAHGCC81NZHDCR07",
+  "method": "theme.uninstall",
+  "params": {
+    "removeProfile": true,
+    "restoreBaseline": true
+  }
+}

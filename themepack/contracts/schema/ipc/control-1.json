@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/ipc/control-1.json",
+  "title": "ThemePack control channel JSONL frames v1 (draft; from ControlRequest/ControlResponse/ControlAuth)",
+  "$defs": {
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "token"
+      ],
+      "properties": {
+        "token": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "method"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^m-[0-9A-Z]{26}$"
+        },
+        "method": {
+          "enum": [
+            "status.get",
+            "debug.ping",
+            "apply.start",
+            "rollback.start",
+            "theme.disable",
+            "theme.restore-baseline",
+            "theme.uninstall",
+            "profile.apply",
+            "app.exit"
+          ]
+        },
+        "params": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "replyTo",
+        "ok"
+      ],
+      "properties": {
+        "replyTo": {
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "result": {},
+        "error": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": true,
+              "required": [
+                "code",
+                "message"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "stage": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "surface": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "retryable": {
+                  "type": "boolean"
+                },
+                "details": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "traceId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "applyParams": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "themeId"
+      ],
+      "properties": {
+        "themeId": {
+          "type": "string"
+        }
+      }
+    },
+    "rollbackParams": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "restoreBaselineParams": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "allowOverwriteExternal",
+        "allowPartial"
+      ],
+      "properties": {
+        "allowOverwriteExternal": {
+          "type": "boolean"
+        },
+        "allowPartial": {
+          "type": "boolean"
+        }
+      }
+    },
+    "uninstallParams": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "removeProfile",
+        "restoreBaseline"
+      ],
+      "properties": {
+        "removeProfile": {
+          "type": "boolean"
+        },
+        "restoreBaseline": {
+          "type": "boolean"
+        }
+      }
+    },
+    "optionChange": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "optionId",
+        "value"
+      ],
+      "properties": {
+        "optionId": {
+          "type": "string"
+        },
+        "value": {}
+      }
+    },
+    "profileApplyParams": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "profileId",
+        "expectedRevision",
+        "changes"
+      ],
+      "properties": {
+        "profileId": {
+          "type": "string"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/optionChange"
+          }
+        }
+      }
+    }
+  }
+}

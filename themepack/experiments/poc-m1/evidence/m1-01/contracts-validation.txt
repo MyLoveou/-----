@@ -39,4 +39,22 @@ OK   ipc/payloads/rollback.json
 OK   ipc/payloads/state.json
 OK   ipc/payloads/stop.json
 OK   ipc/payloads/welcome.json
+OK   ipc/control/app.exit.request.json
+OK   ipc/control/apply.start.request.json
+OK   ipc/control/applyParams.json
+OK   ipc/control/auth.json
+OK   ipc/control/auth.ok.response.json
+OK   ipc/control/debug.ping.request.json
+OK   ipc/control/debug.ping.response.json
+OK   ipc/control/error.response.json
+OK   ipc/control/optionChange.json
+OK   ipc/control/profile.apply.request.json
+OK   ipc/control/profileApplyParams.json
+OK   ipc/control/restoreBaselineParams.json
+OK   ipc/control/rollback.start.request.json
+OK   ipc/control/status.get.request.json
+OK   ipc/control/theme.disable.request.json
+OK   ipc/control/theme.restore-baseline.request.json
+OK   ipc/control/theme.uninstall.request.json
+OK   ipc/control/uninstallParams.json
 CONTRACTS_OK

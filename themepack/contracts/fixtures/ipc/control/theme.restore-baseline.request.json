@@ -1,0 +1,8 @@
+{
+  "id": "m-01MASVVSX8HAHGCC81NZHDCR06",
+  "method": "theme.restore-baseline",
+  "params": {
+    "allowOverwriteExternal": false,
+    "allowPartial": false
+  }
+}

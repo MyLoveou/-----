@@ -1,0 +1,10 @@
+{
+  "replyTo": "m-01MASVVSX8HAHGCC81NZHDCR03",
+  "ok": false,
+  "error": {
+    "code": "E_IPC_UNAUTHORIZED",
+    "message": "control token rejected",
+    "stage": "validate",
+    "retryable": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "m-01MASVVSX8HAHGCC81NZHDCR08",
+  "method": "profile.apply",
+  "params": {
+    "profileId": "default",
+    "expectedRevision": 1,
+    "changes": [
+      {
+        "optionId": "wallpaper.playback-rate",
+        "value": 1.25
+      }
+    ]
+  }
+}

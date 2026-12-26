@@ -1,0 +1,10 @@
+{
+  "profileId": "default",
+  "expectedRevision": 1,
+  "changes": [
+    {
+      "optionId": "wallpaper.playback-rate",
+      "value": 1.25
+    }
+  ]
+}

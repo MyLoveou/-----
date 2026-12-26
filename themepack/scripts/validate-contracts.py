@@ -64,5 +64,20 @@ for p in sorted((CON/'fixtures/ipc/payloads').glob('*.json')):
         ok = False
     else:
         print(f'OK   ipc/payloads/{p.name}')
+_ctrl_defs = load(S/'ipc/control-1.json')['$defs']
+_ctrl_map = {'auth.json': 'auth', 'auth.ok.response.json': 'response', 'debug.ping.response.json': 'response',
+             'error.response.json': 'response', 'applyParams.json': 'applyParams',
+             'restoreBaselineParams.json': 'restoreBaselineParams', 'uninstallParams.json': 'uninstallParams',
+             'profileApplyParams.json': 'profileApplyParams', 'optionChange.json': 'optionChange'}
+for p in sorted((CON/'fixtures/ipc/control').glob('*.json')):
+    _def = _ctrl_map.get(p.name) or ('request' if p.name.endswith('.request.json') else None)
+    _schema = {'$schema': 'https://json-schema.org/draft/2020-12/schema', '$defs': _ctrl_defs, '$ref': '#/$defs/' + _def}
+    _errs = sorted(jsonschema.Draft202012Validator(_schema).iter_errors(load(p)), key=lambda e: list(e.path))
+    if _errs:
+        for e in _errs[:8]:
+            print(f'FAIL ipc/control/{p.name}: {list(e.path)}: {e.message}')
+        ok = False
+    else:
+        print(f'OK   ipc/control/{p.name}')
 print('CONTRACTS_OK' if ok else 'CONTRACTS_FAILED')
 sys.exit(0 if ok else 1)
