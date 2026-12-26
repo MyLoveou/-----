@@ -9,6 +9,15 @@
 - `partial class` 只用于把同一个**业务服务类**按动作拆分（如 `SupervisorRuntime` 的 Apply/Rollback/Recovery/WorkerSupervision），每个 partial 文件限定一个职责，不算“一个模型”。
 - 私有嵌套 helper 类型优先独立文件；仅 P/Invoke 布局或纯文件内私有实现细节可留在使用处（如 `JobObject` 的 Win32 结构），仍需字段注释。
 
+### 常量目录（2026-12-27 追加）
+
+- **所有常量统一放各项目的 `Constants/` 目录**，按领域再分子目录（如 Core `Constants/{Catalog,Protocol,Fake,S0}`、Supervisor `Constants/`、FakeWorker `Constants/`、Harness `Constants/`、InputPreview `Constants/`）。业务类、模型、工具类里不再声明 `const`，也不要把常量散落在多个文件顶部。
+- 常量组一文件一型（如 `ErrorCodes.cs`、`TxStates.cs`、`FakeWorkerLimits.cs`、`WorkerExitCodes.cs`、`SupervisorDefaults.cs`、`RenderConstants.h`）；字段仍需逐项注释。
+- 迁移后保持原 namespace 与类型名（如 `ThemePack.Core.ErrorCodes`、`ThemePack.Supervisor.WorkerSupervisionConstants`），这样引用处不用改；需要改名的常量在新 `Constants/` 类型中定义并更新全部引用。
+- **`Constants/` 放值常量与共享只读配置**：`const`、简单 `static readonly`（字符串/数值/数组/`TimeSpan`/配置默认值/原生标志）、`SerializationDefaults`/`HarnessJson` 等共享序列化配置。以下属于运行时状态/领域数据，留在其职责类：锁对象（`Ids.Gate`）、预编译 `Regex`（`FakeWorkerOptionsLoader.SafeSurfacePattern`，模式字符串在 `Constants/`）、领域夹具实例（`S0Themes.A/B/All`）、选项目录（`S0Options.All`）。
+- 门禁：`scripts/check-quality.py` 会报告 `Constants/` 之外的 C# `const`、原始类型/数组/`TimeSpan` 的 `static readonly`，以及 C++ `constexpr`；目标为 0。
+- 新增/修改常量后重新跑相关回归；渲染常量的值变化必须重跑 S1 像素对比。
+
 ## 2. 字段/方法必须有注释
 
 - **每个字段**（public/private、静态常量、模型属性、C++ struct 成员）都要有有意义的注释；C# 用 `/// <summary>...</summary>`，C++ 用 `/// ...` 或 `// ...`。
@@ -36,18 +45,17 @@
 
 ```text
 src/ThemePack.Core/
-  Models/{Profiles,State,Baseline,Transactions,LiveMutations,Workers,Catalog}/
-  Protocol/{Messages,Control}/
-  Errors/  Utilities/  S0/
+  Constants/{Catalog,Protocol,Fake,S0}/  Models/{Profiles,State,Baseline,Transactions,LiveMutations,Workers}/
+  Protocol/{Messages,Control}/  Errors/  Utilities/  S0/
 src/ThemePack.Supervisor/
-  Runtime/{Core,Control,Transactions,Mutations,Recovery,Workers,Contracts,Status,Observability,Shared}/
-  Workers/  Control/  State/  Utilities/  Hosting/
+  Constants/  Runtime/{Core,Control,Transactions,Mutations,Recovery,Workers,Contracts,Status,Observability,Shared}/
+  Workers/  Control/  State/  Options/  Utilities/  Hosting/
 src/ThemePack.FakeWorker/
-  Models/ Protocol/ Options/ State/ Faults/ Logging/ Session/ Utilities/
+  Constants/  Models/  Protocol/  Options/  State/  Faults/  Logging/  Session/  Utilities/
 src/ThemePack.InputPreview/
-  Models/ Json/ Rendering/ Rendering/Utilities/ Io/ Utilities/ CLI/
+  Constants/  Models/  Json/  Rendering/  Rendering/Utilities/  Io/  Utilities/  Cli/
 src/ThemePack.S0Harness/
-  Hosting/ Checks/ Scenarios/ Evidence/ Utilities/
+  Constants/  Hosting/  Checks/  Scenarios/  Evidence/  Utilities/
 tests/ThemePack.S0.Tests/
   Support/ Smoke/ Failure/ Profile/ Lifecycle/ Hardening/ ProcessHost/ Worker/
 ```
@@ -58,7 +66,7 @@ tests/ThemePack.S0.Tests/
 
 ## 6. 自动检查与回归
 
-- `python scripts/check-quality.py`：扫描 C#/C++ 源文件，报告 >50 行的函数、无 XML 注释的 C# 字段/属性/方法（启发式）、以及每文件顶层类型数量；失败时非零退出。
+- `python scripts/check-quality.py`：扫描 C#/C++ 源文件，报告 >50 行的函数、无 XML 注释的 C# 字段/属性/方法（启发式）、每文件顶层类型数量，以及 `Constants/` 之外的常量定义；失败时非零退出。
 - 重构后必须：
   - `scripts/run-s0.ps1 -Out <新目录> -Context host` → dotnet test **26/26**、S0Harness **38/38**；
   - `scripts/build-s1-preview.ps1` + `scripts/run-s1-matrix.ps1 -OutDir <临时目录>` → 12/12 renders、12/12 checks，且 12 张 PNG 与 `experiments/poc-s1/evidence/preview-local-01` **逐字节一致**（纯重构）;
@@ -70,4 +78,5 @@ tests/ThemePack.S0.Tests/
 - 2026-12-27：按上述规则完成 Core / FakeWorker / Supervisor / InputPreview / S0Harness / Tests 重构；结构、验证与行为差异审计见 [experiments/refactor-20261227/README.md](../experiments/refactor-20261227/README.md)。
 - 最终门：`python scripts/check-quality.py` → 192 C# + 65 C++ 文件；`>50` 行函数 **0**、C# 缺失注释 **0**、`src` 多顶层类型文件 **0**；`dotnet build ThemePack.slnx` 0 warnings/0 errors；xUnit **26/26**；S0Harness **38/38**；S1 预览 **12/12** 且 12 张 PNG 与重构前逐字节一致。
 - 历史证据（`local-07`、`vm-03`、`preview-*`、`build-01`、`s1-raw-input-01`）对应重构前版本的行为，保留为历史、不篡改；重构后的回归输出在 `artifacts/refactor-verify/` 与 `experiments/refactor-20261227/`，未重跑 VM（纯结构重构不需要）。
+- 2026-12-27 追加：**常量统一进 `Constants/`**（Core/Supervisor/FakeWorker/InputPreview/Harness）；`check-quality.py` 新增常量目录门禁，报告 `constants outside Constants/: 0`。详见 [experiments/refactor-constants-20261227/README.md](../experiments/refactor-constants-20261227/README.md)。
 - 规则新增/调整时同步更新本文件；`check-quality.py` 为启发式门，C++ 字段注释与复杂表达式体仍依赖 review 与各模块自带检查。

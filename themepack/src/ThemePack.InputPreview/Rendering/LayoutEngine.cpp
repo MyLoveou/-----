@@ -1,6 +1,6 @@
 #include "LayoutEngine.h"
 #include "../Models/FontDips.h"
-#include "../Utilities/DisplayUnits.h"
+#include "../Constants/RenderConstants.h"
 #include "../Utilities/PageText.h"
 #include <algorithm>
 #include <cmath>
@@ -9,8 +9,8 @@ namespace {
 
 /// 把样式中的三类 pt 字号统一换算为 DIP，顺序与重构前一致（主文本、标签、注释）。
 FontDips ResolveFontDips(const Style& style) {
-    return FontDips{ style.fontPoint * kDipPerPoint, style.labelFontPoint * kDipPerPoint,
-                     style.commentFontPoint * kDipPerPoint };
+    return FontDips{ style.fontPoint * render_constants::kDipPerPoint, style.labelFontPoint * render_constants::kDipPerPoint,
+                     style.commentFontPoint * render_constants::kDipPerPoint };
 }
 
 /// 测量预编辑文本并确定预编辑行高；即使没有预编辑，行高也保留为 1.2 倍主字号 DIP。
@@ -36,7 +36,7 @@ void MeasureCandidate(TextMeasurer& measurer, const Style& style, const FontDips
         measurer.Measure(candidate.comment, style.commentFontFace, dips.comment, DWRITE_FONT_WEIGHT_NORMAL,
                          item.commentW, item.commentH);
     }
-    const float innerGap = 5.0f;
+    const float innerGap = render_constants::kItemInnerGap;
     item.contentW = item.labelW + (item.labelW > 0 ? innerGap : 0) + item.textW
                   + (item.commentW > 0 ? innerGap : 0) + item.commentW;
     item.itemW = item.contentW + 2 * style.hilitePaddingX;
@@ -77,7 +77,7 @@ void MeasurePageIndicator(TextMeasurer& measurer, const Style& style, const Cont
     if (!layout.pageShown) return;
     const std::wstring page = FormatPageText(context.pageCurrent, context.pageTotal);
     measurer.Measure(page, style.commentFontFace, commentDip, DWRITE_FONT_WEIGHT_NORMAL, layout.pageW, layout.pageH);
-    layout.pageH = std::max(layout.pageH, commentDip * 1.25f) + 4.0f;
+    layout.pageH = std::max(layout.pageH, commentDip * 1.25f) + render_constants::kPageHeightExtra;
 }
 
 /// 按内容与页码测量结果计算窗口宽高及阴影留白，保留原有夹取、最小高度与留白公式。
@@ -89,7 +89,7 @@ void FinishWindowGeometry(const Style& style, float fontDip, PreviewLayout& layo
     if (layout.windowW > style.maxWidth) layout.windowW = style.maxWidth;
     layout.windowH = std::max(height, style.marginY * 2 + fontDip * 2.2f);
     layout.shadowPad = std::ceil(std::max(8.0f, style.shadowRadius
-        + std::max(std::fabs(style.shadowOffsetX), std::fabs(style.shadowOffsetY)) + 2.0f)) + 2.0f;
+        + std::max(std::fabs(style.shadowOffsetX), std::fabs(style.shadowOffsetY)) + render_constants::kShadowCanvasMargin)) + render_constants::kShadowCanvasMargin;
 }
 
 } // namespace

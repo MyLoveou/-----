@@ -8,7 +8,7 @@ namespace ThemePack.Core;
 public static class Ids
 {
     /// <summary>生成 ULID 使用的 Crockford Base32 字母表（不含易混淆的 I、L、O、U）。</summary>
-    private const string Alphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+    
 
     /// <summary>保护 ULID 生成的互斥锁，确保同一毫秒内的生成过程串行且有序。</summary>
     private static readonly object Gate = new();
@@ -32,7 +32,7 @@ public static class Ids
             var chars = new char[26];
             for (var i = 25; i >= 0; i--)
             {
-                chars[i] = Alphabet[(int)(value & 31)];
+                chars[i] = IdConstants.UlidAlphabet[(int)(value & 31)];
                 value >>= 5;
             }
             return new string(chars);

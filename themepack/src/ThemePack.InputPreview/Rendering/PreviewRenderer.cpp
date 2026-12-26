@@ -1,5 +1,5 @@
 #include "PreviewRenderer.h"
-#include "../Utilities/DisplayUnits.h"
+#include "../Constants/RenderConstants.h"
 #include "../Utilities/PageText.h"
 #include "PreviewCanvas.h"
 #include "TextMeasurer.h"
@@ -30,12 +30,12 @@ void PreviewRenderer::DrawShadow(float windowX, float windowY) {
     const Color& shadow = style_.shadow;
     const float radius = style_.cornerRadius;
     if (shadow.a > 0) {
-        for (int layer = 4; layer >= 1; layer--) {
-            const float inflate = layer * 2.4f;
-            const float alpha = shadow.a * (layer == 1 ? 0.34f : 0.10f);
+        for (int layer = render_constants::kShadowLayerCount; layer >= 1; layer--) {
+            const float inflate = layer * render_constants::kShadowInflatePerLayer;
+            const float alpha = shadow.a * (layer == 1 ? render_constants::kShadowBaseAlpha : render_constants::kShadowOuterAlpha);
             FillRound(canvas_.Target(), canvas_.Brush(), windowX + style_.shadowOffsetX - inflate,
-                      windowY + style_.shadowOffsetY - inflate + 1.0f, layout_.windowW + inflate * 2,
-                      layout_.windowH + inflate * 2, radius + inflate * 0.6f,
+                      windowY + style_.shadowOffsetY - inflate + render_constants::kShadowLayerDownOffset, layout_.windowW + inflate * 2,
+                      layout_.windowH + inflate * 2, radius + inflate * render_constants::kShadowCornerInflateFactor,
                       Color{ shadow.r, shadow.g, shadow.b, alpha });
         }
     }
@@ -60,7 +60,7 @@ float PreviewRenderer::DrawPreedit(float innerX, float startY) {
     float y = startY;
     if (!context_.preedit.empty()) {
         DrawTextAt(measurer_, canvas_.Target(), canvas_.Brush(), context_.preedit, style_.fontFace,
-                   style_.fontPoint * kDipPerPoint, DWRITE_FONT_WEIGHT_NORMAL, innerX, y, style_.preeditText);
+                   style_.fontPoint * render_constants::kDipPerPoint, DWRITE_FONT_WEIGHT_NORMAL, innerX, y, style_.preeditText);
         y += layout_.preeditH + style_.spacing;
     }
     return y;
@@ -86,7 +86,7 @@ void PreviewRenderer::DrawVertical(float innerX, float startY) {
             DrawHighlight(innerX, y, item);
         } else {
             FillRound(canvas_.Target(), canvas_.Brush(), innerX, y, item.itemW, item.itemH,
-                      std::max(4.0f, style_.cornerRadius * 0.55f), Color{ 1, 1, 1, 0 });
+                      std::max(render_constants::kCandidateRadiusMin, style_.cornerRadius * render_constants::kCandidateRadiusScale), Color{ 1, 1, 1, 0 });
         }
         DrawItemContent(candidate, item, innerX, y, highlighted);
         y += item.itemH + style_.candidateSpacing;
@@ -111,37 +111,37 @@ void PreviewRenderer::DrawHorizontal(float innerX, float startY) {
 /// 高亮三层：先画向下偏移 3、向右偏移 1 的投影，再画背景，最后沿内缩 0.75 的路径以 1.5 线宽描边。
 void PreviewRenderer::DrawHighlight(float x, float y, const ItemLayout& item) {
     const float radius = style_.cornerRadius;
-    const float itemRadius = std::max(4.0f, radius * 0.55f);
-    FillRound(canvas_.Target(), canvas_.Brush(), x + 1.0f, y + 3.0f, item.itemW, item.itemH, itemRadius,
+    const float itemRadius = std::max(render_constants::kCandidateRadiusMin, radius * render_constants::kCandidateRadiusScale);
+    FillRound(canvas_.Target(), canvas_.Brush(), x + render_constants::kHighlightShadowOffsetX, y + render_constants::kHighlightShadowOffsetY, item.itemW, item.itemH, itemRadius,
               style_.hiliteCandidateShadow);
     FillRound(canvas_.Target(), canvas_.Brush(), x, y, item.itemW, item.itemH, itemRadius, style_.hiliteCandidateBack);
-    StrokeRound(canvas_.Target(), canvas_.Brush(), x + 0.75f, y + 0.75f, item.itemW - 1.5f, item.itemH - 1.5f,
-                std::max(4.0f, radius * 0.55f - 1), style_.hiliteCandidateBorder, 1.5f);
+    StrokeRound(canvas_.Target(), canvas_.Brush(), x + render_constants::kHighlightBorderInset, y + render_constants::kHighlightBorderInset, item.itemW - render_constants::kHighlightBorderWidth, item.itemH - render_constants::kHighlightBorderWidth,
+                std::max(render_constants::kCandidateRadiusMin, radius * render_constants::kCandidateRadiusScale - render_constants::kHighlightBorderRadiusInset), style_.hiliteCandidateBorder, render_constants::kHighlightBorderWidth);
 }
 
 /// 条目内文字从 x + hilitePaddingX 起排：标签（存在时 +5 DIP 间隙）→ 主文本（+5 DIP 间隙）→ 注释，
 /// 三者各自在条目高度内垂直居中；高亮时用高亮配色，主文本加半粗体。
 void PreviewRenderer::DrawItemContent(const Candidate& candidate, const ItemLayout& item, float x, float y,
                                       bool highlighted) {
-    const float fontDip = style_.fontPoint * kDipPerPoint;
+    const float fontDip = style_.fontPoint * render_constants::kDipPerPoint;
     float cx = x + style_.hilitePaddingX;
     const float textY = y + (item.itemH - item.textH) / 2.0f;
     const float labelY = y + (item.itemH - item.labelH) / 2.0f;
     const float commentY = y + (item.itemH - item.commentH) / 2.0f;
     if (item.labelW > 0) {
         DrawTextAt(measurer_, canvas_.Target(), canvas_.Brush(), candidate.label, style_.labelFontFace,
-                   style_.labelFontPoint * kDipPerPoint, DWRITE_FONT_WEIGHT_SEMI_BOLD, cx, labelY,
+                   style_.labelFontPoint * render_constants::kDipPerPoint, DWRITE_FONT_WEIGHT_SEMI_BOLD, cx, labelY,
                    highlighted ? style_.hiliteLabel : style_.label);
-        cx += item.labelW + 5.0f;
+        cx += item.labelW + render_constants::kItemInnerGap;
     }
     DrawTextAt(measurer_, canvas_.Target(), canvas_.Brush(), candidate.text, style_.fontFace, fontDip,
                highlighted ? DWRITE_FONT_WEIGHT_SEMI_BOLD : DWRITE_FONT_WEIGHT_NORMAL, cx, textY,
                highlighted ? style_.hiliteCandidateText : style_.candidateText);
     cx += item.textW;
     if (item.commentW > 0) {
-        cx += 5.0f;
+        cx += render_constants::kItemInnerGap;
         DrawTextAt(measurer_, canvas_.Target(), canvas_.Brush(), candidate.comment, style_.commentFontFace,
-                   style_.commentFontPoint * kDipPerPoint, DWRITE_FONT_WEIGHT_NORMAL, cx, commentY,
+                   style_.commentFontPoint * render_constants::kDipPerPoint, DWRITE_FONT_WEIGHT_NORMAL, cx, commentY,
                    highlighted ? style_.hiliteComment : style_.comment);
     }
 }
@@ -151,7 +151,7 @@ void PreviewRenderer::DrawPageIndicator(float windowX, float windowY) {
     if (!layout_.pageShown) return;
     const std::wstring page = FormatPageText(context_.pageCurrent, context_.pageTotal);
     DrawTextAt(measurer_, canvas_.Target(), canvas_.Brush(), page, style_.commentFontFace,
-               style_.commentFontPoint * kDipPerPoint, DWRITE_FONT_WEIGHT_NORMAL,
+               style_.commentFontPoint * render_constants::kDipPerPoint, DWRITE_FONT_WEIGHT_NORMAL,
                windowX + layout_.windowW - style_.marginX - layout_.pageW,
-               windowY + layout_.windowH - style_.marginY - layout_.pageH + 2.0f, style_.comment);
+               windowY + layout_.windowH - style_.marginY - layout_.pageH + render_constants::kPageTextOffsetY, style_.comment);
 }

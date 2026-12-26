@@ -5,8 +5,6 @@ namespace ThemePack.Supervisor;
 /// <summary>启动恢复：在加载状态前把未完成事务与 profile.apply 操作按各自前置快照恢复。</summary>
 public sealed partial class SupervisorRuntime
 {
-    /// <summary>已提交、已回滚、已中止或已失败的实时变更状态，视为终态无需恢复。</summary>
-    private static readonly string[] TerminalOpStates = [OpStates.Committed, OpStates.RolledBack, OpStates.Aborted, OpStates.Failed];
 
     /// <summary>扫描事务与实时变更目录，恢复所有非终态记录并记录恢复统计日志。</summary>
     private Task RecoverUnfinishedAsync()
@@ -47,7 +45,7 @@ public sealed partial class SupervisorRuntime
         {
             var opId = Path.GetFileNameWithoutExtension(file);
             var op = _store.LoadOp(opId);
-            if (op == null || TerminalOpStates.Contains(op.State)) continue;
+            if (op == null || WorkerSupervisionConstants.TerminalOpStates.Contains(op.State)) continue;
             RecoverOp(op);
             recovered++;
         }

@@ -7,8 +7,6 @@ namespace ThemePack.Supervisor;
 /// <summary>进程指标工具：按进程号采样 CPU/内存/句柄/线程数，并把采样行写成固定列顺序的 CSV 文件。</summary>
 public static class ProcessMetrics
 {
-    /// <summary>指标 CSV 的表头列名，与 <c>FormatRow</c> 的列顺序保持一致。</summary>
-    private const string CsvHeader = "sampledAt,name,pid,surface,generation,kind,cpuTotalMs,workingSetBytes,privateBytes,handles,threads";
 
     /// <summary>采样指定进程的指标；进程不存在或访问被拒绝时返回 null。</summary>
     /// <param name="pid">目标进程号。</param>
@@ -49,7 +47,7 @@ public static class ProcessMetrics
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var sb = new StringBuilder();
-        sb.AppendLine(CsvHeader);
+        sb.AppendLine(MetricsConstants.CsvHeader);
         foreach (var r in rows) sb.AppendLine(FormatRow(r));
         AtomicFile.WriteAllText(path, sb.ToString());
     }

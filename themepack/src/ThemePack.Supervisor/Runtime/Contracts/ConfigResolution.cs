@@ -20,7 +20,7 @@ public sealed partial class SupervisorRuntime
             if (profile.Overrides.TryGetValue(spec.OptionId, out var je))
                 value = S0Options.CoerceValue(spec.OptionId, je);
             options[spec.OptionId] = value;
-            if (spec.OptionId == S0Options.WidgetsFontSize && value is double d) fontSize = d;
+            if (spec.OptionId == S0OptionIds.WidgetsFontSize && value is double d) fontSize = d;
         }
         var config = new Dictionary<string, object?>
         {

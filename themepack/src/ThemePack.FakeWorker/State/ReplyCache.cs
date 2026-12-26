@@ -3,8 +3,6 @@ namespace ThemePack.FakeWorker;
 /// <summary>6 个状态变更方法的已完成终态回复缓存（最近 128 个 messageId），用于重复 messageId 重放。</summary>
 internal sealed class ReplyCache
 {
-    /// <summary>最多缓存的终态回复条数；超过后按 FIFO 淘汰最旧 messageId。</summary>
-    private const int Capacity = 128;
 
     /// <summary>messageId → 终态回复的映射。</summary>
     private readonly Dictionary<string, WorkerReply> _replies = new(StringComparer.Ordinal);
@@ -36,7 +34,7 @@ internal sealed class ReplyCache
         if (_replies.ContainsKey(messageId)) return;
         _replies[messageId] = reply;
         _order.Enqueue(messageId);
-        while (_order.Count > Capacity)
+        while (_order.Count > FakeWorkerLimits.ReplyCacheCapacity)
         {
             var evicted = _order.Dequeue();
             _replies.Remove(evicted);

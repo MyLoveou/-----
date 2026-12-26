@@ -159,7 +159,7 @@ public sealed class HappyPathScenario
         _recorder.Check("profile.apply commits new profile revision", status.GetProperty("active").GetProperty("profileRevision").GetInt32() == revisionBefore + 1);
         _recorder.Check("profile.apply advances stateEpoch", status.GetProperty("active").GetProperty("stateEpoch").GetInt32() == epochBefore + 1);
         _recorder.Check("profile.apply keeps workers (no restart)", pidsBefore.SequenceEqual(_sup.SnapshotWorkers().Select(worker => worker.Pid).OrderBy(pid => pid)));
-        _recorder.Check("profile override persisted", status.GetProperty("profile").GetProperty("overrides").TryGetProperty(S0Options.WallpaperPlaybackRate, out var rate) && Math.Abs(rate.GetDouble() - 1.25) < 0.0001);
+        _recorder.Check("profile override persisted", status.GetProperty("profile").GetProperty("overrides").TryGetProperty(S0OptionIds.WallpaperPlaybackRate, out var rate) && Math.Abs(rate.GetDouble() - 1.25) < 0.0001);
         EvidenceCopier.CopyMetrics(_sup, _paths.OutDir, "after-profile-apply", "metrics-after-profile-apply.csv");
     }
 
@@ -167,7 +167,7 @@ public sealed class HappyPathScenario
     private static ProfileApplyParams CreatePlaybackRateProfileParams(int expectedRevision, double value) => new()
     {
         ExpectedRevision = expectedRevision,
-        Changes = new() { new OptionChange { OptionId = S0Options.WallpaperPlaybackRate, Value = JsonSerializer.SerializeToElement(value) } },
+        Changes = new() { new OptionChange { OptionId = S0OptionIds.WallpaperPlaybackRate, Value = JsonSerializer.SerializeToElement(value) } },
     };
 
     /// <summary>强杀 widgets worker：等待自动重启日志与替代进程，检查 Active 不变量和新 PID，并采集指标证据。</summary>

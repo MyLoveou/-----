@@ -1,0 +1,28 @@
+== src/ThemePack.Core/Constants
+  Catalog\ApplyModes.cs  (11 lines)
+  Catalog\OpKinds.cs  (20 lines)
+  Catalog\OpStates.cs  (29 lines)
+  Catalog\Surfaces.cs  (23 lines)
+  Catalog\TxKinds.cs  (23 lines)
+  Catalog\TxStates.cs  (35 lines)
+  ErrorCodes.cs  (131 lines)
+  Fake\FakeFaults.cs  (41 lines)
+  Fake\FakeWorkerEnv.cs  (38 lines)
+  IdConstants.cs  (8 lines)
+  Protocol\ProtocolVersions.cs  (8 lines)
+  S0\S0OptionIds.cs  (14 lines)
+  SerializationDefaults.cs  (20 lines)
+== src/ThemePack.Supervisor/Constants
+  JobObjectConstants.cs  (11 lines)
+  MetricsConstants.cs  (8 lines)
+  SupervisorDefaults.cs  (31 lines)
+  WorkerSupervisionConstants.cs  (17 lines)
+== src/ThemePack.FakeWorker/Constants
+  FakeWorkerEnvironmentRequirements.cs  (24 lines)
+  FakeWorkerLimits.cs  (20 lines)
+  WorkerExitCodes.cs  (20 lines)
+  WorkerStates.cs  (17 lines)
+== src/ThemePack.S0Harness/Constants
+  HarnessJson.cs  (15 lines)
+== src/ThemePack.InputPreview/Constants
+  RenderConstants.h  (61 lines)

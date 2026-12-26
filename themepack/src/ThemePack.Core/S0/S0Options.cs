@@ -5,21 +5,15 @@ namespace ThemePack.Core;
 /// <summary>S0 假主题的选项目录，提供选项规格查找、默认值读取与取值校验/转换。</summary>
 public static class S0Options
 {
-    /// <summary>壁纸播放速率选项标识（number 类型，in-place 应用）。</summary>
-    public const string WallpaperPlaybackRate = "wallpaper.playback-rate";
 
-    /// <summary>小组件时钟格式选项标识（string 类型，in-place 应用）。</summary>
-    public const string WidgetsClockFormat = "widgets.clock-format";
 
-    /// <summary>小组件字号选项标识（number 类型，rebuild 应用）。</summary>
-    public const string WidgetsFontSize = "widgets.theme-font-size";
 
     /// <summary>全部 S0 选项规格，顺序为播放速率、时钟格式、字号。</summary>
     public static readonly IReadOnlyList<S0OptionSpec> All =
     [
-        new S0OptionSpec { OptionId = WallpaperPlaybackRate, Surface = Surfaces.Wallpaper, Pointer = "/options/playbackRate", ApplyMode = ApplyModes.InPlace, ValueKind = "number", DefaultValue = JsonSerializer.SerializeToElement(1.0) },
-        new S0OptionSpec { OptionId = WidgetsClockFormat, Surface = Surfaces.Widgets, Pointer = "/options/clockFormat", ApplyMode = ApplyModes.InPlace, ValueKind = "string", DefaultValue = JsonSerializer.SerializeToElement("24h") },
-        new S0OptionSpec { OptionId = WidgetsFontSize, Surface = Surfaces.Widgets, Pointer = "/typography/fontSize", ApplyMode = ApplyModes.Rebuild, ValueKind = "number", DefaultValue = JsonSerializer.SerializeToElement(14) },
+        new S0OptionSpec { OptionId = S0OptionIds.WallpaperPlaybackRate, Surface = Surfaces.Wallpaper, Pointer = "/options/playbackRate", ApplyMode = ApplyModes.InPlace, ValueKind = "number", DefaultValue = JsonSerializer.SerializeToElement(1.0) },
+        new S0OptionSpec { OptionId = S0OptionIds.WidgetsClockFormat, Surface = Surfaces.Widgets, Pointer = "/options/clockFormat", ApplyMode = ApplyModes.InPlace, ValueKind = "string", DefaultValue = JsonSerializer.SerializeToElement("24h") },
+        new S0OptionSpec { OptionId = S0OptionIds.WidgetsFontSize, Surface = Surfaces.Widgets, Pointer = "/typography/fontSize", ApplyMode = ApplyModes.Rebuild, ValueKind = "number", DefaultValue = JsonSerializer.SerializeToElement(14) },
     ];
 
     /// <summary>按选项标识查找选项规格。</summary>

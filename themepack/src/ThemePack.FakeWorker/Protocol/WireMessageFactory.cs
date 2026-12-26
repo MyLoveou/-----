@@ -16,7 +16,7 @@ internal static class WireMessageFactory
         Surface = opt.Surface,
         ProviderId = opt.ProviderId,
         ProviderVersion = opt.ProviderVersion,
-        ProtocolVersions = new List<string> { Wire.ProtocolVersion },
+        ProtocolVersions = new List<string> { ProtocolVersions.V1 },
         Capabilities = new List<WorkerCapability>
         {
             new() { Id = "fake." + opt.Surface, Version = "1.0.0" },

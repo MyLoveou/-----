@@ -8,17 +8,12 @@ namespace ThemePack.Core;
 /// <summary>ThemePack 的 JSON 约定（camelCase、忽略 null、读取忽略大小写）以及摘要与编码工具。</summary>
 public static class TpJson
 {
-    /// <summary>默认 JSON 序列化选项：camelCase 命名、读取大小写不敏感、忽略 null、不缩进。</summary>
-    public static readonly JsonSerializerOptions Options = new()
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        PropertyNameCaseInsensitive = true,
-        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-        WriteIndented = false,
-    };
+    /// <summary>默认 JSON 序列化选项的只读入口；实际定义在 SerializationDefaults。</summary>
+    public static JsonSerializerOptions Options => SerializationDefaults.Options;
 
     /// <summary>状态文件落盘使用的 JSON 序列化选项：沿用默认约定并启用缩进。</summary>
-    public static readonly JsonSerializerOptions FileOptions = new(Options) { WriteIndented = true };
+    /// <summary>状态文件 JSON 序列化选项的只读入口；实际定义在 SerializationDefaults。</summary>
+    public static JsonSerializerOptions FileOptions => SerializationDefaults.FileOptions;
 
     /// <summary>将对象序列化为 JSON 字符串。</summary>
     /// <typeparam name="T">要序列化的对象类型。</typeparam>

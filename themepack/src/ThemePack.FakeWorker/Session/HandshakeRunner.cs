@@ -6,8 +6,6 @@ namespace ThemePack.FakeWorker;
 /// <summary>执行 hello → welcome 握手：发送 hello、等待 welcome、核对 workerId/sessionId，并暂存提前到达的请求。</summary>
 internal sealed class HandshakeRunner
 {
-    /// <summary>等待 welcome 的超时秒数。</summary>
-    private const int WelcomeTimeoutSeconds = 10;
 
     /// <summary>worker 配置（身份与期望 sessionId）。</summary>
     private readonly FakeWorkerOptions _opt;
@@ -58,7 +56,7 @@ internal sealed class HandshakeRunner
 
         var helloEnvelope = await SendHelloAsync().ConfigureAwait(false);
         using var handshakeCts = CancellationTokenSource.CreateLinkedTokenSource(_shutdownToken);
-        handshakeCts.CancelAfter(TimeSpan.FromSeconds(WelcomeTimeoutSeconds));
+        handshakeCts.CancelAfter(TimeSpan.FromSeconds(FakeWorkerLimits.WelcomeTimeoutSeconds));
 
         while (true)
         {

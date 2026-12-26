@@ -1,4 +1,4 @@
-﻿# S1 raw-input VM typing scripts (experiment only)
+# S1 raw-input VM typing scripts (experiment only)
 
 These scripts are the minimal retained set for reproducing `../evidence/s1-raw-input-01/` in the isolated VM. They are test harnesses, not product code. They run in the logged-in console session via scheduled tasks (`/IT`) because PowerShell Direct runs in session 0.
 

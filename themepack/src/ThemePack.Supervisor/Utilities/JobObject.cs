@@ -17,12 +17,6 @@ public sealed class JobObject : IDisposable
     /// <summary>是否已释放：true 表示句柄已关闭，后续操作直接失败或忽略。</summary>
     private bool _disposed;
 
-    /// <summary>作业对象限制标志：作业句柄关闭时终止所有关联进程。</summary>
-    private const uint JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE = 0x2000;
-
-    /// <summary>SetInformationJobObject 使用的扩展限制信息类别编号。</summary>
-    private const int JobObjectExtendedLimitInfoClass = 9;
-
     /// <summary>用已创建的作业句柄构造封装对象。</summary>
     /// <param name="handle">作业对象内核句柄。</param>
     private JobObject(IntPtr handle) => _handle = handle;
@@ -55,9 +49,9 @@ public sealed class JobObject : IDisposable
         {
             Marshal.StructureToPtr(new JobObjectExtendedLimitInformation(), ptr, false);
             var info = Marshal.PtrToStructure<JobObjectExtendedLimitInformation>(ptr);
-            info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+            info.BasicLimitInformation.LimitFlags = JobObjectConstants.KillOnJobClose;
             Marshal.StructureToPtr(info, ptr, false);
-            if (!SetInformationJobObject(job, JobObjectExtendedLimitInfoClass, ptr, (uint)size))
+            if (!SetInformationJobObject(job, JobObjectConstants.ExtendedLimitInformationClass, ptr, (uint)size))
                 throw new Win32Exception(Marshal.GetLastWin32Error());
         }
         finally

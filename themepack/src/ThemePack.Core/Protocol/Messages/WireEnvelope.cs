@@ -5,8 +5,8 @@ namespace ThemePack.Core;
 /// <summary>worker 与控制通道统一的消息信封，承载请求、响应与事件的路由、关联和负载信息。</summary>
 public sealed class WireEnvelope
 {
-    /// <summary>协议版本，默认取 Wire.ProtocolVersion。</summary>
-    public string ProtocolVersion { get; set; } = Wire.ProtocolVersion;
+    /// <summary>协议版本，默认取 ProtocolVersions.V1。</summary>
+    public string ProtocolVersion { get; set; } = ProtocolVersions.V1;
 
     /// <summary>信封类型：request、response 或 event。</summary>
     public string Kind { get; set; } = "request";

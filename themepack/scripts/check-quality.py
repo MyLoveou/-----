@@ -7,6 +7,8 @@ Rules enforced (see docs/CODE_STYLE.md):
   2. C# class-level fields/properties/constants/methods/constructors carry an XML doc
      comment immediately before (attributes/blank lines allowed in between).
   3. each C# source file under src/ has at most one top-level type (partial files each one).
+  4. constants live in a Constants/ directory: no C# const (or primitive/array/TimeSpan static readonly)
+     outside a Constants folder, and no C++ constexpr outside Constants/.
 Usage: python scripts/check-quality.py [--json]
 Exit: 0 clean, 1 violations, 2 usage.
 """
@@ -331,6 +333,41 @@ def cs_member_comment_violations(path: Path) -> list[dict]:
     return out
 
 
+CS_SIMPLE_RW_RE = re.compile(
+    r"\bstatic\s+readonly\s+(?P<type>[A-Za-z_][\w<>?,.\[\]]*)\s+(?P<name>[A-Za-z_]\w*)\s*="
+)
+CS_SIMPLE_TYPES = {"string", "bool", "byte", "sbyte", "short", "ushort", "int", "uint", "long", "ulong", "float", "double", "decimal", "char", "TimeSpan"}
+
+
+def constant_violations(path: Path) -> list[dict]:
+    """Flag constants defined outside a Constants/ directory (C# const / simple static readonly; C++ constexpr)."""
+    if "Constants" in path.parts:
+        return []
+    out = []
+    for idx, raw in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        code = strip_for_scan(raw)
+        stripped = code.strip()
+        if not stripped or stripped.startswith(("//", "/*", "*", "#")):
+            continue
+        if path.suffix == ".cs":
+            if re.search(r"\bconst\b", code):
+                out.append({"file": rel_path(path), "line": idx, "kind": "C# const", "text": stripped[:120]})
+                continue
+            m = CS_SIMPLE_RW_RE.search(code)
+            if m:
+                typ = m.group("type").strip()
+                if typ in CS_SIMPLE_TYPES or typ.endswith("[]"):
+                    out.append({"file": rel_path(path), "line": idx, "kind": "C# static readonly constant", "text": stripped[:120]})
+        elif path.suffix in (".cpp", ".h", ".hpp") and re.search(r"\bconstexpr\b", code):
+            out.append({"file": rel_path(path), "line": idx, "kind": "C++ constexpr", "text": stripped[:120]})
+    return out
+
+
+def rel_path(path: Path) -> str:
+    """Return a stable repository-relative path string."""
+    return path.relative_to(ROOT).as_posix()
+
+
 def top_level_types(path: Path) -> list[str]:
     names = []
     for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -345,7 +382,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
-    long_funcs, comment_missing, type_files = [], [], []
+    long_funcs, comment_missing, type_files, constant_bad = [], [], [], []
     cs_files = scan_files((".cs",))
     cpp_files = scan_files((".cpp", ".h", ".hpp"))
     for f in cs_files:
@@ -356,6 +393,7 @@ def main() -> int:
                 long_funcs.append({"file": rel, "name": name, "start": start, "end": end, "lines": span})
         for v in cs_member_comment_violations(f):
             comment_missing.append({"file": rel, **v})
+        constant_bad.extend(constant_violations(f))
         if rel.startswith("src/"):
             names = top_level_types(f)
             if len(names) > 1:
@@ -366,10 +404,11 @@ def main() -> int:
             span = end - start + 1
             if span > MAX_LINES:
                 long_funcs.append({"file": rel, "name": name, "start": start, "end": end, "lines": span})
+        constant_bad.extend(constant_violations(f))
     report = {
         "root": str(ROOT), "maxLines": MAX_LINES,
-        "counts": {"csFiles": len(cs_files), "cppFiles": len(cpp_files), "longFunctions": len(long_funcs), "commentViolations": len(comment_missing), "multiTypeFiles": len(type_files)},
-        "longFunctions": long_funcs, "commentViolations": comment_missing, "multiTypeFiles": type_files,
+        "counts": {"csFiles": len(cs_files), "cppFiles": len(cpp_files), "longFunctions": len(long_funcs), "commentViolations": len(comment_missing), "multiTypeFiles": len(type_files), "constantViolations": len(constant_bad)},
+        "longFunctions": long_funcs, "commentViolations": comment_missing, "multiTypeFiles": type_files, "constantViolations": constant_bad,
     }
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -386,7 +425,10 @@ def main() -> int:
         print(f"  src C# files with >1 top-level type: {len(type_files)}")
         for it in type_files:
             print(f"    {it['file']}: {', '.join(it['types'])}")
-    return 0 if not long_funcs and not comment_missing and not type_files else 1
+        print(f"  constants outside Constants/: {len(constant_bad)}")
+        for it in constant_bad:
+            print(f"    {it['file']}:{it['line']} [{it['kind']}] {it['text']}")
+    return 0 if not long_funcs and not comment_missing and not type_files and not constant_bad else 1
 
 
 if __name__ == "__main__":

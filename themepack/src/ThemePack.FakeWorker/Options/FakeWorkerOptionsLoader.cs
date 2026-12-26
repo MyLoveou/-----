@@ -6,22 +6,9 @@ namespace ThemePack.FakeWorker;
 /// <summary>从环境变量读取、校验并组装 <see cref="FakeWorkerOptions"/>；错误信息不泄露变量值。</summary>
 internal static class FakeWorkerOptionsLoader
 {
-    /// <summary>安全 surface 标识正则：仅允许字母、数字、下划线和连字符，长度 1..64。</summary>
-    private static readonly Regex SafeSurfacePattern = new("^[A-Za-z0-9_-]{1,64}$", RegexOptions.CultureInvariant);
+    /// <summary>按集中定义的 SafeSurfacePattern 预编译的安全 surface 正则（仅构造一次）。</summary>
+    private static readonly Regex SafeSurfacePattern = new(FakeWorkerEnvironmentRequirements.SafeSurfacePattern, RegexOptions.CultureInvariant);
 
-    /// <summary>必填环境变量清单（字段名, 环境变量名），用于一次性报告所有缺失项。</summary>
-    private static readonly (string Key, string EnvVar)[] RequiredVariables =
-    {
-        ("pipe", FakeWorkerEnv.Pipe),
-        ("workerId", FakeWorkerEnv.WorkerId),
-        ("bootId", FakeWorkerEnv.BootId),
-        ("surface", FakeWorkerEnv.Surface),
-        ("providerId", FakeWorkerEnv.ProviderId),
-        ("providerVersion", FakeWorkerEnv.ProviderVersion),
-        ("role", FakeWorkerEnv.Role),
-        ("session", FakeWorkerEnv.SessionId),
-        ("externalDir", FakeWorkerEnv.ExternalDir),
-    };
 
     /// <summary>加载入口：先一次性检查所有必填变量，再读取并校验具体配置。</summary>
     /// <param name="options">加载成功时的配置；失败时为 null。</param>
@@ -32,7 +19,7 @@ internal static class FakeWorkerOptionsLoader
         options = null;
         error = "";
 
-        var missing = RequiredVariables
+        var missing = FakeWorkerEnvironmentRequirements.RequiredVariables
             .Where(r => EnvReader.IsBlank(EnvReader.Get(r.EnvVar)))
             .Select(r => r.EnvVar)
             .ToList();

@@ -5,8 +5,6 @@ namespace ThemePack.Core;
 /// <summary>v0 原型阶段的 worker 与控制消息协议入口；S0 只实现 spike 所需的子集，最终协议帧以设计契约（03 文档）为准。</summary>
 public static class Wire
 {
-    /// <summary>当前 worker 协议版本。</summary>
-    public const string ProtocolVersion = "1.0";
 
     /// <summary>将对象序列化为协议负载的 JSON 元素。</summary>
     /// <param name="value">要序列化的负载对象。</param>

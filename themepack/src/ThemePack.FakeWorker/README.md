@@ -5,12 +5,13 @@
 输入法、注册表、系统配置或网络。管道 server、ACL、Job Object、超时与重试都由 Supervisor 负责。
 
 - 目标框架：`net10.0-windows`；只引用 `ThemePack.Core`。
-- 入口：`Program.cs`；契约模型：Core `S0/FakeWorkerEnv.cs`、`S0/FakeFaults.cs`。
+- 入口：`Program.cs`；契约常量：Core `Constants/Fake/FakeWorkerEnv.cs`、`Constants/Fake/FakeFaults.cs`。
 
 ## 目录结构
 
 - `Program.cs`：进程入口（启动故障检查 → 加载配置 → 日志 → 连接管道 → 运行会话）。
-- `Options/`：`FakeWorkerOptions`、`FakeWorkerOptionsLoader`（环境变量读取/校验/脱敏清单）、`WorkerExitCodes`。
+- `Constants/`：`WorkerExitCodes`（退出码）、`WorkerStates`（状态字面量）、`FakeWorkerLimits`（超时/缓存/行长上限）、`FakeWorkerEnvironmentRequirements`（surface 正则模式与必填变量清单）。
+- `Options/`：`FakeWorkerOptions`、`FakeWorkerOptionsLoader`（环境变量读取/校验/脱敏清单）。
 - `Models/`：一个 DTO/快照一个文件（describe/prepare/commit/applyDelta/pause/resume/health/stop 的 payload、
   `FakeExternalState`、`GenerationSnapshot`、`ConfigSnapshot`）。
 - `Protocol/`：`WorkerReply`、`OutboundEvent`、`OperationOutcome`、`RawJson`、`PayloadCodec`、
@@ -19,7 +20,7 @@
   （hello/welcome 握手）、`TransportChannel`（写锁、sequence、stop ack、关闭清理）；
   `Session/Handlers/` 按业务动作拆分 prepare/commit/rollback/applyDelta/pause-resume。
 - `State/`：`WorkerState`（状态机与覆盖式暂停原因）、`ReplyCache`（重复 messageId 的终态缓存）、
-  `MutationQueue`（按接收顺序串行的异步链）、`WorkerStates`（状态字面常量）。
+  `MutationQueue`（按接收顺序串行的异步链）。
 - `Faults/`：`FaultErrors`（故障注入的固定错误对象）；`Logging/`：`WorkerLog`、`SecretRedactor`；
   `Storage/`：`ConfigReader`、`ExternalStateStore`；`Utilities/`：`EnvReader`、`WorkerErrorFactory`。
 - `tools/check-function-length.py`：保守统计方法/构造函数/属性跨度（签名到闭合花括号/分号，含中间注释与空行），

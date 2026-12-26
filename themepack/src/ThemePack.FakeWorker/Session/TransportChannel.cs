@@ -67,7 +67,7 @@ internal sealed class TransportChannel
     private WireEnvelope StampOutbound(WireEnvelope envelope)
     {
         // Caller must hold _writeGate.
-        envelope.ProtocolVersion = Wire.ProtocolVersion;
+        envelope.ProtocolVersion = ProtocolVersions.V1;
         envelope.Sequence = ++_sequence;
         envelope.From = _opt.WorkerId;
         envelope.To = "supervisor";

@@ -33,11 +33,11 @@ internal sealed class HostArguments
         {
             DataRoot = DataRoot,
             StartControlServer = true,
-            HandshakeTimeout = TimeSpan.FromSeconds(4),
-            PrepareTimeout = TimeSpan.FromSeconds(2),
-            CommitTimeout = TimeSpan.FromMilliseconds(1500),
-            FirstFrameTimeout = TimeSpan.FromSeconds(1),
-            StopTimeout = TimeSpan.FromMilliseconds(800),
+            HandshakeTimeout = SupervisorDefaults.HostHandshakeTimeout,
+            PrepareTimeout = SupervisorDefaults.HostPrepareTimeout,
+            CommitTimeout = SupervisorDefaults.HostCommitTimeout,
+            FirstFrameTimeout = SupervisorDefaults.HostFirstFrameTimeout,
+            StopTimeout = SupervisorDefaults.HostStopTimeout,
         };
         foreach (var kv in Faults) options.Faults[kv.Key] = kv.Value;
         return options;

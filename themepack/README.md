@@ -48,17 +48,18 @@ dotnet run --project src\ThemePack.S0Harness\ThemePack.S0Harness.csproj -- --out
 
 | 路径 | 内容 |
 | --- | --- |
-| `src/ThemePack.Core/` | S0 共享模型/协议/ID/错误码/假主题目录（**原型子集**，不是 `设计/数据模型/` 的完整实现） |
-| `src/ThemePack.Supervisor/` | `Runtime/`（`SupervisorRuntime` partial：事务/恢复/监控/状态等）、`Workers/`、`Control/`、`State/`、`Options/`、`Utilities/`（含 `JobObject`）、`Hosting/Program.cs` 独立 host |
+| `src/ThemePack.Core/` | S0 共享模型/协议/ID/假主题目录（**原型子集**）；**所有常量在 `Constants/`**（`ErrorCodes`、`Catalog/` 枚举值、`Protocol/`、`Fake/`、`S0OptionIds`、`IdConstants`、`SerializationDefaults`） |
+| `src/ThemePack.Supervisor/` | `Runtime/`（`SupervisorRuntime` partial：事务/恢复/监控/状态等）、`Workers/`、`Control/`、`State/`、`Options/`、`Utilities/`、**`Constants/`**（JobObject/PID 指标/自动重启/Supervisor 默认超时）、`Hosting/Program.cs` 独立 host |
 | `src/ThemePack.FakeWorker/` | 独立 fake worker 进程；协议与故障注入；详见其 [README](src/ThemePack.FakeWorker/README.md) |
 | `src/ThemePack.S0Harness/` | 证据 harness（真实 control pipe + mock 外部状态 + 故障场景 + 自动重启检查；`--context host/vm`） |
 | `tests/ThemePack.S0.Tests/` | **26** 个 xUnit（happy path、故障、Profile、并发、三出口、重启、worker 直连、独立 host、Job、自动重启、SafeMode、强杀恢复） |
 | `experiments/poc-s0/` | 证据与完成度对照：[README](experiments/poc-s0/README.md)；`evidence/local-07/`、`evidence/vm-03/`；VM 复跑脚本 [vm/README](experiments/poc-s0/vm/README.md) |
 | `src/ThemePack.InputPreview/` | **S1 切片**：自研候选窗渲染器 + 只读 PNG 预览 harness（C++17 / D2D / DWrite / WIC；无 ATL/Boost） |
 | `experiments/poc-s1/` | S1 第一切片证据/输入/Weasel 接缝研究：[README](experiments/poc-s1/README.md)；`evidence/preview-local-01/`、`evidence/preview-vm-01/`；VM 复跑脚本 [vm/README](experiments/poc-s1/vm/README.md) |
-| `scripts/` | `run-s0.ps1`、`dotnet-install.ps1`、`build-s1-preview.ps1`（MSVC）、`run-s1-matrix.ps1` |
-| `docs/CODE_STYLE.md` | **代码规范**：模型一文件一型、字段/方法注释、工具封装、函数 ≤50 行、目录分层、自动门禁与回归要求 |
+| `scripts/` | `run-s0.ps1`、`dotnet-install.ps1`、`build-s1-preview.ps1`（MSVC）、`run-s1-matrix.ps1`、`check-quality.py`（含常量目录门禁） |
+| `docs/CODE_STYLE.md` | **代码规范**：模型一文件一型、**常量统一放 `Constants/`**、字段/方法注释、工具封装、函数 ≤50 行、目录分层、自动门禁与回归要求 |
 | `experiments/refactor-20261227/` | 代码质量重构验证：`quality-final.txt`、`preview-png-hash-compare.txt`、`verification.txt`、README（五条要求对照 + 行为差异审计） |
+| `experiments/refactor-constants-20261227/` | 常量目录化验证：`Constants/` 清单、`quality-final.txt`、`preview-png-hash-compare.txt`、README（规则/迁移对照） |
 | `global.json` / `Directory.Build.props` | SDK pin、编译器设置 |
 
 设计依据：[06 落地方案与验证计划](../设计/06-落地方案与验证计划.md)、[03 架构与协议](../设计/03-系统架构与进程协议.md)、[02 领域/数据契约](../设计/02-领域模型与数据契约.md)、[14 数据模型](../设计/14-数据模型详细设计.md)、[S0 证据与差距](experiments/poc-s0/README.md)。

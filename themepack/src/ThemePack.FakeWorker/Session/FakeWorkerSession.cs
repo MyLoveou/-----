@@ -12,8 +12,6 @@ namespace ThemePack.FakeWorker;
 /// </summary>
 internal sealed class FakeWorkerSession
 {
-    /// <summary>入站协议行的最大字符数；超过视为坏行并以退出码 4 结束。</summary>
-    private const int MaxIncomingLineChars = 4 * 1024 * 1024;
 
     /// <summary>worker 进程配置（fault/surface 等）。</summary>
     private readonly FakeWorkerOptions _opt;
@@ -159,7 +157,7 @@ internal sealed class FakeWorkerSession
             _log.Error("protocol", "empty line received from supervisor; closing");
             return WorkerExitCodes.BadLine;
         }
-        if (line.Length > MaxIncomingLineChars)
+        if (line.Length > FakeWorkerLimits.MaxIncomingLineChars)
         {
             _log.Error("protocol", "incoming line exceeds safety limit; closing");
             return WorkerExitCodes.BadLine;

@@ -9,8 +9,6 @@ namespace ThemePack.FakeWorker;
 /// </summary>
 internal static class Program
 {
-    /// <summary>连接 Supervisor 管道的超时秒数。</summary>
-    private const int ConnectTimeoutSeconds = 5;
 
     /// <summary>进程入口：启动故障检查 → 加载配置 → 打开日志 → 连接管道 → 运行会话。</summary>
     /// <param name="args">命令行参数（S0 不使用，全部配置来自环境变量）。</param>
@@ -67,7 +65,7 @@ internal static class Program
     {
         try
         {
-            using var connectCts = new CancellationTokenSource(TimeSpan.FromSeconds(ConnectTimeoutSeconds));
+            using var connectCts = new CancellationTokenSource(TimeSpan.FromSeconds(FakeWorkerLimits.ConnectTimeoutSeconds));
             await pipe.ConnectAsync(connectCts.Token).ConfigureAwait(false);
             return true;
         }

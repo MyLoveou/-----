@@ -5,8 +5,6 @@ namespace ThemePack.FakeWorker;
 /// <summary>状态变更处理器的公共依赖与挂起/失败辅助；所有处理器都在 stateGate 内被调用。</summary>
 internal abstract class OperationHandlerBase
 {
-    /// <summary>挂起故障的最短等待秒数（等待 60s 后释放状态队列，但仍不回复）。</summary>
-    private const int HangSeconds = 60;
 
     /// <summary>worker 进程配置（fault/surface 等）。</summary>
     protected readonly FakeWorkerOptions Options;
@@ -54,7 +52,7 @@ internal abstract class OperationHandlerBase
     {
         try
         {
-            await Task.Delay(TimeSpan.FromSeconds(HangSeconds), ShutdownToken).ConfigureAwait(false);
+            await Task.Delay(TimeSpan.FromSeconds(FakeWorkerLimits.HangSeconds), ShutdownToken).ConfigureAwait(false);
         }
         catch (OperationCanceledException)
         {

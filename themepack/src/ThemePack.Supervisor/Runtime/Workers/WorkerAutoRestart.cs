@@ -5,11 +5,6 @@ namespace ThemePack.Supervisor;
 /// <summary>工作进程崩溃监控与自动重启：检测死亡进程、按退避策略重试拉起，耗尽后进入安全模式。</summary>
 public sealed partial class SupervisorRuntime
 {
-    /// <summary>单个工作进程自动重启的最大尝试次数。</summary>
-    private const int AutoRestartMaxAttempts = 3;
-
-    /// <summary>自动重启的基础退避时长，按尝试次数线性增长。</summary>
-    private static readonly TimeSpan AutoRestartBackoff = TimeSpan.FromMilliseconds(120);
 
     /// <summary>周期检查活动工作进程存活状态，并在写闸门内逐个尝试自动重启。</summary>
     /// <param name="ct">监控循环的取消令牌。</param>
@@ -47,15 +42,15 @@ public sealed partial class SupervisorRuntime
     /// <param name="ct">重启流程的取消令牌。</param>
     private async Task RestartWorkerWithRetryAsync(WorkerProcess old, CancellationToken ct)
     {
-        for (var attempt = 1; attempt <= AutoRestartMaxAttempts; attempt++)
+        for (var attempt = 1; attempt <= WorkerSupervisionConstants.AutoRestartMaxAttempts; attempt++)
         {
             if (_stopping || ct.IsCancellationRequested) return;
             _store.Log.Write("worker.auto-restart.attempt", new { surface = old.Surface, attempt, oldPid = old.Pid, oldWorkerId = old.WorkerId });
             var outcome = await TryRestartWorkerAsync(old, attempt, ct);
             if (outcome != false) return;
-            if (attempt < AutoRestartMaxAttempts)
+            if (attempt < WorkerSupervisionConstants.AutoRestartMaxAttempts)
             {
-                try { await Task.Delay(AutoRestartBackoff * attempt, ct); } catch { return; }
+                try { await Task.Delay(WorkerSupervisionConstants.AutoRestartBackoff * attempt, ct); } catch { return; }
             }
         }
         await ExhaustAutoRestartAsync(old);
@@ -139,7 +134,7 @@ public sealed partial class SupervisorRuntime
         }
         _store.Log.Write("worker.auto-restart.exhausted", new
         {
-            surface = old.Surface, oldPid = old.Pid, attempts = AutoRestartMaxAttempts, errorCode = ErrorCodes.WorkerAutoRestartExhausted,
+            surface = old.Surface, oldPid = old.Pid, attempts = WorkerSupervisionConstants.AutoRestartMaxAttempts, errorCode = ErrorCodes.WorkerAutoRestartExhausted,
         });
         return Task.CompletedTask;
     }

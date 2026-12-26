@@ -18,25 +18,25 @@ public sealed class SupervisorOptions
     public string SupervisorVersion { get; set; } = "0.1.0-s0";
 
     /// <summary>Worker 管道连接与 hello 握手共用的超时时间。</summary>
-    public TimeSpan HandshakeTimeout { get; set; } = TimeSpan.FromSeconds(5);
+    public TimeSpan HandshakeTimeout { get; set; } = SupervisorDefaults.HandshakeTimeout;
 
     /// <summary>发送 prepare 请求并等待响应的超时时间。</summary>
-    public TimeSpan PrepareTimeout { get; set; } = TimeSpan.FromSeconds(5);
+    public TimeSpan PrepareTimeout { get; set; } = SupervisorDefaults.PrepareTimeout;
 
     /// <summary>发送 commit 或 rollback 请求并等待响应的超时时间。</summary>
-    public TimeSpan CommitTimeout { get; set; } = TimeSpan.FromSeconds(3);
+    public TimeSpan CommitTimeout { get; set; } = SupervisorDefaults.CommitTimeout;
 
     /// <summary>等待 Worker 上报 firstFrame 事件的超时时间。</summary>
-    public TimeSpan FirstFrameTimeout { get; set; } = TimeSpan.FromSeconds(2);
+    public TimeSpan FirstFrameTimeout { get; set; } = SupervisorDefaults.FirstFrameTimeout;
 
     /// <summary>发送 health 请求并等待响应的超时时间。</summary>
-    public TimeSpan HealthTimeout { get; set; } = TimeSpan.FromSeconds(2);
+    public TimeSpan HealthTimeout { get; set; } = SupervisorDefaults.HealthTimeout;
 
     /// <summary>describe、pause、resume 等常规请求的默认超时时间。</summary>
-    public TimeSpan RequestTimeout { get; set; } = TimeSpan.FromSeconds(5);
+    public TimeSpan RequestTimeout { get; set; } = SupervisorDefaults.RequestTimeout;
 
     /// <summary>向 Worker 请求停止并等待其退出的超时时间；超时后强制结束进程树。</summary>
-    public TimeSpan StopTimeout { get; set; } = TimeSpan.FromSeconds(2);
+    public TimeSpan StopTimeout { get; set; } = SupervisorDefaults.StopTimeout;
 
     /// <summary>写者 Gate 的等待超时；S0 约定为 null，表示遇到并发写者立即以 E_APPLY_BUSY 拒绝。</summary>
     public TimeSpan? GateWaitTimeout { get; set; } = null;

@@ -8,13 +8,6 @@ namespace ThemePack.S0Harness;
 /// <summary>组装并写出 report.json；字段与取值语义与既有 S0 evidence 报告保持一致。</summary>
 public static class ReportWriter
 {
-    /// <summary>报告 JSON 序列化选项：缩进、camelCase 属性名与 UnsafeRelaxedJsonEscaping 编码。</summary>
-    private static readonly JsonSerializerOptions ReportJson = new()
-    {
-        WriteIndented = true,
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-    };
 
     /// <summary>按既有 schema 写出 report.json 到证据输出目录。</summary>
     public static void Write(HarnessPaths paths, CheckRecorder recorder, HarnessArguments arguments)
@@ -35,7 +28,7 @@ public static class ReportWriter
             checks = recorder.Checks,
             knownLimitations = KnownLimitations.For(arguments.IsVm),
         };
-        File.WriteAllText(Path.Combine(paths.OutDir, "report.json"), JsonSerializer.Serialize(report, ReportJson));
+        File.WriteAllText(Path.Combine(paths.OutDir, "report.json"), JsonSerializer.Serialize(report, HarnessJson.ReportJson));
     }
 
     /// <summary>根据检查结果与运行上下文给出报告状态字符串。</summary>

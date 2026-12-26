@@ -16,7 +16,7 @@ public class S0ProfileTests
         await env.Sup.ApplyAsync(S0Themes.A.ThemeId);
         var before = env.Sup.Active!;
         var beforePid = env.Sup.SnapshotWorkers().Single(worker => worker.Surface == Surfaces.Wallpaper).Pid;
-        var result = await env.Sup.ProfileApplyAsync(ProfileParams.With(S0Options.WallpaperPlaybackRate, 1.5, expectedRevision: 1));
+        var result = await env.Sup.ProfileApplyAsync(ProfileParams.With(S0OptionIds.WallpaperPlaybackRate, 1.5, expectedRevision: 1));
         var after = env.Sup.Active!;
         AssertInPlaceStatePreserved(env, before, beforePid, after);
         AssertPersistedProfile(env, after);
@@ -32,7 +32,7 @@ public class S0ProfileTests
         var beforeWallpaper = env.Sup.SnapshotWorkers().Single(worker => worker.Surface == Surfaces.Wallpaper);
         var beforeWidgets = env.Sup.SnapshotWorkers().Single(worker => worker.Surface == Surfaces.Widgets);
         var oldWidgetsDigest = beforeWidgets.ConfigDigest;
-        await env.Sup.ProfileApplyAsync(ProfileParams.With(S0Options.WidgetsFontSize, 18, expectedRevision: 1));
+        await env.Sup.ProfileApplyAsync(ProfileParams.With(S0OptionIds.WidgetsFontSize, 18, expectedRevision: 1));
         Assert.Equal(beforeWallpaper.Pid, env.Sup.SnapshotWorkers().Single(worker => worker.Surface == Surfaces.Wallpaper).Pid);
         Assert.Equal(beforeWidgets.Pid, env.Sup.SnapshotWorkers().Single(worker => worker.Surface == Surfaces.Widgets).Pid);
         var active = env.Sup.Active!;
@@ -53,7 +53,7 @@ public class S0ProfileTests
         var beforeActive = env.ActiveText();
         var beforeProfile = env.ProfileText(S0Themes.A.ThemeId);
 
-        var ex = await Assert.ThrowsAsync<ThemePackException>(() => env.Sup.ProfileApplyAsync(ProfileParams.With(S0Options.WidgetsFontSize, 18, expectedRevision: 1)));
+        var ex = await Assert.ThrowsAsync<ThemePackException>(() => env.Sup.ProfileApplyAsync(ProfileParams.With(S0OptionIds.WidgetsFontSize, 18, expectedRevision: 1)));
         Assert.Equal(ErrorCodes.ProfileDeltaFailed, ex.Error.Code);
         Assert.Equal(beforeActive, env.ActiveText());
         Assert.Equal(beforeProfile, env.ProfileText(S0Themes.A.ThemeId));
@@ -76,7 +76,7 @@ public class S0ProfileTests
         await using var env = await TestEnv.CreateAsync();
         await env.Sup.ApplyAsync(S0Themes.A.ThemeId);
 
-        var ex = await Assert.ThrowsAsync<ThemePackException>(() => env.Sup.ProfileApplyAsync(ProfileParams.With(S0Options.WallpaperPlaybackRate, 1.25, expectedRevision: 99)));
+        var ex = await Assert.ThrowsAsync<ThemePackException>(() => env.Sup.ProfileApplyAsync(ProfileParams.With(S0OptionIds.WallpaperPlaybackRate, 1.25, expectedRevision: 99)));
         Assert.Equal(ErrorCodes.ProfileRevisionConflict, ex.Error.Code);
         Assert.Equal(1, env.Sup.Active!.ProfileRevision);
         Assert.Equal(1, env.Sup.Active.StateEpoch);
@@ -99,8 +99,8 @@ public class S0ProfileTests
     {
         var profile = JsonSerializer.Deserialize<Profile>(env.ProfileText(S0Themes.A.ThemeId), TpJson.Options)!;
         Assert.Equal(2, profile.Revision);
-        Assert.True(profile.Overrides.ContainsKey(S0Options.WallpaperPlaybackRate));
-        Assert.Equal(1.5, profile.Overrides[S0Options.WallpaperPlaybackRate].GetDouble());
+        Assert.True(profile.Overrides.ContainsKey(S0OptionIds.WallpaperPlaybackRate));
+        Assert.Equal(1.5, profile.Overrides[S0OptionIds.WallpaperPlaybackRate].GetDouble());
         var binding = after.Bindings.Single(item => item.Surface == Surfaces.Wallpaper);
         var external = TestJson.Parse(env.External(Surfaces.Wallpaper));
         Assert.Equal(binding.ConfigDigest, external.GetProperty("configDigest").GetString());
