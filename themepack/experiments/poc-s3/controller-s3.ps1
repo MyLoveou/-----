@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Continue'
-$outDir = 'C:\ThemePack\evidence\s3-poc-02'
+$outDir = 'C:\ThemePack\evidence\s3-poc-04'
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -50,10 +50,11 @@ function Drag([int]$x1,[int]$y1,[int]$x2,[int]$y2,[string]$midShot) {
 }
 function Snap([string]$tag) {
     $s=ReadState
-    if($s){ L "$tag phase=$($s.phase) edit=$($s.editMode) dip=$($s.widgetDip -join ',') rectPx=$($s.widgetRectPx -join ',') handlePx=$(if($s.handleRectPx){$s.handleRectPx -join ','}else{'none'}) rev=$($s.profileRevision) epoch=$($s.activeEpoch) targetClicks=$($s.targetClicks) fg=$([S3CtrlNative]::Fg())" }
+    if($s){ L "$tag phase=$($s.phase) edit=$($s.editMode) dip=$($s.widgetDip -join ',') rectPx=$($s.widgetRectPx -join ',') handlePx=$(if($s.handleRectPx){$s.handleRectPx -join ','}else{'none'}) rev=$($s.profileRevision) epoch=$($s.activeEpoch) targetClicks=$($s.targetClicks) petClicks=$($s.petClicks) fg=$([S3CtrlNative]::Fg())" }
     else { L "$tag state unavailable" }
 }
 try {
+    Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'OneDrive' -ErrorAction SilentlyContinue
     Get-Process OneDrive,SystemSettings,ThemePack.S3PoC -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Milliseconds 1200
     foreach($n in @('state.json','command.txt','s3-log.txt','target-log.txt','profile.json','active.json')){ $p=Join-Path $outDir $n; if(Test-Path -LiteralPath $p){ Remove-Item -LiteralPath $p -Force } }
@@ -67,6 +68,12 @@ try {
     Get-Process OneDrive -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Milliseconds 800
     Snap 'ready'; L "ready-fg=$([S3CtrlNative]::Fg())"; Shot '01-normal.png'
+    $po=$s.petOpaquePx; $pt=$s.petTransparentPx
+    L "pet test: rect=$($s.petRectPx -join ',') opaquePx=$($po -join ',') transparentPx=$($pt -join ',') petClicks=$($s.petClicks) targetClicks=$($s.targetClicks)"
+    Click $po[0] $po[1]; Start-Sleep -Milliseconds 700
+    $s=ReadState; L "pet-opaque: petClicks=$($s.petClicks) targetClicks=$($s.targetClicks) fg=$([S3CtrlNative]::Fg())"; Shot '01b-pet-opaque.png'
+    Click $pt[0] $pt[1]; Start-Sleep -Milliseconds 700
+    $s=ReadState; L "pet-transparent: petClicks=$($s.petClicks) targetClicks=$($s.targetClicks) fg=$([S3CtrlNative]::Fg())"; Shot '01c-pet-transparent.png'
 
     # 1. normal state: click inside widget must pass through to the target behind.
     $r=$s.widgetRectPx; $cx=[int](($r[0]+$r[2])/2); $cy=[int](($r[1]+$r[3])/2)

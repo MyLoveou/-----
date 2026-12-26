@@ -1,6 +1,6 @@
 # M0 S3 · WPF 透明窗 / 命中 / DPI / Manager 覆盖层 / layout-edit 首轮 PoC
 
-> 状态：**S3 进行中（首轮 PoC：WPF 透明小窗普通态点击穿透 + 不抢焦点；Manager 覆盖层分窗（穿透参考线 + 独立手柄）；drag 预览仅内存；`layout-edit → profile.apply` 最小提交/取消/钳制链路；100% 与 150% DPI 通过）。** 尚未做 pet per-pixel alpha、toolwindow owner/DPICHANGED 对照、200% DPI、真实 Supervisor/协议/Job、Windows 任务栏/开始菜单遮挡与多屏；**不是 S3 go，不是产品 widgets worker。**
+> 状态：**S3 进行中（首轮 PoC：WPF 透明小窗普通态点击穿透 + 不抢焦点；Manager 覆盖层分窗（穿透参考线 + 独立手柄）；drag 预览仅内存；`layout-edit → profile.apply` 最小提交/取消/钳制链路；pet per-pixel alpha 命中通过（不透明像素命中 pet、透明区穿透）；100% 与 150% DPI 通过）。** 尚未做 toolwindow owner/DPICHANGED 对照、pet 的 150%、运行期 DPI 切换、200% DPI、真实 Supervisor/协议/Job、Windows 任务栏/开始菜单遮挡与多屏；**不是 S3 go，不是产品 widgets worker。**
 
 ## 代码与构建
 
@@ -44,6 +44,18 @@
 - 说明：150% 下文字仍按 DIP 布局，小窗 280 DIP 宽度下文案有截断（`click-thr…`），非布局错误；未调宽/字体。
 - **200% 未测**：本 VM 之前已证 `DpiValue` 最多到 168（175%），200% 不可达（见 S1 DPI 证据）；S3 只验证 100/150。
 
+## 2026-12-27 round 2 · pet per-pixel alpha + 干净全流程（`evidence/s3-poc-04/`）
+
+- 新 build：`ThemePack.S3PoC.exe` 131,576,649 B sha256 `4b9f8611…`（加 pet；100%/150% 的 `s3-poc-02`/`s3-poc-150-01` 为之前 build `97d59162…`，widget 行为相同）。
+- **PetWindow**：200×200 DIP 透明 WPF 小窗（Owner=Target，Topmost=false），`AllowsTransparency=true`；内容只有 160×160 DIP 橙色椭圆 + "PET" 文字（其余 alpha=0）；`WS_EX_TOOLWINDOW|NOACTIVATE|LAYERED`（**不加** `WS_EX_TRANSPARENT`）、`WM_MOUSEACTIVATE→MA_NOACTIVATE`；`MouseLeftButtonDown` 计数写 `pet-log.txt`。
+- 结果（`s3-poc-04/controller-s3-log.txt`）：
+  - pet 不透明中心 (240,240) 点击 → `petClicks 0→1`、`targetClicks` 仍 0；前景仍 Target；`pet-log`: `pet click count=1`。
+  - pet 矩形内透明角落 (150,150) 点击 → `petClicks` 仍 1、`targetClicks 0→1`；`target-log`: `count=1 x=150 y=150`；**alpha=0 像素穿透到 Target**。
+  - 随后 widget 中心 (1732,914) 点击 → targetClicks 1→2；`target-log` 增加 `count=2 x=1732 y=914`。
+  - 后续 begin/drag/preview/commit（rev 1→2/epoch 1→2/offset -228,0）/提交后点击 targetClicks 2→3/cancel/clamp/exit 0 全部通过（与 `s3-poc-02` 数字一致，只是起始 targetClicks=1）。
+- **OneDrive 自启弹窗**会再次在右下角遮挡 widget 并吞掉点击（`s3-poc-03` 失败，已删）；`s3-poc-04` 在 VM 的 `HKCU\...\Run` 移除 OneDrive 自启动并杀进程后干净通过（仅 VM，checkpoint 恢复）。测试环境需固定禁 OneDrive/通知。
+- 限制：pet 150% 未重跑；pet 拖动/动画/多 pet/点击动作未做；owner 仍是 harness 的 Target；hidden owner/DPICHANGED 未验证；不是 S3 go。
+
 ## 关键坑 / 结论
 
 - **窗口 z-order**：最初把 widget 的 Owner 设为隐藏窗口时，正常态 widget 在 active Target 之后（`s3-poc-01` 失败，已删）；改由 Target 作为 Owner 后稳定在 Target 之上。生产方案（隐藏 toolwindow owner / Topmost 取舍 / owner 对 DPICHANGED 的影响）仍待做与 ADR。
@@ -56,5 +68,5 @@
 
 - `host/ThemePack.S3PoC/`：`ThemePack.S3PoC.csproj`、`app.manifest`、`Program.cs`。
 - `controller-s3.ps1`、`controller-s3-150.ps1`、`run-s3-poc*.ps1`、`setdpi-150-reboot.ps1`、`query-dpi.ps1`。
-- `evidence/s3-poc-02/`（100%）、`evidence/s3-poc-150-01/`（150%）：截图、controller log、s3-log、state/profile/active/target-log、restore/probe。
-- 失败尝试 `s3-poc-01` 已删；坑记录于本 README。
+- `evidence/s3-poc-02/`（100% widget）、`s3-poc-150-01/`（150%）、`s3-poc-04/`（100% 含 pet + 干净全流程；当前 canonical）：截图、controller log、s3-log/state/profile/active/target-log/pet-log、restore/probe。
+- 失败尝试 `s3-poc-01`、`s3-poc-03` 已删；坑记录于本 README。

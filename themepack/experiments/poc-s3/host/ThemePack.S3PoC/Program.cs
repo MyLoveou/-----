@@ -10,6 +10,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using Rectangle = System.Windows.Shapes.Rectangle;
+using Ellipse = System.Windows.Shapes.Ellipse;
 using System.Windows.Threading;
 
 namespace ThemePack.S3PoC;
@@ -83,6 +84,7 @@ internal sealed class Poc
     private Window _owner = null!;
     private Window _target = null!;
     private Window _widget = null!;
+    private Window _pet = null!;
     private Window? _reference;
     private Window? _handle;
     private TextBlock? _targetCounter;
@@ -90,6 +92,7 @@ internal sealed class Poc
     private bool _editMode;
     private bool _dragging;
     private int _targetClicks;
+    private int _petClicks;
     private Point _dragStartCursorPx;
     private double _dragStartLeftDip;
     private double _dragStartTopDip;
@@ -118,6 +121,7 @@ internal sealed class Poc
             CreateOwner();
             CreateTarget();
             CreateWidget();
+            CreatePet();
             ComputeInitialDip();
             _lastCommittedLeftDip = _widget.Left;
             _lastCommittedTopDip = _widget.Top;
@@ -268,6 +272,57 @@ internal sealed class Poc
         _widget.Left = leftPx / _scale;
         _widget.Top = topPx / _scale;
         Log($"initial dip=({_widget.Left:F2},{_widget.Top:F2}) sizeDip=({_o.WidthDip},{_o.HeightDip}) offsetPx=({- _o.MarginPx},{- _o.MarginPx})");
+    }
+
+    private void CreatePet()
+    {
+        var canvas = new Canvas { Background = Brushes.Transparent };
+        var ellipse = new Ellipse
+        {
+            Width = 160, Height = 160, Fill = new SolidColorBrush(Color.FromRgb(0xFF, 0x8A, 0x3D)),
+            Stroke = new SolidColorBrush(Color.FromRgb(0xFF, 0xD0, 0x8A)), StrokeThickness = 4,
+        };
+        Canvas.SetLeft(ellipse, 20);
+        Canvas.SetTop(ellipse, 20);
+        canvas.Children.Add(ellipse);
+        var label = new TextBlock
+        {
+            Text = "PET", FontSize = 28, FontWeight = FontWeights.Bold,
+            Foreground = new SolidColorBrush(Color.FromRgb(0x2B, 0x15, 0x00)),
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+        };
+        label.Width = 160; label.TextAlignment = TextAlignment.Center;
+        Canvas.SetLeft(label, 20); Canvas.SetTop(label, 86);
+        canvas.Children.Add(label);
+        canvas.MouseLeftButtonDown += (_, e) =>
+        {
+            _petClicks++;
+            var p = e.GetPosition(canvas);
+            AppendLine("pet-log.txt", $"{DateTimeOffset.Now:O} pet click count={_petClicks} x={p.X:F1} y={p.Y:F1}");
+            Log($"pet.click count={_petClicks} x={p.X:F1} y={p.Y:F1}");
+            WriteState(_editMode ? "editing" : "ready");
+            e.Handled = true;
+        };
+        _pet = new Window
+        {
+            WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent,
+            ShowInTaskbar = false, ShowActivated = false, ResizeMode = ResizeMode.NoResize,
+            Width = 200, Height = 200, Left = 140, Top = 140, WindowStartupLocation = WindowStartupLocation.Manual,
+            Topmost = false, Owner = _target, Content = canvas, Title = "ThemePackS3Pet",
+        };
+        _pet.Show();
+        var h = Hwnd(_pet);
+        SetExStyle(h, GetExStyle(h) | WsExToolWindow | WsExNoActivate | WsExLayered);
+        HwndSource.FromHwnd(h)?.AddHook(PetWndProc);
+        SetForegroundNoActivate(h);
+        _windows.Add(_pet);
+        Log($"pet hwnd=0x{h.ToInt64():X} ex=0x{GetExStyle(h):X} (opaque ellipse + transparent corners; per-pixel alpha hit test)");
+    }
+
+    private IntPtr PetWndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (msg == WmMouseActivate) { handled = true; return new IntPtr(MaNoActivate); }
+        return IntPtr.Zero;
     }
 
     private void SetForegroundNoActivate(IntPtr hwnd)
@@ -521,6 +576,10 @@ internal sealed class Poc
                 ["handleRectPx"] = _handle != null && _editMode ? RectToArray(GetRect(Hwnd(_handle))) : null,
                 ["referenceRectPx"] = _reference != null && _editMode ? RectToArray(GetRect(Hwnd(_reference))) : null,
                 ["targetClicks"] = _targetClicks, ["profileRevision"] = _profileRevision, ["activeEpoch"] = _activeEpoch,
+                ["petClicks"] = _petClicks, ["petRectPx"] = _pet != null ? RectToArray(GetRect(Hwnd(_pet))) : null,
+                ["petOpaquePx"] = _pet != null ? new[] { (int)Math.Round((_pet.Left + 100) * _scale), (int)Math.Round((_pet.Top + 100) * _scale) } : null,
+                ["petTransparentPx"] = _pet != null ? new[] { (int)Math.Round((_pet.Left + 10) * _scale), (int)Math.Round((_pet.Top + 10) * _scale) } : null,
+                ["petHwnd"] = _pet != null ? Hwnd(_pet).ToInt64() : 0,
                 ["widgetHwnd"] = Hwnd(_widget).ToInt64(), ["handleHwnd"] = _handle != null ? Hwnd(_handle).ToInt64() : 0,
                 ["ownerHwnd"] = Hwnd(_target).ToInt64(), ["foreground"] = ForegroundInfo(),
                 ["targetHwnd"] = Hwnd(_target).ToInt64(),
