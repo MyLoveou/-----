@@ -1,6 +1,6 @@
 # M0 S3 · WPF 透明窗 / 命中 / DPI / Manager 覆盖层 / layout-edit 首轮 PoC
 
-> 状态：**S3 进行中（首轮 PoC：WPF 透明小窗普通态点击穿透 + 不抢焦点；Manager 覆盖层分窗（穿透参考线 + 独立手柄）；drag 预览仅内存；`layout-edit → profile.apply` 最小提交/取消/钳制链路；pet per-pixel alpha 命中通过（不透明像素命中 pet、透明区穿透）；100% 与 150% DPI 通过）。** 尚未做 toolwindow owner/DPICHANGED 对照、pet 的 150%、运行期 DPI 切换、200% DPI、真实 Supervisor/协议/Job、Windows 任务栏/开始菜单遮挡与多屏；**不是 S3 go，不是产品 widgets worker。**
+> 状态：**S3 进行中（首轮 PoC：WPF 透明小窗普通态点击穿透 + 不抢焦点；Manager 覆盖层分窗（穿透参考线 + 独立手柄）；drag 预览仅内存；`layout-edit → profile.apply` 最小提交/取消/钳制链路；pet per-pixel alpha 命中通过（不透明像素命中 pet、透明区穿透）；100% 与 150% DPI 通过）。** 尚未做 toolwindow owner/DPICHANGED 对照、运行期 DPI 切换、200% DPI、真实 Supervisor/协议/Job、Windows 任务栏/开始菜单遮挡与多屏；**不是 S3 go，不是产品 widgets worker。**
 
 ## 代码与构建
 
@@ -54,7 +54,7 @@
   - 随后 widget 中心 (1732,914) 点击 → targetClicks 1→2；`target-log` 增加 `count=2 x=1732 y=914`。
   - 后续 begin/drag/preview/commit（rev 1→2/epoch 1→2/offset -228,0）/提交后点击 targetClicks 2→3/cancel/clamp/exit 0 全部通过（与 `s3-poc-02` 数字一致，只是起始 targetClicks=1）。
 - **OneDrive 自启弹窗**会再次在右下角遮挡 widget 并吞掉点击（`s3-poc-03` 失败，已删）；`s3-poc-04` 在 VM 的 `HKCU\...\Run` 移除 OneDrive 自启动并杀进程后干净通过（仅 VM，checkpoint 恢复）。测试环境需固定禁 OneDrive/通知。
-- 限制：pet 150% 未重跑；pet 拖动/动画/多 pet/点击动作未做；owner 仍是 harness 的 Target；hidden owner/DPICHANGED 未验证；不是 S3 go。
+- 限制：pet 150% 已补（`s3-poc-pet-150-01`）；pet 拖动/动画/多 pet/点击动作未做；owner 仍是 harness 的 Target；hidden owner/DPICHANGED 未验证；不是 S3 go。
 
 ## 关键坑 / 结论
 

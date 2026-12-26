@@ -1,0 +1,50 @@
+{
+  "phase": "quitting",
+  "editMode": false,
+  "dpi": 144,
+  "scale": 1.5,
+  "workAreaPx": [
+    0,
+    0,
+    1920,
+    1008
+  ],
+  "widgetDip": [
+    848,
+    532,
+    280,
+    140
+  ],
+  "widgetRectPx": [
+    1272,
+    798,
+    1692,
+    1008
+  ],
+  "handleRectPx": null,
+  "referenceRectPx": null,
+  "targetClicks": 3,
+  "profileRevision": 2,
+  "activeEpoch": 2,
+  "petClicks": 1,
+  "petRectPx": [
+    210,
+    210,
+    510,
+    510
+  ],
+  "petOpaquePx": [
+    360,
+    360
+  ],
+  "petTransparentPx": [
+    225,
+    225
+  ],
+  "petHwnd": 131778,
+  "widgetHwnd": 131780,
+  "handleHwnd": 196986,
+  "ownerHwnd": 196794,
+  "foreground": "hwnd=0x300BA class=HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] title=\u0027ThemePack S3 Target\u0027",
+  "targetHwnd": 196794
+}

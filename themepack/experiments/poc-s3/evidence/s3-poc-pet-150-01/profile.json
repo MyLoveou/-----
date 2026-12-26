@@ -1,0 +1,20 @@
+{
+  "revision": 2,
+  "options": {
+    "widgets.s3.geometry": {
+      "displayId": "primary",
+      "anchor": "bottom-right",
+      "offset": {
+        "x": -228,
+        "y": 0,
+        "unit": "px"
+      },
+      "size": {
+        "width": 280,
+        "height": 140,
+        "unit": "px"
+      },
+      "opacity": 1
+    }
+  }
+}

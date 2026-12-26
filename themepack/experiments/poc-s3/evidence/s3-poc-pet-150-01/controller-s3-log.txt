@@ -1,0 +1,45 @@
+﻿2026-12-27T07:20:28.5079642+08:00 app started pid=11240 initial-fg=0x100D2 Shell_TrayWnd | 
+2026-12-27T07:20:30.7839942+08:00 ready phase=ready edit=False dip=968,500,280,140 rectPx=1452,750,1872,960 handlePx=none rev=1 epoch=1 targetClicks=0 petClicks=0 fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:30.7839942+08:00 ready-fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:30.8729332+08:00 shot 01-normal.png
+2026-12-27T07:20:30.8729332+08:00 pet test: rect=210,210,510,510 opaquePx=360,360 transparentPx=225,225 petClicks=0 targetClicks=0
+2026-12-27T07:20:31.9420429+08:00 pet-opaque: petClicks=1 targetClicks=0 fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:31.9940324+08:00 shot 01b-pet-opaque.png
+2026-12-27T07:20:33.0108398+08:00 pet-transparent: petClicks=1 targetClicks=1 fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:33.0430017+08:00 shot 01c-pet-transparent.png
+2026-12-27T07:20:33.0552291+08:00 normal click-through at widget center=(1662,855) targetClicksBefore=1
+2026-12-27T07:20:34.3993734+08:00 after-clickthrough phase=ready edit=False dip=968,500,280,140 rectPx=1452,750,1872,960 handlePx=none rev=1 epoch=1 targetClicks=2 petClicks=1 fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:34.4475584+08:00 shot 02-after-clickthrough.png
+2026-12-27T07:20:34.4567033+08:00 target-log: 2026-12-27T07:20:32.1188345+08:00 target click count=1 x=150.0 y=150.0
+2026-12-27T07:20:33.5071885+08:00 target click count=2 x=1108.0 y=570.0
+2026-12-27T07:20:34.7687970+08:00 cmd=begin
+2026-12-27T07:20:35.4083241+08:00 editing phase=editing edit=True dip=968,500,280,140 rectPx=1452,750,1872,960 handlePx=1845,933,1899,987 rev=1 epoch=1 targetClicks=2 petClicks=1 fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:35.4480323+08:00 shot 03-edit.png
+2026-12-27T07:20:35.4480323+08:00 drag handle from (1872,960) by (-180,+90)
+2026-12-27T07:20:36.2606153+08:00 shot 04-dragging.png
+2026-12-27T07:20:37.0493929+08:00 previewed phase=previewed edit=True dip=848,532,280,140 rectPx=1272,798,1692,1008 handlePx=1665,981,1719,1035 rev=1 epoch=1 targetClicks=2 petClicks=1 fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:37.0888929+08:00 shot 05-previewed.png
+2026-12-27T07:20:37.0888929+08:00 preview-inmemory revBefore=1 revNow=1 epochBefore=1 epochNow=1 clicksBefore=2 clicksNow=2
+2026-12-27T07:20:37.0969268+08:00 profile-during-preview revision=1 offset=-48,-48
+2026-12-27T07:20:37.1049123+08:00 cmd=commit
+2026-12-27T07:20:37.7472666+08:00 committed phase=committed edit=False dip=848,532,280,140 rectPx=1272,798,1692,1008 handlePx=none rev=2 epoch=2 targetClicks=2 petClicks=1 fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:37.7948135+08:00 shot 06-committed.png
+2026-12-27T07:20:37.8043409+08:00 after-commit profile.revision=2 offset=-228,0 active.epoch=2 geometryOffset=-228,0
+2026-12-27T07:20:37.8043409+08:00 post-commit click-through at new center=(1482,903) targetClicksBefore=2
+2026-12-27T07:20:38.8293667+08:00 after-commit-clickthrough phase=ready edit=False dip=848,532,280,140 rectPx=1272,798,1692,1008 handlePx=none rev=2 epoch=2 targetClicks=3 petClicks=1 fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:38.8611931+08:00 shot 07-after-commit-clickthrough.png
+2026-12-27T07:20:38.8611931+08:00 cmd=begin
+2026-12-27T07:20:40.9404978+08:00 previewed-2 phase=previewed edit=True dip=928,492,280,140 rectPx=1392,738,1812,948 handlePx=1785,921,1839,975 rev=2 epoch=2 targetClicks=3 petClicks=1 fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:40.9426827+08:00 cmd=cancel
+2026-12-27T07:20:41.5209680+08:00 cancelled phase=cancelled edit=False dip=848,532,280,140 rectPx=1272,798,1692,1008 handlePx=none rev=2 epoch=2 targetClicks=3 petClicks=1 fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:41.5752446+08:00 shot 08-cancelled.png
+2026-12-27T07:20:41.5752446+08:00 cancel-check rectBefore=1272,798,1692,1008 rectAfter=1272,798,1692,1008 rev=2 epoch=2
+2026-12-27T07:20:41.5769882+08:00 cmd=begin
+2026-12-27T07:20:43.5953323+08:00 clamped-preview phase=previewed edit=True dip=999.33,532,280,140 rectPx=1499,798,1919,1008 handlePx=1892,981,1946,1035 rev=2 epoch=2 targetClicks=3 petClicks=1 fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:43.6268552+08:00 shot 09-clamped-preview.png
+2026-12-27T07:20:43.6268552+08:00 clamp-check rect=1499,798,1919,1008 workArea=0,0,1920,1008 within=True
+2026-12-27T07:20:43.6268552+08:00 cmd=cancel
+2026-12-27T07:20:44.1044406+08:00 cancelled-2 phase=cancelled edit=False dip=848,532,280,140 rectPx=1272,798,1692,1008 handlePx=none rev=2 epoch=2 targetClicks=3 petClicks=1 fg=0x300BA HwndWrapper[ThemePack.S3PoC;;fcc5cf08-31ea-497b-9ac8-ed3c80a4a025] | ThemePack S3 Target
+2026-12-27T07:20:44.1044406+08:00 cmd=quit
+2026-12-27T07:20:44.9172122+08:00 app exited=True exitCode=0
+2026-12-27T07:20:45.6604808+08:00 shot 10-after-quit.png
