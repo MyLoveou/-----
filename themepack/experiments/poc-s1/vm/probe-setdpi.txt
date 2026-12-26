@@ -1,0 +1,17 @@
+﻿--- PerMonitorSettings
+--- ScaleFactors
+MSH062E0_00_07DB_C6^182FDC0875F0A76803E4A9848A8C1EA7: DpiValue=0
+--- explorer
+
+  Id SessionId StartTime          
+  -- --------- ---------          
+3420         1 2026/12/26 16:00:25
+
+
+--- SetDPI get/help
+--- sessions
+ 会话名               用户名                 ID  状态   类型        设备 
+>services                                            0  断开                        
+ console                   labadmin                  1  运行中                      
+ 31c5ce94259d4006a9e4                            65536  侦听                        
+

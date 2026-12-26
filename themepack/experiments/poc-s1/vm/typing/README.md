@@ -12,6 +12,9 @@ These scripts are retained for reproducing `../evidence/s1-raw-input-01/` (upstr
 | `typing10-click.ps1` | Custom UI click: type `nihao`, click candidate 3 at about (305,246) → log `逆號`, `mouse.down/select index=2`, foreground. |
 | `typing11-theme.ps1` | Custom UI Lumen light vertical theme; cursor left over candidate 3 (hover) → highlight/commit `逆號`. |
 | `typing12-ourserver.ps1` | Custom UI + **our WeaselServer build** + official data: Aurora dark, `nihao` → candidate → space `你好`; output `s1-server-our-build-01`. |
+| `select-weasel6.ps1` | 150% DPI (144): DPI-aware; kill OneDrive, click tray indicator (1657,1040), then 小狼毫 at (1600,860); output `s1-dpi-150-win32-01`. |
+| `select-weasel7.ps1` | 175% DPI (168): DPI-aware; click tray indicator (1620,1031), then 小狼毫 at (1600,833); output `s1-dpi-175-win32-01`. |
+| `select-weasel6-open.ps1` / `select-weasel7-open.ps1` | Capture the IME keyboard-layout menu at 150%/175% for coordinate verification. |
 
 Notes:
 - Coordinates are for the 1920×1080 / 100% DPI test VM; adjust for other resolutions.
@@ -19,3 +22,5 @@ Notes:
 - The "小狼毫" menu row center in the keyboard-layout flyout is ~`(1600, 940)` (earlier 938/885 attempts missed or hit the OneDrive window). Tray IME indicator x changes with the number of tray icons: round 4 (1620-ish?) used 1747, round 5 with extra sync icon used 1712; always confirm with a screenshot before clicking.
 - Custom UI scripts rely on the official Weasel 0.18.0 server/data installed in the VM plus `C:\ThemePack\build-weaselx64-custom-ui-01.dll` and theme JSON under `C:\ThemePack\themes\`.
 - Exploratory scripts (Notepad attempts, Win+Space attempts, IME menu probes, classic Win32 host, earlier wrong-coordinate selection scripts) were removed after the retained path was verified.
+
+DPI scripts (round 6): `../dpi150-shot.ps1`, `../dpi175-shot.ps1` (DPI-aware desktop/tray screenshots and DPI logs), `../probe-dpi-session.ps1` (probe task), `../setdpi-200-reboot.ps1` (PerMonitorSettings DpiValue + reboot); host controllers `hosts/win32-edit-host/host-win32-typing-dpi150.ps1` and `-dpi175.ps1` (DPI-aware PMv2). At 150% indicator was (1657,1040), 小狼毫 row (1600,860); at 175% (1620,1031)/(1600,833). 200% was not reached in this VM (DpiValue 4/5 stayed at 168).

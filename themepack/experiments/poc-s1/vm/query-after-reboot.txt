@@ -1,0 +1,13 @@
+﻿ 会话名               用户名                 ID  状态   类型        设备 
+>services                                            0  断开                        
+ console                   labadmin                  1  运行中                      
+ 31c5ce94259d4006a9e4                            65536  侦听                        
+--- user procs
+
+Name         Id SessionId StartTime         
+----         -- --------- ---------         
+explorer   5648         1 2026/12/27 5:20:34
+powershell 5028         0 2026/12/27 5:20:34
+
+
+

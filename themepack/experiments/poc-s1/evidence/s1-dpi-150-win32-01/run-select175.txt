@@ -1,0 +1,4 @@
+﻿menu fg=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+selected fg=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+
+

@@ -1,0 +1,12 @@
+﻿成功: 尝试运行 "TP-S1-DPIProbe"。
+time=2026-12-27T05:20:45.1592742+08:00
+session=1
+GetDpiForSystem=96
+GetDpiForWindow(desktop)=96
+GetDpiForWindow(foreground)=144
+LogPixelsX=96
+primaryScreen=1280x720
+AppliedDPI=144
+PerMonitor=MSH062E0_00_07DB_C6^182FDC0875F0A76803E4A9848A8C1EA7:2
+
+

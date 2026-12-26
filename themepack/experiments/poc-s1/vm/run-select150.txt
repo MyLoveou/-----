@@ -1,0 +1,6 @@
+﻿2026-12-27T05:23:32.0711470+08:00 menu fg=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+2026-12-27T05:23:33.7149156+08:00 selected fg=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+2026-12-27T05:23:33.8408837+08:00 shot 02-after-select.png
+2026-12-27T05:23:34.2562882+08:00 shot 03-after-esc.png
+
+

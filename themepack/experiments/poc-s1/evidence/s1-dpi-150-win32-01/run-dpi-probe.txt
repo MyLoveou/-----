@@ -1,0 +1,11 @@
+﻿time=2026-12-27T05:18:19.9295562+08:00
+session=1
+GetDpiForSystem=96
+GetDpiForWindow(desktop)=96
+GetDpiForWindow(foreground)=96
+LogPixelsX=96
+primaryScreen=1920x1080
+AppliedDPI=96
+PerMonitor=MSH062E0_00_07DB_C6^182FDC0875F0A76803E4A9848A8C1EA7:2
+
+

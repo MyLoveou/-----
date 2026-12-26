@@ -1,0 +1,12 @@
+﻿ 会话名               用户名                 ID  状态   类型        设备 
+>services                                            0  断开                        
+ console                                             2  已连接                      
+ 31c5ce94259d4006a9e4                            65536  侦听                        
+--- user procs
+
+Name          Id SessionId StartTime         
+----          -- --------- ---------         
+powershell 10248         0 2026/12/27 5:19:50
+
+
+

@@ -1,0 +1,14 @@
+﻿evidence dir ready
+
+Name                             PSComputerName       RunspaceId                          
+----                             --------------       ----------                          
+evidence                         ThemePack-Win11-26H2 910636c6-c9a2-4489-9fc1-1313236d1481
+hosts                            ThemePack-Win11-26H2 910636c6-c9a2-4489-9fc1-1313236d1481
+themes                           ThemePack-Win11-26H2 910636c6-c9a2-4489-9fc1-1313236d1481
+tools                            ThemePack-Win11-26H2 910636c6-c9a2-4489-9fc1-1313236d1481
+typing                           ThemePack-Win11-26H2 910636c6-c9a2-4489-9fc1-1313236d1481
+build-weaselx64-custom-ui-01.dll ThemePack-Win11-26H2 910636c6-c9a2-4489-9fc1-1313236d1481
+weasel-0.18.0.0-installer.exe    ThemePack-Win11-26H2 910636c6-c9a2-4489-9fc1-1313236d1481
+
+
+

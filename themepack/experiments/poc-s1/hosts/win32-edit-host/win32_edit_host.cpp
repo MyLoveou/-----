@@ -75,6 +75,9 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 
 /// Entry point: create/show window, publish HWNDs, run message loop.
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
+    // S1 DPI matrix: opt into per-monitor v2 before creating any window so GetDpiForWindow returns the
+    // real display DPI (144 at 150%, 192 at 200%) and our layered candidate bitmap stays crisp.
+    ::SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     g_hwndFile = ReadEnv(L"THEMEPACK_HOST_HWND_FILE");
     g_textFile = ReadEnv(L"THEMEPACK_HOST_TEXT_FILE");
     WNDCLASSW wc = {};

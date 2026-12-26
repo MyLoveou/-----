@@ -12,6 +12,7 @@
   - 面板日志（`panel.log`）：`render ok=1 dpi=96 px=463x149 cands=5 preedit_len=5`、`panel.move x=131 y=150`；候选窗在 host 内随输入刷新（3→5→6→7 字符 preedit 宽度变化）。
 - 这是继 WinForms 宿主后的**第二个独立宿主**，说明自研面板不依赖 WinForms/.NET；`WM_MOUSEACTIVATE`/前景日志显示输入与提交过程前景保持 `ThemePack S1 Win32 Host`。
 - VM 测试后已 `Restore-VMCheckpoint -Name clean` 并 probe（`vm-after-restore-probe.txt`；Dotnet 未装、102.06 GB、IP 172.31.174.196、仅 clean）。
+- 说明：本目录证据由 **round 5 的非 DPI-aware host（sha `d05f4026…`）** 产生；round 6 为 DPI 矩阵把 `win32_edit_host.cpp` 改为 per-monitor-v2（`SetProcessDpiAwarenessContext`），重编后 hash 为 `699977ed…`，用于 `s1-dpi-150-win32-01` 与 `s1-dpi-175-win32-01`；源码/构建脚本同步更新，旧证据与 hash 保留。
 
 ## 证据文件
 

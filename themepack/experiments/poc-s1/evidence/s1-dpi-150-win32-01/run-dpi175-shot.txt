@@ -1,0 +1,8 @@
+﻿time=2026-12-27T05:26:12.3556297+08:00
+session=1
+GetDpiForWindow(desktop)=168
+GetDpiForWindow(foreground)=168
+foreground=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Screen=1920x1080
+
+

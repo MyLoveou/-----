@@ -1,0 +1,7 @@
+﻿$ErrorActionPreference='Continue'
+$task='TP-S1-Select175'
+$tr='powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File "C:\ThemePack\typing\select-weasel7.ps1"'
+& schtasks.exe /create /tn $task /tr $tr /sc once /st 23:59 /ru 'THEMEPACKLAB\labadmin' /rl HIGHEST /it /f 2>&1 | Out-Null
+& schtasks.exe /run /tn $task 2>&1 | Out-Null
+Start-Sleep -Seconds 16
+if (Test-Path 'C:\ThemePack\evidence\s1-dpi-175-win32-01\select-log.txt') { Get-Content 'C:\ThemePack\evidence\s1-dpi-175-win32-01\select-log.txt' -Raw } else { 'no log' }

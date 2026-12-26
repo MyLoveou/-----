@@ -1,0 +1,30 @@
+﻿--- PerMonitorSettings
+--- WindowMetrics
+
+
+AppliedDPI   : 96
+AppliedDPIEx : 
+
+
+
+--- Desktop
+
+
+LogPixels          : 
+Win8DpiScaling     : 0
+DesktopDPIOverride : 
+
+
+
+--- display
+
+Name                    CurrentHorizontalResolution CurrentVerticalResolution
+----                    --------------------------- -------------------------
+Microsoft Hyper-V Video                        1920                      1080
+
+
+--- ScaleFactors
+MSH062E0_00_07DB_C6^182FDC0875F0A76803E4A9848A8C1EA7: DpiValue=0
+--- current session DPI via read of AppliedDPI (user)
+96
+
