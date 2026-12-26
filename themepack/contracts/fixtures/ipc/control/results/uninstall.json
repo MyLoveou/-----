@@ -1,0 +1,11 @@
+{
+  "txId": "tx-01MASVVVNT29RD26B81VQHQZMW",
+  "uninstalled": true,
+  "themeId": "dev.themepack.s0.aurora",
+  "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+  "removedActive": true,
+  "removedPrevious": true,
+  "profileRetained": true,
+  "profileRetentionReason": "removeProfile=false",
+  "baselineRetained": true
+}

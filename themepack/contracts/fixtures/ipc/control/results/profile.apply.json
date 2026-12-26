@@ -1,0 +1,45 @@
+{
+  "opId": "op-01MASVVW6QA8BJCGFXS6RVM7DM",
+  "committed": true,
+  "profileRevision": 2,
+  "active": {
+    "stateFormatVersion": 1,
+    "kind": "active",
+    "sessionId": "1",
+    "stateEpoch": 5,
+    "themeId": "dev.themepack.s0.aurora",
+    "themeVersion": "1.0.0",
+    "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+    "profileId": "default",
+    "profileRevision": 2,
+    "presetId": "dark",
+    "enabled": true,
+    "safeMode": false,
+    "disabledSurfaces": [],
+    "bindings": [
+      {
+        "surface": "wallpaper",
+        "routeId": "fake",
+        "providerId": "fake.wallpaper",
+        "providerVersion": "0.1.0",
+        "capabilityVersions": {
+          "fake.wallpaper": "1.0.0"
+        },
+        "configDigest": "sha256:18a8841b6116fe2aed31126b54c6d2cda6b5d91e7f51a84147c54adb82d82928"
+      }
+    ],
+    "degradations": [],
+    "transactionId": "tx-01MASVVSP3NZ38WW6MFTJK3RS7",
+    "appliedAt": "2026-12-26T19:04:57.000Z",
+    "lastHealthyAt": "2026-12-26T19:04:58.000Z"
+  },
+  "profile": {
+    "profileFormatVersion": 1,
+    "profileId": "default",
+    "themeId": "dev.themepack.s0.aurora",
+    "revision": 2,
+    "presetId": "dark",
+    "overrides": {},
+    "disabledSurfaces": []
+  }
+}

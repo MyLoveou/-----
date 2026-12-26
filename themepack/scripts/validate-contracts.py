@@ -79,5 +79,18 @@ for p in sorted((CON/'fixtures/ipc/control').glob('*.json')):
         ok = False
     else:
         print(f'OK   ipc/control/{p.name}')
+_result_map = {'status': 'statusResult', 'debug.ping': 'debugPingResult', 'apply': 'applyResult',
+               'rollback': 'rollbackResult', 'disable': 'disableResult', 'restore-baseline': 'restoreBaselineResult',
+               'uninstall': 'uninstallResult', 'profile.apply': 'profileApplyResult', 'app.exit': 'appExitResult'}
+for p in sorted((CON/'fixtures/ipc/control/results').glob('*.json')):
+    _def = _result_map[p.stem]
+    _schema = {'$schema': 'https://json-schema.org/draft/2020-12/schema', '$defs': _ctrl_defs, '$ref': '#/$defs/' + _def}
+    _errs = sorted(jsonschema.Draft202012Validator(_schema).iter_errors(load(p)), key=lambda e: list(e.path))
+    if _errs:
+        for e in _errs[:8]:
+            print(f'FAIL ipc/control/results/{p.name}: {list(e.path)}: {e.message}')
+        ok = False
+    else:
+        print(f'OK   ipc/control/results/{p.name}')
 print('CONTRACTS_OK' if ok else 'CONTRACTS_FAILED')
 sys.exit(0 if ok else 1)

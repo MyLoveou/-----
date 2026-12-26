@@ -57,4 +57,13 @@ OK   ipc/control/theme.disable.request.json
 OK   ipc/control/theme.restore-baseline.request.json
 OK   ipc/control/theme.uninstall.request.json
 OK   ipc/control/uninstallParams.json
+OK   ipc/control/results/app.exit.json
+OK   ipc/control/results/apply.json
+OK   ipc/control/results/debug.ping.json
+OK   ipc/control/results/disable.json
+OK   ipc/control/results/profile.apply.json
+OK   ipc/control/results/restore-baseline.json
+OK   ipc/control/results/rollback.json
+OK   ipc/control/results/status.json
+OK   ipc/control/results/uninstall.json
 CONTRACTS_OK

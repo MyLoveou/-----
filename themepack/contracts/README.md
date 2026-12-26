@@ -10,11 +10,11 @@
 - `schema/state/`：`profile-1.json`、`active-1.json`、`previous-1.json`、`baseline-1.json`、`tx-pre-1.json`、`tx-journal-1.json`、`op-pre-1.json`、`op-journal-1.json`（02 §5 + S0 实际持久化样本的 v0 草稿）。
 - `schema/ipc/envelope-1.json`：worker/控制信封（来自 `ThemePack.Core` `WireEnvelope`；kind request/response/event、method/event 词表、ErrorObject、correlationId 规则）。
 - `schema/ipc/payloads-1.json`：**11 个 worker 消息载荷**（`$defs`：hello、welcome、prepare、commit、applyDelta、rollback、pause、stop、firstFrame、health、state；来自 `ThemePack.Core.Protocol.Messages`；additionalProperties 保留前向兼容）。
-- `schema/ipc/control-1.json`：**控制通道 JSONL 帧**（`$defs`：auth、request（9 个 method：status.get/debug.ping/apply.start/rollback.start/theme.disable/theme.restore-baseline/theme.uninstall/profile.apply/app.exit）、response、applyParams、rollbackParams、restoreBaselineParams、uninstallParams、optionChange、profileApplyParams；来自 ControlRequest/ControlResponse/ControlAuth 与 ControlHandlers）。
+- `schema/ipc/control-1.json`：**控制通道 JSONL 帧 + 9 个 method 的 result 载荷**（`$defs` 18 个：auth、request（9 个 method：status.get/debug.ping/apply.start/rollback.start/theme.disable/theme.restore-baseline/theme.uninstall/profile.apply/app.exit）、response、applyParams、rollbackParams、restoreBaselineParams、uninstallParams、optionChange、profileApplyParams、statusResult、debugPingResult、applyResult、rollbackResult、disableResult、restoreBaselineResult、uninstallResult、profileApplyResult、appExitResult；来自 ControlRequest/ControlResponse/ControlAuth、ControlHandlers、ApplyTransaction/Rollback/Disable/RestoreBaseline/Uninstall/ProfileApply 的返回对象）。
 - `fixtures/golden-pack-aurora-mini/`、`fixtures/golden-aurora-mini.themepack`：themec v0 对 `samples/aurora-mini` 的黄金产物（generation `sha256:27f3ecd5…`；zip sha `c77174d6…`）。
 - `fixtures/catalog-win-x64-26300.json`、`profile.example.json`、`active.example.json`：示例实例。
 - `fixtures/s0-state/`：从 `experiments/poc-s0/evidence/local-07/data-root` 复制的真实 S0 样本（active/previous/baseline/tx.pre/tx.journal/op.pre/op.journal）。
-- `fixtures/ipc/`：hello request / welcome response / firstFrame event 三个示意实例（按 WireEnvelope 字段合成；非抓包）；`fixtures/ipc/payloads/` 11 个载荷示例；`fixtures/ipc/control/` 18 个控制帧/参数示例（token 为 `<redacted-control-token>` 占位）。
+- `fixtures/ipc/`：hello request / welcome response / firstFrame event 三个示意实例（按 WireEnvelope 字段合成；非抓包）；`fixtures/ipc/payloads/` 11 个载荷示例；`fixtures/ipc/control/` 18 个控制帧/参数示例（token 为 `<redacted-control-token>` 占位）；`fixtures/ipc/control/results/` 9 个 result 示例。
 - `samples/aurora-mini/`（在 `themepack/samples/`）：示例 Source。
 
 ## 验证
@@ -23,7 +23,7 @@
 python themepack\scripts\validate-contracts.py
 ```
 
-- 使用 Python `jsonschema`（draft 2020-12）验证：source 示例（12）+ golden pack（5）+ catalog + profile/active 示例 + **S0 state 真实样本（7）** + IPC 信封示例（3）+ **worker 载荷示例（11）** + **控制通道示例（18）** = **59 项**；要求 `CONTRACTS_OK`。
+- 使用 Python `jsonschema`（draft 2020-12）验证：source 示例（12）+ golden pack（5）+ catalog + profile/active 示例 + **S0 state 真实样本（7）** + IPC 信封示例（3）+ **worker 载荷示例（11）** + **控制通道示例（18）** + **控制 result 示例（9）** = **68 项**；要求 `CONTRACTS_OK`。
 - `themec` 自己另有独立语义校验（token 引用/循环、路径安全、asset/option/capability、preset 覆盖、plan 引用等），两者分工：schema 管形状，themec 管语义与生成。
 - 证据：`experiments/poc-m1/evidence/m1-01/contracts-validation.txt`、`summary.txt`。
 
@@ -39,7 +39,7 @@ python themepack\scripts\validate-contracts.py
 ## 尚未覆盖（M1 后续）
 
 - `schema/ipc/*`（wire envelope / hello / welcome / describe / prepare / commit / rollback / applyDelta / pause / resume / health / stop / events；S0 `ThemePack.Core` 的 Protocol DTO 为真实来源，待导出正式 schema）。
-- 控制通道 **result 载荷**（status.get/apply.start/rollback.start/profile.apply/uninstall 等的返回对象）未逐字段收窄（当前 `result` 宽松）；控制通道 **首个 auth 帧** 与 token 不入日志的约束已有 schema，但未在 themec 中消费；worker 载荷 `describe`/`resume` 尚无独立 payload 类（当前按空载荷/既有 pause 语义），错误对象内联在信封/state；载荷 schema 允许 additionalProperties（draft，未冻结）。
+- 控制 result 为 **宽松核心字段 schema**（嵌套 active/profile/baseline 等未逐字段强制；`result` 与 method 的对应关系未由 schema 强制，靠 examples/文档）；控制通道 **首个 auth 帧** 与 token 不入日志的约束已有 schema，但未在 themec 中消费；worker 载荷 `describe`/`resume` 尚无独立 payload 类（当前按空载荷/既有 pause 语义），错误对象内联在信封/state；载荷 schema 允许 additionalProperties（draft，未冻结）。
 - `profile.apply`/LiveMutation 变更载荷 schema；`capabilities` 版本区间语义（semver range 计算）与 route 能力矩阵机器可读化；tx/op journal 的 state 枚举仍宽松（`type:string`，未逐状态收窄）；S0 样本的 `kind` 在 v0 词表外若有新增需同步。
 - 完整 provider 生成器契约（22 色 Weasel YAML、四态图标、widgets 完整 kind、pet 帧/APNG）；真实 `ThemePack.FakeWorker`/Supervisor 端到端；Studio/预览。
 

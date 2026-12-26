@@ -202,6 +202,363 @@
           }
         }
       }
+    },
+    "statusResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "sessionId",
+        "supervisorPid",
+        "supervisorVersion",
+        "dataRoot",
+        "baselineCaptured",
+        "workerCount",
+        "workers",
+        "builtAt"
+      ],
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "supervisorPid": {
+          "type": "integer"
+        },
+        "supervisorVersion": {
+          "type": "string"
+        },
+        "dataRoot": {
+          "type": "string"
+        },
+        "active": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "previous": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "profile": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "baselineCaptured": {
+          "type": "boolean"
+        },
+        "baseline": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "externalDigest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "workers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "workerId",
+              "surface",
+              "state"
+            ],
+            "properties": {
+              "workerId": {
+                "type": "string"
+              },
+              "surface": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              },
+              "generation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "configDigest": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pid": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "lastError": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lastHealthStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "workerCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "builtAt": {
+          "type": "string"
+        }
+      }
+    },
+    "debugPingResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "pong",
+        "at"
+      ],
+      "properties": {
+        "pong": {
+          "type": "boolean"
+        },
+        "at": {
+          "type": "string"
+        }
+      }
+    },
+    "applyResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "txId",
+        "committed",
+        "active",
+        "workerCount"
+      ],
+      "properties": {
+        "txId": {
+          "type": "string"
+        },
+        "committed": {
+          "type": "boolean"
+        },
+        "active": {
+          "type": "object"
+        },
+        "previous": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "workerCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "baselineCapturedAt": {
+          "type": "string"
+        },
+        "baselineExternalDigest": {
+          "type": "string"
+        }
+      }
+    },
+    "rollbackResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "txId",
+        "committed",
+        "active",
+        "workerCount"
+      ],
+      "properties": {
+        "txId": {
+          "type": "string"
+        },
+        "committed": {
+          "type": "boolean"
+        },
+        "active": {
+          "type": "object"
+        },
+        "previous": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "workerCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "disableResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "txId",
+        "disabled",
+        "active",
+        "workerCount"
+      ],
+      "properties": {
+        "txId": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "active": {
+          "type": "object"
+        },
+        "workerCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "restoreBaselineResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "txId",
+        "restoredBaseline",
+        "restoreComplete",
+        "gaps",
+        "baselineRetained"
+      ],
+      "properties": {
+        "txId": {
+          "type": "string"
+        },
+        "restoredBaseline": {
+          "type": "boolean"
+        },
+        "restoreComplete": {
+          "type": "boolean"
+        },
+        "gaps": {
+          "type": "array"
+        },
+        "baselineRetained": {
+          "type": "boolean"
+        },
+        "active": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "previous": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "uninstallResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "txId",
+        "uninstalled",
+        "themeId",
+        "generation",
+        "removedActive",
+        "removedPrevious",
+        "profileRetained",
+        "baselineRetained"
+      ],
+      "properties": {
+        "txId": {
+          "type": "string"
+        },
+        "uninstalled": {
+          "type": "boolean"
+        },
+        "themeId": {
+          "type": "string"
+        },
+        "generation": {
+          "type": "string"
+        },
+        "removedActive": {
+          "type": "boolean"
+        },
+        "removedPrevious": {
+          "type": "boolean"
+        },
+        "profileRetained": {
+          "type": "boolean"
+        },
+        "profileRetentionReason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "baselineRetained": {
+          "type": "boolean"
+        }
+      }
+    },
+    "profileApplyResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "opId",
+        "committed",
+        "profileRevision",
+        "active",
+        "profile"
+      ],
+      "properties": {
+        "opId": {
+          "type": "string"
+        },
+        "committed": {
+          "type": "boolean"
+        },
+        "profileRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active": {
+          "type": "object"
+        },
+        "profile": {
+          "type": "object"
+        }
+      }
+    },
+    "appExitResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "exiting"
+      ],
+      "properties": {
+        "exiting": {
+          "type": "boolean"
+        }
+      }
     }
   }
 }
