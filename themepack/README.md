@@ -1,6 +1,8 @@
 # 桌面主题包 · 实现仓库（M0 S0 + hardening + S1 预览切片 + 原始 Weasel 构建 + VM 真实输入基线 + 自研候选窗 in-host 接缝）
 
 > **状态：M0 S0 第一批 + hardening；S1 第一切片（自研候选窗渲染器 + 只读预览）+ 原始 WeaselTSF/Server/Deployer x64 构建成功 + VM 真实输入基线 + **自研候选窗首个 in-host 接缝**（ThemePackPanel 替换 WeaselPanel；Aurora 深色/空格/点击/Lumen 竖向）+ **第二宿主（Win32 EDIT）+ 自研 WeaselServer 构建 + 官方 data 组合 + 150%/175% DPI 宿主内验证**；Notepad/浏览器/UWP/管理员宿主、200% DPI/多屏、完整 22 色/图标未做；S0 仍未全项收口，G1 未评审，不是可发布产品。**
+
+> **G1 状态（round 17 预审）**：**G1 未通过（pre-review）**——S1/S2/S3 未 go、M1 未完成；范围门与 ADR 待用户批准。见 [`设计/15-G1-预审报告.md`](../设计/15-G1-预审报告.md)、[`G1-STATUS.json`](docs/G1-STATUS.json)。
 > 2026-12-27 · 对应设计 [00–06 / 11 / 14](../设计/00-设计基线与索引.md)。
 > **2026-12-27 代码质量重构**：已按用户五条要求（一模型一文件、字段/方法注释、工具封装、函数 ≤50 行、目录分层）重构全部实现与测试；规范见 [docs/CODE_STYLE.md](docs/CODE_STYLE.md)，验证与差异审计见 [experiments/refactor-20261227/README.md](experiments/refactor-20261227/README.md)。门禁：`check-quality.py` 0 违规、build 0 warnings、26/26 tests、38/38 harness、12/12 preview（PNG 逐字节一致）。
 

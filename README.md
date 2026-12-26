@@ -106,3 +106,7 @@
 - Hyper-V `ThemePack-Win11-26H2`：Windows 11 专业版 26H2 build **26300.9457**，4 vCPU、8 GB 静态内存、128 GB VHDX、Gen2、Secure Boot + vTPM、1920×1080；`clean` 检查点已建；**尚未做任何主题/壳层测试**。详见 [vm/README.md](vm/README.md)。
 - **所有高风险/系统外观测试只在隔离 VM**，不在主机生效系统上做；在研的 [小狼毫皮肤](../小狼毫皮肤/README.md) 只读，**绝不修改**；不切换用户真实壁纸/输入法配置。VM 只做功能/相对比较，物理机做真实 GPU/HDR/多屏/性能/功耗结论（见 06 §6–§7）。
 - 当前只做了只读源码调研、文档/调研输出；**没有改动主机系统设置或在研小狼毫文件**；过去对 Wallpaper Engine 只做过只读查询，未切换壁纸/写配置。
+
+## G1 状态（round 17 预审）
+
+**G1 未通过（pre-review）**：S0 go（既有证据）、S1 partial、S2 conditional、S3 partial、S4 初值（非门）、M1 partial；D17/D04 未触发；范围门与 ADR-001/002/003 待用户批准。详见 [G1 预审报告](设计/15-G1-预审报告.md) 与 [G1-STATUS.json](themepack/docs/G1-STATUS.json)。

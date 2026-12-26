@@ -1,0 +1,22 @@
+{
+  "report": "设计/15-G1-预审报告.md",
+  "date": "2026-12-27",
+  "g1": "not-passed",
+  "g1Kind": "pre-review",
+  "gates": {
+    "D17": "not-triggered",
+    "D04": "not-triggered",
+    "scopeGatesPendingUser": ["ADR-001 H3", "ADR-002 SPI", "S1 residual scope", "S3 residual scope", "M1 pre-G1 continuation"]
+  },
+  "surfaces": {
+    "S0": {"status": "go-earlier-evidence", "evidence": "themepack/experiments/poc-s0/README.md", "rerunThisRound": false},
+    "S1": {"status": "partial", "go": false, "evidence": "themepack/experiments/poc-s1/README.md"},
+    "S2": {"status": "conditional", "go": false, "evidence": "themepack/experiments/poc-s2/README.md"},
+    "S3": {"status": "partial", "go": false, "evidence": "themepack/experiments/poc-s3/README.md"},
+    "S4": {"status": "baseline-recorded-non-gate", "evidence": "themepack/experiments/poc-s4/README.md"},
+    "M1": {"status": "partial-pre-g1", "complete": false, "evidence": "themepack/experiments/poc-m1/README.md"}
+  },
+  "reviewerRerun": "not-done",
+  "hostAndSkinUntouched": true,
+  "vmFinalState": "clean"
+}
