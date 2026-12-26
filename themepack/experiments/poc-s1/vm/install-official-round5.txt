@@ -1,0 +1,94 @@
+﻿--- installer exists: True
+installer exit: 0
+--- HKLM Software\Rime\Weasel
+--- directories
+
+FullName                                                                 Length 
+--------                                                                 ------ 
+C:\Program Files\Rime\weasel-0.18.0                                             
+C:\Program Files\Rime\weasel-0.18.0\data                                        
+C:\Program Files\Rime\weasel-0.18.0\7-zip-license.txt                    6031   
+C:\Program Files\Rime\weasel-0.18.0\7z.dll                               1294848
+C:\Program Files\Rime\weasel-0.18.0\7z.exe                               347136 
+C:\Program Files\Rime\weasel-0.18.0\COPYING-curl.txt                     1110   
+C:\Program Files\Rime\weasel-0.18.0\curl-ca-bundle.crt                   233235 
+C:\Program Files\Rime\weasel-0.18.0\curl.exe                             3124224
+C:\Program Files\Rime\weasel-0.18.0\LICENSE.txt                          35821  
+C:\Program Files\Rime\weasel-0.18.0\README.txt                           4642   
+C:\Program Files\Rime\weasel-0.18.0\rime-install-config.bat              650    
+C:\Program Files\Rime\weasel-0.18.0\rime-install.bat                     11000  
+C:\Program Files\Rime\weasel-0.18.0\rime.dll                             4098560
+C:\Program Files\Rime\weasel-0.18.0\start_service.bat                    37     
+C:\Program Files\Rime\weasel-0.18.0\stop_service.bat                     33     
+C:\Program Files\Rime\weasel-0.18.0\uninstall.exe                        96886  
+C:\Program Files\Rime\weasel-0.18.0\weasel.dll                           935424 
+C:\Program Files\Rime\weasel-0.18.0\WeaselDeployer.exe                   1200128
+C:\Program Files\Rime\weasel-0.18.0\WeaselLanguageProfile.ps1            5583   
+C:\Program Files\Rime\weasel-0.18.0\WeaselServer.exe                     2317824
+C:\Program Files\Rime\weasel-0.18.0\WeaselServer.official.exe            2232320
+C:\Program Files\Rime\weasel-0.18.0\WeaselSetup.exe                      246272 
+C:\Program Files\Rime\weasel-0.18.0\weaselx64.dll                        1076736
+C:\Program Files\Rime\weasel-0.18.0\WinSparkle.dll                       2865664
+C:\Program Files\Rime\weasel-0.18.0\data\opencc                                 
+C:\Program Files\Rime\weasel-0.18.0\data\bopomofo.schema.yaml            6422   
+C:\Program Files\Rime\weasel-0.18.0\data\bopomofo_express.schema.yaml    822    
+C:\Program Files\Rime\weasel-0.18.0\data\bopomofo_tw.schema.yaml         895    
+C:\Program Files\Rime\weasel-0.18.0\data\cangjie5.base.dict.yaml         243077 
+C:\Program Files\Rime\weasel-0.18.0\data\cangjie5.dict.yaml              1030   
+C:\Program Files\Rime\weasel-0.18.0\data\cangjie5.extended.dict.yaml     619849 
+C:\Program Files\Rime\weasel-0.18.0\data\cangjie5.schema.yaml            2560   
+C:\Program Files\Rime\weasel-0.18.0\data\cangjie5.stem.dict.yaml         14281  
+C:\Program Files\Rime\weasel-0.18.0\data\cangjie5_char.dict.yaml         250    
+C:\Program Files\Rime\weasel-0.18.0\data\cangjie5_express.schema.yaml    2659   
+C:\Program Files\Rime\weasel-0.18.0\data\default.yaml                    2008   
+C:\Program Files\Rime\weasel-0.18.0\data\detenele.schema.yaml            6975   
+C:\Program Files\Rime\weasel-0.18.0\data\essay.txt                       6327300
+C:\Program Files\Rime\weasel-0.18.0\data\key_bindings.yaml               3193   
+C:\Program Files\Rime\weasel-0.18.0\data\luna_pinyin.dict.yaml           960854 
+C:\Program Files\Rime\weasel-0.18.0\data\luna_pinyin.schema.yaml         2949   
+C:\Program Files\Rime\weasel-0.18.0\data\luna_pinyin_fluency.schema.yaml 556    
+C:\Program Files\Rime\weasel-0.18.0\data\luna_pinyin_simp.schema.yaml    441    
+C:\Program Files\Rime\weasel-0.18.0\data\luna_pinyin_tw.schema.yaml      444    
+C:\Program Files\Rime\weasel-0.18.0\data\luna_quanpin.schema.yaml        420    
+C:\Program Files\Rime\weasel-0.18.0\data\pinyin.yaml                     5040   
+C:\Program Files\Rime\weasel-0.18.0\data\punctuation.yaml                2212   
+C:\Program Files\Rime\weasel-0.18.0\data\stroke.dict.yaml                3566752
+C:\Program Files\Rime\weasel-0.18.0\data\stroke.schema.yaml              3170   
+C:\Program Files\Rime\weasel-0.18.0\data\symbols.yaml                    28792  
+C:\Program Files\Rime\weasel-0.18.0\data\terra_pinyin.dict.yaml          1898844
+C:\Program Files\Rime\weasel-0.18.0\data\terra_pinyin.schema.yaml        5281   
+C:\Program Files\Rime\weasel-0.18.0\data\terra_pinyin_12345.schema.yaml  1323   
+C:\Program Files\Rime\weasel-0.18.0\data\weasel.yaml                     18051  
+C:\Program Files\Rime\weasel-0.18.0\data\zhuyin.yaml                     1178   
+
+
+--- processes
+--- TIP registry keys
+
+PSChildName                            PSComputerName       RunspaceId                          
+-----------                            --------------       ----------                          
+{0000897b-83df-4b96-be07-0fb58b01c4a4} ThemePack-Win11-26H2 ec61aa04-848f-4dd8-811b-ea5316e86c24
+{03b5835f-f03c-411b-9ce2-aa23e1171e36} ThemePack-Win11-26H2 ec61aa04-848f-4dd8-811b-ea5316e86c24
+{07EB03D6-B001-41DF-9192-BF9B841EE71F} ThemePack-Win11-26H2 ec61aa04-848f-4dd8-811b-ea5316e86c24
+{531fdebf-9b4c-4a43-a2aa-960e8fcdc732} ThemePack-Win11-26H2 ec61aa04-848f-4dd8-811b-ea5316e86c24
+{6a498709-e00b-4c45-a018-8f9e4081ae40} ThemePack-Win11-26H2 ec61aa04-848f-4dd8-811b-ea5316e86c24
+{78CB5B0E-26ED-4FCC-854C-77E8F3D1AA80} ThemePack-Win11-26H2 ec61aa04-848f-4dd8-811b-ea5316e86c24
+{7C472071-36A7-4709-88CC-859513E583A9} ThemePack-Win11-26H2 ec61aa04-848f-4dd8-811b-ea5316e86c24
+{81d4e9c9-1d3b-41bc-9e6c-4b40bf79e35e} ThemePack-Win11-26H2 ec61aa04-848f-4dd8-811b-ea5316e86c24
+
+
+
+PSChildName                            Name  
+-----------                            ----  
+{A3F4CDED-B1E9-41EE-9CA6-7B4D0DE6CB0A} Weasel
+
+
+--- current user language list
+
+
+LanguageTag     : 
+InputMethodTips : 
+
+
+
+

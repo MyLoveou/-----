@@ -1,0 +1,11 @@
+﻿before sha=EED64F58B5D194C0154AA5D1D1F303C01B35711E7CA990FF3F64DCEC23E1DE07
+after sha=DB33FB0DA230A9773BCB3E963B5849C8FB15AD31A9453F5D97C193355B3B6554
+official bak sha=EED64F58B5D194C0154AA5D1D1F303C01B35711E7CA990FF3F64DCEC23E1DE07
+--- processes
+
+  Id Path                                                 StartTime         
+  -- ----                                                 ---------         
+6064 C:\Program Files\Rime\weasel-0.18.0\WeaselServer.exe 2026/12/27 5:12:30
+
+
+

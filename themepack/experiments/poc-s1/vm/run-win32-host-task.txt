@@ -1,0 +1,67 @@
+﻿2026-12-27T05:11:45.5219437+08:00 session=1 hostPid=10932 exe=C:\ThemePack\hosts\ThemePack.S1.Win32Host.exe
+2026-12-27T05:11:45.5536551+08:00 host-info: main=196648 edit=197350 
+2026-12-27T05:11:47.0197112+08:00 form focused foreground=ThemePack S1 Win32 Host
+2026-12-27T05:11:49.9165062+08:00 after typing edit=[] foreground=ThemePack S1 Win32 Host
+2026-12-27T05:11:50.0151973+08:00 shot 02-candidate.png ok
+2026-12-27T05:11:50.0518563+08:00 modules=C:\ThemePack\build-weaselx64-custom-ui-01.dll (1036288)
+2026-12-27T05:11:50.0538604+08:00 panel.log-tail-before-space:
+2026-12-27T05:11:50.0627804+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=463x149 cands=5 preedit_len=5 page=1/1
+2026-12-27T05:11:50.0627804+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+2026-12-27T05:11:50.0627804+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+2026-12-27T05:11:50.0627804+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=383x149 cands=5 preedit_len=6 page=1/1
+2026-12-27T05:11:50.0627804+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+2026-12-27T05:11:50.0627804+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+2026-12-27T05:11:50.0627804+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=443x149 cands=5 preedit_len=7 page=1/1
+2026-12-27T05:11:50.0627804+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+2026-12-27T05:11:51.9266025+08:00 after space edit=[你好] foreground=ThemePack S1 Win32 Host
+2026-12-27T05:11:52.0089900+08:00 shot 03-after-space.png ok
+2026-12-27T05:11:52.0089900+08:00 panel.log-tail-final:
+2026-12-27T05:11:52.0089900+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+2026-12-27T05:11:52.0089900+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+2026-12-27T05:11:52.0089900+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=363x149 cands=5 preedit_len=3 page=1/1
+2026-12-27T05:11:52.0089900+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+2026-12-27T05:11:52.0089900+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=463x149 cands=5 preedit_len=5 page=1/1
+2026-12-27T05:11:52.0089900+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+2026-12-27T05:11:52.0089900+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+2026-12-27T05:11:52.0089900+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=383x149 cands=5 preedit_len=6 page=1/1
+2026-12-27T05:11:52.0089900+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+2026-12-27T05:11:52.0089900+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+2026-12-27T05:11:52.0089900+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=443x149 cands=5 preedit_len=7 page=1/1
+2026-12-27T05:11:52.0089900+08:00   [THEMEPACK_UI] panel.move x=131 y=150
+
+--- files
+
+
+Name           : 02-candidate.png
+Length         : 2822484
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 3a33722e-1c78-4823-88f2-e3a27d0a424d
+
+Name           : 03-after-space.png
+Length         : 2815965
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 3a33722e-1c78-4823-88f2-e3a27d0a424d
+
+Name           : host-hwnd.txt
+Length         : 24
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 3a33722e-1c78-4823-88f2-e3a27d0a424d
+
+Name           : host-text.txt
+Length         : 6
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 3a33722e-1c78-4823-88f2-e3a27d0a424d
+
+Name           : panel.log
+Length         : 1092
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 3a33722e-1c78-4823-88f2-e3a27d0a424d
+
+Name           : typing-log.txt
+Length         : 2561
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 3a33722e-1c78-4823-88f2-e3a27d0a424d
+
+
+
+
