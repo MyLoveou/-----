@@ -26,6 +26,8 @@
 | `s1-dpi-150-win32-01` / `s1-dpi-175-win32-01` | VM 1920×1080；DPI-aware Win32 EDIT host；PerMonitorV2；150%=144 DPI、175%=168 DPI（`DpiValue=2`/`4` + 重启） | 自研 Aurora 候选窗按真实 DPI 渲染：`dpi=144 px=694x223`、`dpi=168 px=809x260`；`nihao`→空格 `你好`；前景 host | `evidence/s1-dpi-150-win32-01/README.md`、`s1-dpi-175-win32-01/` |
 | `s1-host-matrix-notepad-01` | VM 100% DPI；**打包版 Microsoft.WindowsNotepad 11.2605.34.0**（MSIX WinUI；class=Notepad）；elevated 控制器 | 自研 Aurora 候选窗；`nihao`→空格→剪贴板 `你好`；Notepad modules custom DLL；panel `px=463x149` | `evidence/s1-host-matrix-notepad-01/` |
 | `s1-uninstall-01`（+`s1-preuninstall-01`、`s1-after-uninstall-01`、`s1-after-uninstall-cn-01`） | VM clean；官方 Weasel 0.18.0 安装→自研 UI→**官方 `uninstall.exe /S`** | 卸载前自研候选→`你好`；uninstaller exit 0；`weasel-0.18.0` 目录消失、TSF InprocServer32 空、server/deployer procs 0、无卸载项；卸载后普通文本 `nihao` 正常、Shift 出现 **Microsoft Pinyin 系统候选条**（首启 Bing 提示抢焦点，中文提交未完成）；`C:\Program Files\Rime` 空父目录残留；VM restore clean | `evidence/s1-uninstall-01/README.md` |
+| `s1-host-matrix-edge-02` | VM 100% DPI；官方 Weasel + 自研 UI 已选中；**Microsoft Edge（Chromium）** 本地 `file:///` HTML textarea | 自研 Aurora 候选窗在 Edge 中显示（截图）；`modules=msedge[7044]:custom-ui.dll (1036288)`；空格→剪贴板 `你好`；前景保持 Edge；`panel.log` 缺失（Edge 未继承 UI 日志 env）；选择失败对照 `edge-01`（MS Pinyin） | `evidence/s1-host-matrix-edge-02/README.md` |
+| `s1-host-matrix-startsearch-01` | VM 100% DPI；Win 键开始→Windows 搜索（UWP `Windows.UI.Core.CoreWindow | 搜索`） | **负结果**：显示 **Microsoft Pinyin 系统候选条**+首启 Bing 提示，**不是自研 UI**；SearchHost/StartMenu/TextInputHost 均无 custom modules；`panel.log` 缺失 → Windows Search UWP 宿主未加载 Weasel 自研 TSF；打包宿主以 Notepad 为准 | `evidence/s1-host-matrix-startsearch-01/README.md` |
 | `s1-host-matrix-admin-01` | VM 100% DPI；elevated 控制器（admin=True highIntegrity=True）启动 Win32 host | 自研候选窗；`nihao`→空格→`你好`；前景 host；modules custom DLL | `evidence/s1-host-matrix-admin-01/` |
 | `s1-restore-system-input-01..03` | VM clean 恢复后（无 Weasel）：`rimeInstalled=False`、TSF 未注册、无 custom modules | 普通文本 `nihao` 正常；切中文后 **Microsoft Pinyin 系统候选条**可见（首启提示抢焦点，中文提交未完成） | `evidence/s1-restore-system-input-01/README.md` |
 
@@ -149,6 +151,12 @@
 - 官方 Weasel 0.18.0 安装 → TSF 指向自研 UI → WinForms 宿主确认自研候选窗（`render ok=1 dpi=96 px=463x149 cands=5`）→ 空格 **`你好`**；随后运行官方 **`uninstall.exe /S`**：exit **0**；`C:\Program Files\Rime\weasel-0.18.0` 消失；TSF `InprocServer32` 空；`WeaselServer`/`WeaselDeployer` procs 0；无 Weasel 卸载注册项；`C:\Program Files\Rime` 空父目录残留。
 - 卸载后：WinForms `nihao` 纯文本 → `nihao`（modules 空）；Shift 切中文 → 截图见 **Microsoft Pinyin 系统候选条**（`ni'hao`；1 你好…），首启“启用来自必应的建议”提示抢焦点 → 中文提交未完成。`rimeInstalled=True` 仅因空父目录 `C:\Program Files\Rime` 存在（Weasel 程序目录/TSF 已无）。
 - 证据 `evidence/s1-uninstall-01/README.md`、`s1-preuninstall-01/`、`s1-after-uninstall-01/`、`s1-after-uninstall-cn-01/`；VM 已 restore clean/probe。**不是 S1 go；D17 未触发。**
+
+### 5.9 浏览器 Edge（成功）与 Windows Search/UWP（失败）（round 18，2026-12-27）
+
+- **Edge（Chromium）**：本轮托盘布局变化（多出图标）；旧 `select-weasel8` 点 1752 命中 Quick Settings（`edge-01` 负例：显示 Microsoft Pinyin，modules 空）；改 `select-weasel9`（拼 1715,1051；菜单小狼毫 1600,940）选中后，Edge 本地 `file:///` textarea 中 `nihao` → **自研 Aurora 候选窗**（`02-candidate-crop.png`），`modules=msedge[7044]:build-weaselx64-custom-ui-01.dll (1036288)`，空格→剪贴板 **`你好`**，前景保持 Edge；`panel.log` 缺失（Edge 未继承 UI 日志 env；截图/模块/剪贴板为证）。证据 `evidence/s1-host-matrix-edge-02/README.md`、`s1-host-matrix-edge-01/README.md`（负例）。
+- **Windows Search / 开始（UWP）**：Win 键→`Windows.UI.Core.CoreWindow | 搜索`，`nihao` → **Microsoft Pinyin 系统候选条**（`ni'hao`）+ 首启 Bing 提示，不是自研 UI；枚举 SearchHost/StartMenuExperienceHost/TextInputHost 均无 weasel/rime/custom-ui modules；`panel.log` 缺失。**结论：Windows Search UWP 未加载 Weasel 自研 TSF 候选 UI；不能算 UWP 宿主成功**；打包宿主以 MSIX Notepad 为证据；纯 UWP/AppContainer 仍未支持（原因未深究）。证据 `evidence/s1-host-matrix-startsearch-01/README.md`。
+- 限制：Edge 仅本地 file 单页 textarea、空格选择、未测地址栏/复杂网页/多标签/150-175% DPI；Start 搜索仅一次；**S1 仍不 go；D17 未触发**。
 
 ## 6. 边界与诚实声明
 

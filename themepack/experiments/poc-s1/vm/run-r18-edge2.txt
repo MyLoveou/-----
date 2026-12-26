@@ -1,0 +1,15 @@
+﻿2026-12-27T07:01:10.3069318+08:00 session=1
+2026-12-27T07:01:12.5377464+08:00 edge hwnd=0x60308
+2026-12-27T07:01:12.5407463+08:00 top: Chrome_WidgetWin_1 | ThemePack S1 Edge Host 和另外 1 个页面 - 用户配置 1 - Microsoft​ Edge
+2026-12-27T07:01:15.1469196+08:00 shot 01-edge.png
+2026-12-27T07:01:16.2392081+08:00 after focus fg=0x60308 Chrome_WidgetWin_1 | ThemePack S1 Edge Host 和另外 1 个页面 - 用户配置 1 - Microsoft​ Edge
+2026-12-27T07:01:19.3953203+08:00 after typing fg=0x60308 Chrome_WidgetWin_1 | ThemePack S1 Edge Host 和另外 1 个页面 - 用户配置 1 - Microsoft​ Edge
+2026-12-27T07:01:19.4889937+08:00 shot 02-candidate.png
+2026-12-27T07:01:19.5389117+08:00 modules=msedge[7044]:C:\ThemePack\build-weaselx64-custom-ui-01.dll (1036288)
+2026-12-27T07:01:19.5389117+08:00 panel.log MISSING before space
+2026-12-27T07:01:21.3793002+08:00 after space fg=0x60308 Chrome_WidgetWin_1 | ThemePack S1 Edge Host 和另外 1 个页面 - 用户配置 1 - Microsoft​ Edge
+2026-12-27T07:01:21.4596429+08:00 shot 03-after-space.png
+2026-12-27T07:01:22.4777841+08:00 clipboard=[你好]
+2026-12-27T07:01:22.4777841+08:00 panel.log MISSING final
+
+

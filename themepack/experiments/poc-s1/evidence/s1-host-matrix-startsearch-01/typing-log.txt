@@ -1,0 +1,12 @@
+﻿2026-12-27T07:02:12.0506467+08:00 session=1
+2026-12-27T07:02:14.5307816+08:00 after win-key fg=0x20196 Windows.UI.Core.CoreWindow | 搜索
+2026-12-27T07:02:14.6376297+08:00 shot 01-start.png
+2026-12-27T07:02:17.9932825+08:00 after typing fg=0x20196 Windows.UI.Core.CoreWindow | 搜索
+2026-12-27T07:02:18.0730890+08:00 shot 02-candidate.png
+2026-12-27T07:02:18.1366992+08:00 modules=
+2026-12-27T07:02:18.1366992+08:00 top: Windows.UI.Core.CoreWindow | Windows 输入体验
+2026-12-27T07:02:18.1484395+08:00 panel.log MISSING before space
+2026-12-27T07:02:19.9883738+08:00 after space fg=0x20196 Windows.UI.Core.CoreWindow | 搜索
+2026-12-27T07:02:20.0743853+08:00 shot 03-after-space.png
+2026-12-27T07:02:21.6808222+08:00 shot 04-after-esc.png
+2026-12-27T07:02:21.6808222+08:00 panel.log MISSING final

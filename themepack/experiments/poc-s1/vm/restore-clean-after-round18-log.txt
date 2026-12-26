@@ -1,0 +1,5 @@
+﻿restoring checkpoint: clean (bf45cf53-0663-4719-8dbe-f0c3c9b165fd)
+poll state=Running heartbeat= ip=172.31.174.196,fe80::d716:2f24:28f4:6a09
+ready=True
+checkpoints now: clean
+RESTORE_DONE

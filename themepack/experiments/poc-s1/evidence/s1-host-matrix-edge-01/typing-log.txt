@@ -1,0 +1,14 @@
+﻿2026-12-27T06:59:04.5005486+08:00 session=1
+2026-12-27T06:59:07.2534372+08:00 edge hwnd=0x202C2
+2026-12-27T06:59:07.2565784+08:00 top: Chrome_WidgetWin_1 | ThemePack S1 Edge Host - 用户配置 1 - Microsoft​ Edge
+2026-12-27T06:59:07.2565784+08:00 top: Chrome_WidgetWin_1 | 小组件
+2026-12-27T06:59:09.8673201+08:00 shot 01-edge.png
+2026-12-27T06:59:10.9551667+08:00 after focus fg=0x202C2 Chrome_WidgetWin_1 | ThemePack S1 Edge Host - 用户配置 1 - Microsoft​ Edge
+2026-12-27T06:59:14.0691687+08:00 after typing fg=0x202C2 Chrome_WidgetWin_1 | ThemePack S1 Edge Host - 用户配置 1 - Microsoft​ Edge
+2026-12-27T06:59:14.1478326+08:00 shot 02-candidate.png
+2026-12-27T06:59:14.2046700+08:00 modules=
+2026-12-27T06:59:14.2046700+08:00 panel.log MISSING before space
+2026-12-27T06:59:16.0356937+08:00 after space fg=0x202C2 Chrome_WidgetWin_1 | ThemePack S1 Edge Host - 用户配置 1 - Microsoft​ Edge
+2026-12-27T06:59:16.1343131+08:00 shot 03-after-space.png
+2026-12-27T06:59:17.1640751+08:00 clipboard=[你好]
+2026-12-27T06:59:17.1640751+08:00 panel.log MISSING final

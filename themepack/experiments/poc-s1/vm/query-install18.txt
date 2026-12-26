@@ -1,0 +1,3 @@
+﻿installed=True
+TSF=C:\Windows\system32\weasel.dll
+
