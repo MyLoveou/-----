@@ -1,0 +1,12 @@
+{
+  "sessionId": "1",
+  "workerId": "w-l-wallpaper-d82f759c",
+  "protocolVersion": "1.0",
+  "supervisorVersion": "0.1.0-s0",
+  "heartbeatIntervalMs": 1000,
+  "requestTimeoutMs": 5000,
+  "maxFrameBytes": 1048576,
+  "limits": {
+    "maxConfigBytes": 2097152
+  }
+}

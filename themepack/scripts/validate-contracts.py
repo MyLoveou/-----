@@ -54,5 +54,15 @@ for fname, schema in [
     ok &= check(load(CON/'fixtures/s0-state'/fname), schema, 's0-state/'+fname)
 for p in sorted((CON/'fixtures/ipc').glob('*.json')):
     ok &= check(load(p), 'ipc/envelope-1.json', 'ipc/'+p.name)
+_payload_defs = load(S/'ipc/payloads-1.json')['$defs']
+for p in sorted((CON/'fixtures/ipc/payloads').glob('*.json')):
+    _schema = {'$schema': 'https://json-schema.org/draft/2020-12/schema', '$defs': _payload_defs, '$ref': '#/$defs/' + p.stem}
+    _errs = sorted(jsonschema.Draft202012Validator(_schema).iter_errors(load(p)), key=lambda e: list(e.path))
+    if _errs:
+        for e in _errs[:8]:
+            print(f'FAIL ipc/payloads/{p.name}: {list(e.path)}: {e.message}')
+        ok = False
+    else:
+        print(f'OK   ipc/payloads/{p.name}')
 print('CONTRACTS_OK' if ok else 'CONTRACTS_FAILED')
 sys.exit(0 if ok else 1)

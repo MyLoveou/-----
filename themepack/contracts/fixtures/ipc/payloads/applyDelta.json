@@ -1,0 +1,15 @@
+{
+  "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+  "baseConfigDigest": "sha256:18a8841b6116fe2aed31126b54c6d2cda6b5d91e7f51a84147c54adb82d82928",
+  "configDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "configPath": "C:/ThemePack/data/resolved/wallpaper.json",
+  "changes": [
+    {
+      "pointer": "/playback-rate",
+      "value": 1.25
+    }
+  ],
+  "opId": "op-01MASVVW6QA8BJCGFXS6RVM7DM",
+  "rebuild": false,
+  "surface": "wallpaper"
+}

@@ -28,4 +28,15 @@ OK   s0-state/op.journal.json
 OK   ipc/firstFrame.event.json
 OK   ipc/hello.request.json
 OK   ipc/welcome.response.json
+OK   ipc/payloads/applyDelta.json
+OK   ipc/payloads/commit.json
+OK   ipc/payloads/firstFrame.json
+OK   ipc/payloads/health.json
+OK   ipc/payloads/hello.json
+OK   ipc/payloads/pause.json
+OK   ipc/payloads/prepare.json
+OK   ipc/payloads/rollback.json
+OK   ipc/payloads/state.json
+OK   ipc/payloads/stop.json
+OK   ipc/payloads/welcome.json
 CONTRACTS_OK

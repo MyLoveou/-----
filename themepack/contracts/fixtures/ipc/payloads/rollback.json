@@ -1,0 +1,10 @@
+{
+  "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+  "restore": {
+    "generation": "sha256:de5652001ebef5e610a0197fb54440dabc40c35af275934606d2c2faf0a62213",
+    "routeId": "fake",
+    "configPath": "C:/ThemePack/data/resolved/prev.json",
+    "configDigest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "reason": "supervisor-rollback"
+}

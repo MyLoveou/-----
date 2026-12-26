@@ -1,0 +1,14 @@
+{
+  "mode": "live",
+  "routeId": "fake",
+  "presetId": "dark",
+  "packRoot": "C:/ThemePack/data/packs/sha256-1cd59b55",
+  "configPath": "C:/ThemePack/data/resolved/wallpaper.json",
+  "configDigest": "sha256:18a8841b6116fe2aed31126b54c6d2cda6b5d91e7f51a84147c54adb82d82928",
+  "assets": [
+    {
+      "ref": "bg-aurora",
+      "path": "assets/sha256/99/995842475803c8aa322a831d685c97064460c922a1afce3549b08e87d3390bf1.png"
+    }
+  ]
+}

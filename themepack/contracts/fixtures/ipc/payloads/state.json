@@ -1,0 +1,8 @@
+{
+  "state": "ready",
+  "previousState": "preparing",
+  "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+  "routeId": "fake",
+  "reason": "commit-accepted",
+  "error": null
+}

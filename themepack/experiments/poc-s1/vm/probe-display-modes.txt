@@ -1,0 +1,16 @@
+﻿
+
+Name                        : Microsoft Hyper-V Video
+CurrentHorizontalResolution : 1920
+CurrentVerticalResolution   : 1080
+VideoModeDescription        : 1920 x 1080 x 4294967296 种颜色
+
+
+
+
+HorizontalResolution VerticalResolution
+-------------------- ------------------
+                1920               1080
+
+
+

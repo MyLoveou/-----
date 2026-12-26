@@ -55,7 +55,7 @@
     "s0Tests": "26/26 pass",
     "qualityGate": "203 C# / 65 C++ clean",
     "m1Run": "25 PASS / 0 FAIL",
-    "contracts": "30 CONTRACTS_OK",
+    "contracts": "41 CONTRACTS_OK (round 22: +11 worker payload schemas)",
     "docsLinks": "97 md, 0 broken",
     "s2HostSha256": "77b8785bfb62c1d4940ae9f3b5575529d6e145980b521e37e5a3d4ef1463bb3f"
   }

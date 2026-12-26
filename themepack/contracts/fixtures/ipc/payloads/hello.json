@@ -1,0 +1,27 @@
+{
+  "workerId": "w-l-wallpaper-d82f759c",
+  "bootId": "b-6e3af5c565529133d1e9a35df14e7b5e",
+  "role": "live",
+  "surface": "wallpaper",
+  "providerId": "fake.wallpaper",
+  "providerVersion": "0.1.0",
+  "protocolVersions": [
+    "1.0"
+  ],
+  "capabilities": [
+    {
+      "id": "fake.wallpaper",
+      "version": "1.0.0"
+    }
+  ],
+  "configFormats": [
+    {
+      "kind": "fake-external",
+      "versions": [
+        "1"
+      ]
+    }
+  ],
+  "pid": 17288,
+  "startedAt": "2026-12-26T19:04:56.945Z"
+}
