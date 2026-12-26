@@ -57,6 +57,13 @@
   - 恢复窗口约 2–3s（02 默认壁纸），无预挂载/双代/无感切换；只处理“mpv 退出→重拉”，未处理挂住/Explorer 重建但 mpv 存活；固定 700ms、最多 5 次重拉；无 Supervisor/Job/Baseline 状态机；只杀一次 Explorer（单屏/100%）。
 - VM 最终恢复 clean 并 probe（`s2-recover-01/vm-after-restore-probe.txt`）；主机真实壁纸/输入法/注册表未动，`小狼毫皮肤/` 未动。
 
+## 2026-12-27 round 5 · Win+D / 顶层全屏窗口行为（`evidence/s2-desktop-01/`）
+
+- Host+mpv playing → **Win+D**：`fg=Progman`、`mpv=1`，`02-after-wind.png` 视频仍在图标下可见；再 Win+D 恢复（`03-after-wind-again.png`）。→ Win+D 不终止 mpv、不丢桌面层。
+- **顶层全屏窗口**（WinForms topmost 无边框，模拟全屏应用）：覆盖画面；`mpv` 存活，`mpv CPU 32.375→40.156`（2s）→ **仍在后台解码**；**未实现 `wallpaper.pause.fullscreen` 策略**。关闭后 `06-after-fullscreen.png` 视频重新可见。
+- Host 32s 正常退出 exit 0、mpv=0、`07-after-stop.png` 默认桌面；VM restore clean + probe。
+- 限制：全屏窗口是模拟，不是真实独占游戏/视频；未测锁屏/解锁/睡眠/Win+Tab/多屏；无暂停策略；仅一次；不是 S2 go。
+
 ## 结论（当前）
 
 - **A（经典 WorkerW）/ A′（raised 子窗，真实 mpv/H1 直接挂载）在本 build 首次探针不成立**；E 的 naive 反向也不成立。尚未评估：**DComp 宿主**（按 06 在只 GDI/layered 不合成时先评估）、H2 `--wid` 容器、其它 z-order/样式组合、不同视频/硬解设置。不能凭当前证据断言 26300.9457 上动态壁纸“绝无可能”，但**离 S2 go 很远**。

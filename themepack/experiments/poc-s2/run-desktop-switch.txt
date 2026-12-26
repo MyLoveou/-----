@@ -1,0 +1,18 @@
+﻿2026-12-27T07:05:34.4163369+08:00 host started pid=6496
+2026-12-27T07:05:39.1527066+08:00 playing fg=0x100D8 Shell_TrayWnd |  tops=Shell_TrayWnd |  ; Progman | Program Manager mpv=1
+2026-12-27T07:05:39.3652310+08:00 shot 01-playing.png
+2026-12-27T07:05:41.8110850+08:00 after Win+D fg=0x10100 Progman | Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager mpv=1
+2026-12-27T07:05:41.8856379+08:00 shot 02-after-wind.png
+2026-12-27T07:05:44.3100872+08:00 after Win+D again fg=0x100D8 Shell_TrayWnd |  tops=Shell_TrayWnd |  ; Progman | Program Manager mpv=1
+2026-12-27T07:05:44.3811614+08:00 shot 03-after-wind-again.png
+2026-12-27T07:05:46.9455626+08:00 fullscreen shown fg=0x302BE WindowsForms10.Window.8.app.0.25d6416_r8_ad1 | S2 Fullscreen Test tops=WindowsForms10.Window.8.app.0.25d6416_r8_ad1 | S2 Fullscreen Test ; Shell_TrayWnd |  ; Progman | Program Manager mpvAlive=1 mpvCpu=32.375
+2026-12-27T07:05:46.9890683+08:00 shot 04-fullscreen-window.png
+2026-12-27T07:05:48.9795113+08:00 fullscreen after 2s mpvCpu=40.15625 (still running/decoding; host has no fullscreen pause policy yet)
+2026-12-27T07:05:49.0185099+08:00 shot 05-fullscreen-later.png
+2026-12-27T07:05:50.6471421+08:00 after fullscreen closed fg=0x100D8 Shell_TrayWnd |  tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T07:05:50.7022364+08:00 shot 06-after-fullscreen.png
+2026-12-27T07:06:06.7544299+08:00 host exited=True exitCode=0 mpv=0
+2026-12-27T07:06:07.6037771+08:00 shot 07-after-stop.png
+2026-12-27T07:06:07.6037771+08:00 final tops=Shell_TrayWnd |  ; Progman | Program Manager
+
+

@@ -1,0 +1,11 @@
+﻿2026-12-27T07:05:34.4428054+08:00 host start pid=6496 mpv=C:\ThemePack\s2\mpv.exe video=C:\ThemePack\s2\test-pattern.mp4
+2026-12-27T07:05:37.2087992+08:00 mpv started pid=10364
+2026-12-27T07:05:37.3144436+08:00 mpv-out: client removed during hook handling
+2026-12-27T07:05:37.3177631+08:00 ipc connected
+2026-12-27T07:05:37.3215403+08:00 mpv-out: 鈼?Video  --vid=1  (h264 1280x720 30 fps 1414 kbps) [default]
+2026-12-27T07:05:37.3325396+08:00 mpv-out: [vo/gpu-next/d3d11] Using a software adapter
+2026-12-27T07:05:37.3753747+08:00 mpv-out: VO: [gpu-next] 1280x720 yuv420p
+2026-12-27T07:05:37.9179089+08:00 first frame observed time-pos=0.333 after 6000ms plan
+2026-12-27T07:05:38.0775505+08:00 phase=playing launch=1 pid=10364 time-pos=0.333
+2026-12-27T07:06:06.5146575+08:00 mpv-out: Exiting... (Quit)
+2026-12-27T07:06:06.7472838+08:00 phase=stopped mpv exit=0 alive=False
