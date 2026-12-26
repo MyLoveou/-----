@@ -1,0 +1,7 @@
+﻿weaselDir=False
+rimeDir=True
+TSF=
+TSF64=
+WeaselProcs=0
+Uninstall keys:
+

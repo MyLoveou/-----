@@ -1,0 +1,30 @@
+﻿installed=True
+
+Name                      Length 
+----                      ------ 
+data                             
+7-zip-license.txt         6031   
+7z.dll                    1294848
+7z.exe                    347136 
+COPYING-curl.txt          1110   
+curl-ca-bundle.crt        233235 
+curl.exe                  3124224
+LICENSE.txt               35821  
+README.txt                4642   
+rime-install-config.bat   650    
+rime-install.bat          11000  
+rime.dll                  4098560
+start_service.bat         37     
+stop_service.bat          33     
+uninstall.exe             96886  
+weasel.dll                935424 
+WeaselDeployer.exe        1200128
+WeaselLanguageProfile.ps1 5583   
+WeaselServer.exe          2232320
+WeaselSetup.exe           246272 
+weaselx64.dll             1076736
+WinSparkle.dll            2865664
+
+
+TSF=C:\Windows\system32\weasel.dll
+

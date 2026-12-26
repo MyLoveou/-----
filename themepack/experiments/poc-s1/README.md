@@ -25,6 +25,7 @@
 | `s1-server-our-build-01` | VM；官方 data + **自研 WeaselServer（build-01 `db33fb0d…`）+ 自研 UI（`2b003892…`）**；WinForms 宿主 100% DPI | `nihao`→自研 Aurora 候选窗→空格 `你好`；server 进程/hash 核对；前景保持宿主 | `evidence/s1-server-our-build-01/` |
 | `s1-dpi-150-win32-01` / `s1-dpi-175-win32-01` | VM 1920×1080；DPI-aware Win32 EDIT host；PerMonitorV2；150%=144 DPI、175%=168 DPI（`DpiValue=2`/`4` + 重启） | 自研 Aurora 候选窗按真实 DPI 渲染：`dpi=144 px=694x223`、`dpi=168 px=809x260`；`nihao`→空格 `你好`；前景 host | `evidence/s1-dpi-150-win32-01/README.md`、`s1-dpi-175-win32-01/` |
 | `s1-host-matrix-notepad-01` | VM 100% DPI；**打包版 Microsoft.WindowsNotepad 11.2605.34.0**（MSIX WinUI；class=Notepad）；elevated 控制器 | 自研 Aurora 候选窗；`nihao`→空格→剪贴板 `你好`；Notepad modules custom DLL；panel `px=463x149` | `evidence/s1-host-matrix-notepad-01/` |
+| `s1-uninstall-01`（+`s1-preuninstall-01`、`s1-after-uninstall-01`、`s1-after-uninstall-cn-01`） | VM clean；官方 Weasel 0.18.0 安装→自研 UI→**官方 `uninstall.exe /S`** | 卸载前自研候选→`你好`；uninstaller exit 0；`weasel-0.18.0` 目录消失、TSF InprocServer32 空、server/deployer procs 0、无卸载项；卸载后普通文本 `nihao` 正常、Shift 出现 **Microsoft Pinyin 系统候选条**（首启 Bing 提示抢焦点，中文提交未完成）；`C:\Program Files\Rime` 空父目录残留；VM restore clean | `evidence/s1-uninstall-01/README.md` |
 | `s1-host-matrix-admin-01` | VM 100% DPI；elevated 控制器（admin=True highIntegrity=True）启动 Win32 host | 自研候选窗；`nihao`→空格→`你好`；前景 host；modules custom DLL | `evidence/s1-host-matrix-admin-01/` |
 | `s1-restore-system-input-01..03` | VM clean 恢复后（无 Weasel）：`rimeInstalled=False`、TSF 未注册、无 custom modules | 普通文本 `nihao` 正常；切中文后 **Microsoft Pinyin 系统候选条**可见（首启提示抢焦点，中文提交未完成） | `evidence/s1-restore-system-input-01/README.md` |
 
@@ -143,9 +144,15 @@
 - **200% DPI**：`DpiValue=4/5/6/8` 均停在 168 DPI（175%）；本 VM 未找到 200% 路径（详见 `evidence/s1-dpi-150-win32-01/README.md`）。
 - 仍缺：纯 UWP/AppContainer、Edge/Start 搜索、elevated Notepad/浏览器；200%/多屏/混合 DPI/WM_DPICHANGED；完整 22 色/图标/inline preedit/翻页滚轮；官方 uninstaller；WeaselDeployer；owned/焦点/无障碍/性能；**S1 仍不 go，D17 未结论**。VM 最终已恢复 clean 并 probe。
 
+### 5.8 官方卸载与系统输入（round 16，2026-12-27）
+
+- 官方 Weasel 0.18.0 安装 → TSF 指向自研 UI → WinForms 宿主确认自研候选窗（`render ok=1 dpi=96 px=463x149 cands=5`）→ 空格 **`你好`**；随后运行官方 **`uninstall.exe /S`**：exit **0**；`C:\Program Files\Rime\weasel-0.18.0` 消失；TSF `InprocServer32` 空；`WeaselServer`/`WeaselDeployer` procs 0；无 Weasel 卸载注册项；`C:\Program Files\Rime` 空父目录残留。
+- 卸载后：WinForms `nihao` 纯文本 → `nihao`（modules 空）；Shift 切中文 → 截图见 **Microsoft Pinyin 系统候选条**（`ni'hao`；1 你好…），首启“启用来自必应的建议”提示抢焦点 → 中文提交未完成。`rimeInstalled=True` 仅因空父目录 `C:\Program Files\Rime` 存在（Weasel 程序目录/TSF 已无）。
+- 证据 `evidence/s1-uninstall-01/README.md`、`s1-preuninstall-01/`、`s1-after-uninstall-01/`、`s1-after-uninstall-cn-01/`；VM 已 restore clean/probe。**不是 S1 go；D17 未触发。**
+
 ## 6. 边界与诚实声明
 
-- 当前是 **S1 第一切片 + 原始 Weasel x64 构建 + VM 真实输入基线 + 首个 in-host 自研候选 UI 接缝 + 第二宿主 + 自研 WeaselServer 组合 + 150/175% DPI 宿主内验证 + 打包 Notepad / elevated host / clean 恢复输入采样**：完成了“自研候选窗渲染器 + 只读预览 harness”“原始 WeaselTSF/Server/Deployer 构建”“官方/原始构建在 VM 真实输入”“自研 ThemePackPanel 在宿主内绘制候选窗、键盘空格提交、鼠标点击提交、Aurora/Lumen 主题切换、hover”；**没有**完成完整 22 色/图标/inline preedit、翻页交互、纯 UWP/AppContainer/Edge/elevated Notepad、200% DPI/多屏、owned/焦点矩阵、官方 uninstaller、自研 WeaselDeployer 组合；**不是 S1 go，不是 D17/G1 结论**。
+- 当前是 **S1 第一切片 + 原始 Weasel x64 构建 + VM 真实输入基线 + 首个 in-host 自研候选 UI 接缝 + 第二宿主 + 自研 WeaselServer 组合 + 150/175% DPI 宿主内验证 + 打包 Notepad / elevated host / clean 恢复输入采样 + 官方 uninstall.exe 卸载后系统输入采样**：完成了“自研候选窗渲染器 + 只读预览 harness”“原始 WeaselTSF/Server/Deployer 构建”“官方/原始构建在 VM 真实输入”“自研 ThemePackPanel 在宿主内绘制候选窗、键盘空格提交、鼠标点击提交、Aurora/Lumen 主题切换、hover”；**没有**完成完整 22 色/图标/inline preedit、翻页交互、纯 UWP/AppContainer/Edge/elevated Notepad、200% DPI/多屏、owned/焦点矩阵、官方 uninstaller、自研 WeaselDeployer 组合；**不是 S1 go，不是 D17/G1 结论**。
 - 构建在主机 BuildTools 上进行、运行在隔离 VM；没有修改主机真实壁纸/输入法/注册表/系统配置，没有修改 `小狼毫皮肤/`；VM 已恢复 clean。
 - VM 真实输入/候选窗/点击已测（官方 server/data + 自研 UI DLL）；没有性能/安全/许可结论；`preview-*` PNG 是同一渲染核心的离屏输出，`s1-custom-ui-*` 是真实屏幕截图。
 - 证据/脚本/输入均在本目录；构建产物 `artifacts/s1-preview/` 被 `.gitignore` 忽略，可用 `scripts\build-s1-preview.ps1` 重现（MSVC 14.44；exe SHA256 见 `summary.json`）。

@@ -1,0 +1,28 @@
+﻿--- installer exists: True
+installer exit: 0
+--- HKLM Software\Rime\Weasel
+--- directories
+--- processes
+--- TIP registry keys
+
+PSChildName                            PSComputerName       RunspaceId                          
+-----------                            --------------       ----------                          
+{0000897b-83df-4b96-be07-0fb58b01c4a4} ThemePack-Win11-26H2 922fb042-4fc9-4014-97be-b8988f1f13cd
+{03b5835f-f03c-411b-9ce2-aa23e1171e36} ThemePack-Win11-26H2 922fb042-4fc9-4014-97be-b8988f1f13cd
+{07EB03D6-B001-41DF-9192-BF9B841EE71F} ThemePack-Win11-26H2 922fb042-4fc9-4014-97be-b8988f1f13cd
+{531fdebf-9b4c-4a43-a2aa-960e8fcdc732} ThemePack-Win11-26H2 922fb042-4fc9-4014-97be-b8988f1f13cd
+{6a498709-e00b-4c45-a018-8f9e4081ae40} ThemePack-Win11-26H2 922fb042-4fc9-4014-97be-b8988f1f13cd
+{78CB5B0E-26ED-4FCC-854C-77E8F3D1AA80} ThemePack-Win11-26H2 922fb042-4fc9-4014-97be-b8988f1f13cd
+{7C472071-36A7-4709-88CC-859513E583A9} ThemePack-Win11-26H2 922fb042-4fc9-4014-97be-b8988f1f13cd
+{81d4e9c9-1d3b-41bc-9e6c-4b40bf79e35e} ThemePack-Win11-26H2 922fb042-4fc9-4014-97be-b8988f1f13cd
+--- current user language list
+
+
+
+
+LanguageTag     : 
+InputMethodTips : 
+
+
+
+

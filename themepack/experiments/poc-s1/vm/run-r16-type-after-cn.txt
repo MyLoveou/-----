@@ -1,0 +1,11 @@
+﻿2026-12-27T06:53:49.9075257+08:00 session=1 rimeInstalled=True tsfInproc=
+2026-12-27T06:53:52.1071204+08:00 after-shift-toggle foreground=ThemePack S1 Typing Host
+2026-12-27T06:53:52.1071204+08:00 form focused foreground=ThemePack S1 Typing Host
+2026-12-27T06:53:52.2507936+08:00 shot 01-focused.png ok
+2026-12-27T06:53:54.9361745+08:00 after typing edit=[] foreground=ThemePack S1 Typing Host
+2026-12-27T06:53:55.0638448+08:00 shot 02-custom-candidate.png ok
+2026-12-27T06:53:55.0673169+08:00 modules=
+2026-12-27T06:53:56.7103078+08:00 after space edit=[] foreground=ThemePack S1 Typing Host
+2026-12-27T06:53:56.8207046+08:00 shot 03-after-space.png ok
+
+

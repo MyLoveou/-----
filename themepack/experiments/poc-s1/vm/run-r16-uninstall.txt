@@ -1,0 +1,18 @@
+﻿--- uninstall log
+2026-12-27T06:52:44.7585806+08:00 before installed=True tsf=C:\ThemePack\build-weaselx64-custom-ui-01.dll serverProcs=1
+2026-12-27T06:52:57.0973866+08:00 started uninstaller pid=4596
+2026-12-27T06:52:59.2411216+08:00 uninstaller exited=True exitCode=0
+2026-12-27T06:53:01.7741889+08:00 after installed=False rimeDir=True tsf= serverProcs=0
+2026-12-27T06:53:01.7761930+08:00 deployerProcs=0
+
+--- after-uninstall typing log
+2026-12-27T06:53:07.6975248+08:00 session=1 rimeInstalled=True tsfInproc=
+2026-12-27T06:53:09.1460623+08:00 form focused foreground=ThemePack S1 Typing Host
+2026-12-27T06:53:09.2783863+08:00 shot 01-focused.png ok
+2026-12-27T06:53:11.9381659+08:00 after typing edit=[nihao] foreground=ThemePack S1 Typing Host
+2026-12-27T06:53:12.0534994+08:00 shot 02-custom-candidate.png ok
+2026-12-27T06:53:12.0871564+08:00 modules=
+2026-12-27T06:53:13.7470670+08:00 after space edit=[nihao ] foreground=ThemePack S1 Typing Host
+2026-12-27T06:53:13.8455272+08:00 shot 03-after-space.png ok
+
+

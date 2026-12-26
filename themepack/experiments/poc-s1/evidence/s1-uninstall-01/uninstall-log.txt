@@ -1,0 +1,5 @@
+﻿2026-12-27T06:52:44.7585806+08:00 before installed=True tsf=C:\ThemePack\build-weaselx64-custom-ui-01.dll serverProcs=1
+2026-12-27T06:52:57.0973866+08:00 started uninstaller pid=4596
+2026-12-27T06:52:59.2411216+08:00 uninstaller exited=True exitCode=0
+2026-12-27T06:53:01.7741889+08:00 after installed=False rimeDir=True tsf= serverProcs=0
+2026-12-27T06:53:01.7761930+08:00 deployerProcs=0
