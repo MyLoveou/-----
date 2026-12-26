@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/state/op-pre-1.json",
+  "title": "LiveMutation op pre-journal v1 (draft; from S0 persisted example)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "opFormatVersion",
+    "opId",
+    "kind",
+    "capturedAt",
+    "profile",
+    "active",
+    "configDigests",
+    "target"
+  ],
+  "properties": {
+    "opFormatVersion": {
+      "const": 1
+    },
+    "opId": {
+      "type": "string",
+      "pattern": "^op-[0-9A-Z]{26}$"
+    },
+    "kind": {
+      "enum": [
+        "profile.apply",
+        "surface.setEnabled",
+        "layout.commit"
+      ]
+    },
+    "capturedAt": {
+      "type": "string"
+    },
+    "profile": {
+      "type": "object"
+    },
+    "active": {
+      "type": "object"
+    },
+    "configDigests": {
+      "type": "object"
+    },
+    "target": {}
+  }
+}

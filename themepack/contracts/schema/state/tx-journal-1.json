@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/state/tx-journal-1.json",
+  "title": "ApplyTransaction journal v1 (draft; from S0 persisted example)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "txFormatVersion",
+    "txId",
+    "kind",
+    "state",
+    "sessionId",
+    "createdAt",
+    "updatedAt",
+    "target",
+    "preRef",
+    "steps",
+    "warnings",
+    "recovered"
+  ],
+  "properties": {
+    "txFormatVersion": {
+      "const": 1
+    },
+    "txId": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "apply",
+        "rollback",
+        "recover",
+        "disable",
+        "restore-baseline",
+        "uninstall"
+      ]
+    },
+    "state": {
+      "type": "string"
+    },
+    "sessionId": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "completedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target": {},
+    "preRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "result": {},
+    "restoreGaps": {
+      "type": "array"
+    },
+    "steps": {
+      "type": "array"
+    },
+    "warnings": {
+      "type": "array"
+    },
+    "recovered": {
+      "type": "boolean"
+    }
+  }
+}

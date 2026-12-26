@@ -1,0 +1,15 @@
+{
+  "protocolVersion": "1.0",
+  "kind": "event",
+  "messageId": "m-01MASVVSP3NZ38WW6MFTJK3RS7",
+  "correlationId": "tx-01MASVVSP3NZ38WW6MFTJK3RS7",
+  "sequence": 2,
+  "from": "w-l-wallpaper-d82f759c",
+  "to": "supervisor",
+  "workerId": "w-l-wallpaper-d82f759c",
+  "event": "firstFrame",
+  "payload": {
+    "generation": "sha256:1cd59b551b512c707d0ac307402122cafdfa82539f21639c22285d0c5afe54a0",
+    "frame": 1
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/ipc/envelope-1.json",
+  "title": "ThemePack worker/control envelope (v1.0 draft; from WireEnvelope)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocolVersion",
+    "kind",
+    "messageId",
+    "correlationId",
+    "sequence",
+    "from"
+  ],
+  "properties": {
+    "protocolVersion": {
+      "const": "1.0"
+    },
+    "kind": {
+      "enum": [
+        "request",
+        "response",
+        "event"
+      ]
+    },
+    "messageId": {
+      "type": "string",
+      "pattern": "^m-[0-9A-Z]{26}$"
+    },
+    "replyTo": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "correlationId": {
+      "type": "string",
+      "pattern": "^(tx|op|pv|le|sys)-[A-Za-z0-9:_.-]{1,72}$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "from": {
+      "type": "string"
+    },
+    "to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "workerId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "deadlineMs": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "sentAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "method": {
+      "enum": [
+        "hello",
+        "welcome",
+        "describe",
+        "prepare",
+        "commit",
+        "rollback",
+        "applyDelta",
+        "pause",
+        "resume",
+        "health",
+        "stop"
+      ]
+    },
+    "event": {
+      "enum": [
+        "state",
+        "firstFrame",
+        "health",
+        "error"
+      ]
+    },
+    "payload": {},
+    "ok": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "stage": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "surface": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "retryable": {
+              "type": "boolean"
+            },
+            "details": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "traceId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

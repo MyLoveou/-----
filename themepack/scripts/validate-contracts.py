@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Validate committed contract fixtures against JSON Schemas (draft 2020-12)."""
 import json, sys
 from pathlib import Path
@@ -42,5 +42,17 @@ ok &= check(load(pack/'integrity.json'), 'pack/integrity-1.json', 'pack/integrit
 ok &= check(load(CON/'fixtures/catalog-win-x64-26300.json'), 'capabilities/catalog-1.json', 'fixtures/catalog')
 ok &= check(load(CON/'fixtures/profile.example.json'), 'state/profile-1.json', 'fixtures/profile.example.json')
 ok &= check(load(CON/'fixtures/active.example.json'), 'state/active-1.json', 'fixtures/active.example.json')
+for fname, schema in [
+    ('active.1.json', 'state/active-1.json'),
+    ('previous.1.json', 'state/previous-1.json'),
+    ('baseline.json', 'state/baseline-1.json'),
+    ('tx.pre.json', 'state/tx-pre-1.json'),
+    ('tx.journal.json', 'state/tx-journal-1.json'),
+    ('op.pre.json', 'state/op-pre-1.json'),
+    ('op.journal.json', 'state/op-journal-1.json'),
+]:
+    ok &= check(load(CON/'fixtures/s0-state'/fname), schema, 's0-state/'+fname)
+for p in sorted((CON/'fixtures/ipc').glob('*.json')):
+    ok &= check(load(p), 'ipc/envelope-1.json', 'ipc/'+p.name)
 print('CONTRACTS_OK' if ok else 'CONTRACTS_FAILED')
 sys.exit(0 if ok else 1)

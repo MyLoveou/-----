@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/state/op-journal-1.json",
+  "title": "LiveMutation op journal v1 (draft; from S0 persisted example)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "opFormatVersion",
+    "opId",
+    "kind",
+    "state",
+    "sessionId",
+    "correlationId",
+    "expectedRevision",
+    "targets",
+    "requested",
+    "createdAt",
+    "updatedAt",
+    "recovered"
+  ],
+  "properties": {
+    "opFormatVersion": {
+      "const": 1
+    },
+    "opId": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "profile.apply",
+        "surface.setEnabled",
+        "layout.commit"
+      ]
+    },
+    "state": {
+      "type": "string"
+    },
+    "sessionId": {
+      "type": "string"
+    },
+    "correlationId": {
+      "type": "string"
+    },
+    "trigger": {
+      "type": "string"
+    },
+    "expectedRevision": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "targets": {
+      "type": "array"
+    },
+    "requested": {},
+    "preSnapshotRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "result": {},
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "completedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recovered": {
+      "type": "boolean"
+    }
+  }
+}

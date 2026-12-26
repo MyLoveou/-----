@@ -18,4 +18,14 @@ OK   pack/integrity.json
 OK   fixtures/catalog
 OK   fixtures/profile.example.json
 OK   fixtures/active.example.json
+OK   s0-state/active.1.json
+OK   s0-state/previous.1.json
+OK   s0-state/baseline.json
+OK   s0-state/tx.pre.json
+OK   s0-state/tx.journal.json
+OK   s0-state/op.pre.json
+OK   s0-state/op.journal.json
+OK   ipc/firstFrame.event.json
+OK   ipc/hello.request.json
+OK   ipc/welcome.response.json
 CONTRACTS_OK

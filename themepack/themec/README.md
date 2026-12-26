@@ -67,5 +67,5 @@ generation = "sha256:" + hex(SHA256(UTF8(
   - compile generation **`sha256:27f3ecd50781dd5ccce14f311ba639cc17f45620d350b0cf9bc551320a9e780a`**；pack-b 与 pack 13 文件全字节相同；与 `contracts/fixtures/golden-pack-aurora-mini` 全字节相同。
   - export zip SHA-256 **`c77174d608d0a3ba915e26004a681b9cc3ed689c166bae9048c0156ff50f5c78`**，两次一致；verify pack 与 zip 均 OK。
   - 负例：token 未解析/循环、未知 capability、不可用 capability、篡改 artifact、额外 exe、manifest generation 不一致 → 对应错误码、exit 1。
-  - JSON Schema 合约校验（`scripts/validate-contracts.py`）：source 12 文件 + pack 5 文件 + catalog + profile/active 示例全部 `CONTRACTS_OK`。
-- **未做 / 后续**：真实 `ThemePack.FakeWorker` 集成（themec plan → Supervisor apply → fake workers）、ApplyTransaction 六 kind/LiveMutation/ops/Baseline/uninstall 的 M1 E2E（S0 Supervisor 已有部分实现，需接线与补齐）、IPC/state/ops/tx schema 的完整正式化、`WeaselThemePreview`、真实 provider 生成器、source→route 能力版本区间计算、增量编译/缓存、迁移、Studio。**不是 M1 完成，不是 G1。**
+  - JSON Schema 合约校验（`scripts/validate-contracts.py`）：source 12 + pack 5 + catalog + profile/active + **S0 state 真实样本 7** + IPC 信封示例 3 = **30 项全部 CONTRACTS_OK**。
+- **未做 / 后续**：`contracts/schema/ipc` 载荷级 schema（当前只有信封）、真实 `ThemePack.FakeWorker` 集成（themec plan → Supervisor apply → fake workers）、ApplyTransaction 六 kind/LiveMutation/ops/Baseline/uninstall 的 M1 E2E（S0 Supervisor 已有部分实现，需接线与补齐）、IPC/state/ops/tx schema 的完整正式化、`WeaselThemePreview`、真实 provider 生成器、source→route 能力版本区间计算、增量编译/缓存、迁移、Studio。**不是 M1 完成，不是 G1。**

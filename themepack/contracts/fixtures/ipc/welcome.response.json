@@ -1,0 +1,15 @@
+{
+  "protocolVersion": "1.0",
+  "kind": "response",
+  "messageId": "m-01MASVVSX8HAHGCC81NZHDCR9K",
+  "replyTo": "m-01MASVVSX8HAHGCC81NZHDCR9J",
+  "correlationId": "sys-s0",
+  "sequence": 1,
+  "from": "supervisor",
+  "to": "w-l-wallpaper-d82f759c",
+  "ok": true,
+  "payload": {
+    "sessionId": "1",
+    "supervisorVersion": "0.1.0-s0"
+  }
+}

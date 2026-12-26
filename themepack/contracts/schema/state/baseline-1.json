@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/state/baseline-1.json",
+  "title": "Baseline v1 (draft; from S0 persisted example)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "baselineFormatVersion",
+    "kind",
+    "baselineId",
+    "userSidHash",
+    "capturedAt",
+    "captureComplete",
+    "source",
+    "externalSnapshots",
+    "externalDigest",
+    "gaps"
+  ],
+  "properties": {
+    "baselineFormatVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "baseline"
+    },
+    "baselineId": {
+      "type": "string"
+    },
+    "userSidHash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "capturedAt": {
+      "type": "string"
+    },
+    "captureComplete": {
+      "type": "boolean"
+    },
+    "source": {
+      "type": "string"
+    },
+    "externalSnapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "surface",
+          "providerId",
+          "kind",
+          "snapshotRef",
+          "digest"
+        ],
+        "properties": {
+          "surface": {
+            "type": "string"
+          },
+          "providerId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "snapshotRef": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "externalDigest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "gaps": {
+      "type": "array"
+    }
+  }
+}

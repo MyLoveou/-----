@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themepack.invalid/schema/state/previous-1.json",
+  "title": "PreviousState v1 (draft; from S0 persisted example)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "stateFormatVersion",
+    "kind",
+    "capturedAt",
+    "stateEpoch",
+    "replacedByTransactionId",
+    "active"
+  ],
+  "properties": {
+    "stateFormatVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "previous"
+    },
+    "capturedAt": {
+      "type": "string"
+    },
+    "stateEpoch": {
+      "type": "integer"
+    },
+    "replacedByTransactionId": {
+      "type": "string"
+    },
+    "active": {
+      "type": "object"
+    },
+    "profileSnapshot": {
+      "type": "object"
+    },
+    "externalSnapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "surface",
+          "providerId",
+          "kind",
+          "snapshotRef",
+          "digest"
+        ],
+        "properties": {
+          "surface": {
+            "type": "string"
+          },
+          "providerId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "snapshotRef": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

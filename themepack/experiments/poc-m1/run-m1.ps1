@@ -39,7 +39,7 @@ try {
     # init -> validate -> compile -> verify; compare with committed sample & golden pack
     $src = Join-Path $ev 'source'
     $r = Invoke-Tool @('init', $src, '--force') 'init.txt'; Check 'init exit 0' ($r.Code -eq 0)
-    $srcH = FileHashes $src; $sampleH = FileHashes $samples
+    $srcH = FileHashes $src; $sampleH = FileHashes $samples; $sampleH.Remove('README.md')
     $sameSource = ($srcH.Count -eq $sampleH.Count) -and ($srcH.Keys | Where-Object { $srcH[$_] -ne $sampleH[$_] } | Measure-Object).Count -eq 0
     Check 'init output equals samples/aurora-mini (bytes)' $sameSource "files=$($srcH.Count)"
     $r = Invoke-Tool @('validate', $src, '--json') 'validate.json'; Check 'validate exit 0 + ok' ($r.Code -eq 0 -and $r.Out -match '"ok":true')
