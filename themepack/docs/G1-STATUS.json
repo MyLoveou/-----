@@ -52,7 +52,7 @@
   "hostAndSkinUntouched": true,
   "vmFinalState": "clean",
   "verification": {
-    "date": "2026-12-27",
+    "date": "2026-12-27 (round 28 final)",
     "s0Tests": "26/26 pass",
     "qualityGate": "203 C# / 65 C++ clean",
     "m1Run": "25 PASS / 0 FAIL",
@@ -66,6 +66,16 @@
       "S3": 4,
       "S4": 1,
       "M1": 1
+    },
+    "round28": {
+      "output": "themepack/docs/round28-final-verification.txt",
+      "vmProbe": "themepack/docs/round28-vm-final-probe.txt",
+      "s0Tests": "26/26 pass",
+      "qualityGate": "203 C# / 65 C++ clean (0 violations)",
+      "m1": "25 PASS / 0 FAIL",
+      "contracts": "68 CONTRACTS_OK",
+      "docs": "100 md, 0 broken",
+      "vm": "26300.9457; Dotnet not installed; 102.06 GB free; clean"
     }
   },
   "handoff": "设计/16-交付状态与交接.md"

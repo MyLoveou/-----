@@ -1,0 +1,23 @@
+﻿
+
+ComputerName   : THEMEPACKLAB
+User           : THEMEPACKLAB\labadmin
+IsAdmin        : True
+OS             : Microsoft Windows 11 专业版
+Build          : 26300.9457
+Timezone       : China Standard Time
+FreeDiscGB     : 102.06
+RamGB          : 8
+Network        : {以太网 172.31.174.196 gw=172.31.160.1}
+Dotnet         : (not installed)
+Git            : (not installed)
+Curl           : C:\Windows\system32\curl.exe
+DownloadsNet   : ERR: 未能解析此远程名称: 'builds.dotnet.microsoft.com'
+Temp           : C:\Users\labadmin\AppData\Local\Temp
+PowerShell     : 5.1.26100.9444
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 6d102b9c-1420-4c1a-9db9-a2e599117f6e
+
+
+
+
