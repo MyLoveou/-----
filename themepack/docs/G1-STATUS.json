@@ -6,17 +6,57 @@
   "gates": {
     "D17": "not-triggered",
     "D04": "not-triggered",
-    "scopeGatesPendingUser": ["ADR-001 H3", "ADR-002 SPI", "S1 residual scope", "S3 residual scope", "M1 pre-G1 continuation"]
+    "scopeGatesPendingUser": [
+      "ADR-001 H3",
+      "ADR-002 SPI",
+      "S1 residual scope",
+      "S3 residual scope",
+      "M1 pre-G1 continuation"
+    ]
   },
   "surfaces": {
-    "S0": {"status": "go-earlier-evidence", "evidence": "themepack/experiments/poc-s0/README.md", "rerunThisRound": false},
-    "S1": {"status": "partial", "go": false, "evidence": "themepack/experiments/poc-s1/README.md"},
-    "S2": {"status": "conditional", "go": false, "evidence": "themepack/experiments/poc-s2/README.md"},
-    "S3": {"status": "partial", "go": false, "evidence": "themepack/experiments/poc-s3/README.md"},
-    "S4": {"status": "baseline-recorded-non-gate", "evidence": "themepack/experiments/poc-s4/README.md"},
-    "M1": {"status": "partial-pre-g1", "complete": false, "evidence": "themepack/experiments/poc-m1/README.md"}
+    "S0": {
+      "status": "go-earlier-evidence",
+      "evidence": "themepack/experiments/poc-s0/README.md",
+      "rerunThisRound": false
+    },
+    "S1": {
+      "status": "partial",
+      "go": false,
+      "evidence": "themepack/experiments/poc-s1/README.md",
+      "additions": "Edge browser success (msedge loads custom UI DLL); Windows Search UWP negative (MS Pinyin, no custom modules)"
+    },
+    "S2": {
+      "status": "conditional",
+      "go": false,
+      "evidence": "themepack/experiments/poc-s2/README.md",
+      "additions": "Win+D keeps video; host fullscreen pause/resume (WinForms simulated fullscreen) CPU delta 6.75->0->7.938"
+    },
+    "S3": {
+      "status": "partial",
+      "go": false,
+      "evidence": "themepack/experiments/poc-s3/README.md"
+    },
+    "S4": {
+      "status": "baseline-recorded-non-gate",
+      "evidence": "themepack/experiments/poc-s4/README.md"
+    },
+    "M1": {
+      "status": "partial-pre-g1",
+      "complete": false,
+      "evidence": "themepack/experiments/poc-m1/README.md"
+    }
   },
   "reviewerRerun": "not-done",
   "hostAndSkinUntouched": true,
-  "vmFinalState": "clean"
+  "vmFinalState": "clean",
+  "verification": {
+    "date": "2026-12-27",
+    "s0Tests": "26/26 pass",
+    "qualityGate": "203 C# / 65 C++ clean",
+    "m1Run": "25 PASS / 0 FAIL",
+    "contracts": "30 CONTRACTS_OK",
+    "docsLinks": "97 md, 0 broken",
+    "s2HostSha256": "77b8785bfb62c1d4940ae9f3b5575529d6e145980b521e37e5a3d4ef1463bb3f"
+  }
 }
