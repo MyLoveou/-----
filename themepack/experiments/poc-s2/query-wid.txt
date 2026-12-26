@@ -1,0 +1,19 @@
+﻿
+Name                      Length
+----                      ------
+01-wid0.png               927324
+02-wid-progman.png        857040
+03-wid-progman-later.png  872465
+04-wid-defview.png        844402
+05-wid-defview-later.png  874469
+06-after-stop.png        4750298
+wid-log.txt                 5751
+
+
+--- mpv
+--- task
+登录状态:                           只使用交互方式
+上次运行时间:                       2026/12/27 5:54:34
+上次结果:                           0
+计划任务状态:                       已启用
+

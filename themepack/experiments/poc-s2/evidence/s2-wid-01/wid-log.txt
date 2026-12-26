@@ -1,0 +1,45 @@
+﻿2026-12-27T05:54:38.0921726+08:00 progman=0x10100 defview=0x10104
+2026-12-27T05:54:53.4928908+08:00 mode --wid=0 started pid=7940
+2026-12-27T05:54:58.4947007+08:00 mode --wid=0 exited=False
+2026-12-27T05:54:58.5007089+08:00   mpvwin: TOP hwnd=0x300A6 class=mpv-smtc title='mpv smtc' pid=7940 vis=False style=0x04CF0000 ex=0x00000100 rect=(208,208)-(1648,961) parent=0x0
+2026-12-27T05:54:58.5007089+08:00   mpvwin: CHILD hwnd=0x40346 class=mpv title='ThemePackS2Mpv' pid=7940 vis=True style=0x58000000 ex=0x00000004 rect=(0,0)-(1920,1080) parent=0x40340
+2026-12-27T05:54:58.5007089+08:00 === tree during --wid=0 ===
+2026-12-27T05:54:58.5280629+08:00 Progman: hwnd=0x10100 class=Progman title='Program Manager' pid=3420 vis=True style=0x96000000 ex=0x00200080 rect=(0,0)-(1920,1080) parent=0x0
+2026-12-27T05:54:58.5280629+08:00   child: hwnd=0x10104 class=SHELLDLL_DefView title='' pid=3420 vis=True style=0x56010000 ex=0x00080000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:54:58.5280629+08:00   child: hwnd=0x10106 class=SysListView32 title='FolderView' pid=3420 vis=True style=0x56003A40 ex=0x00000000 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:54:58.5280629+08:00   child: hwnd=0x1010A class=SysHeader32 title='' pid=3420 vis=False style=0x400108C2 ex=0x00000000 rect=(0,0)-(0,0) parent=0x10106
+2026-12-27T05:54:58.5280629+08:00   child: hwnd=0x40340 class=WorkerW title='' pid=3420 vis=True style=0x58000000 ex=0x00000000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:54:58.5280629+08:00   child: hwnd=0x40346 class=mpv title='ThemePackS2Mpv' pid=7940 vis=True style=0x58000000 ex=0x00000004 rect=(0,0)-(1920,1080) parent=0x40340
+2026-12-27T05:54:58.5280629+08:00 
+2026-12-27T05:54:58.6837479+08:00 shot 01-wid0.png
+2026-12-27T05:54:59.5957911+08:00 mode --wid=Progman started pid=8884
+2026-12-27T05:55:03.6059532+08:00   mpvwin: TOP hwnd=0x30324 class=mpv-smtc title='mpv smtc' pid=8884 vis=False style=0x04CF0000 ex=0x00000100 rect=(234,234)-(1674,987) parent=0x0
+2026-12-27T05:55:03.6059532+08:00   mpvwin: CHILD hwnd=0x40308 class=mpv title='ThemePackS2Mpv' pid=8884 vis=True style=0x58000000 ex=0x00000004 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:55:03.6079551+08:00 mode --wid=Progman chosen mpv=0x40308
+2026-12-27T05:55:06.1249938+08:00 after z-order: hwnd=0x40308 class=mpv title='ThemePackS2Mpv' pid=8884 vis=True style=0x58000000 ex=0x00000004 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:55:06.1249938+08:00 === tree during --wid=Progman ===
+2026-12-27T05:55:06.1249938+08:00 Progman: hwnd=0x10100 class=Progman title='Program Manager' pid=3420 vis=True style=0x96000000 ex=0x00200080 rect=(0,0)-(1920,1080) parent=0x0
+2026-12-27T05:55:06.1249938+08:00   child: hwnd=0x10104 class=SHELLDLL_DefView title='' pid=3420 vis=True style=0x56010000 ex=0x00080000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:55:06.1249938+08:00   child: hwnd=0x10106 class=SysListView32 title='FolderView' pid=3420 vis=True style=0x56003A40 ex=0x00000000 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:55:06.1249938+08:00   child: hwnd=0x1010A class=SysHeader32 title='' pid=3420 vis=False style=0x400108C2 ex=0x00000000 rect=(0,0)-(0,0) parent=0x10106
+2026-12-27T05:55:06.1249938+08:00   child: hwnd=0x40308 class=mpv title='ThemePackS2Mpv' pid=8884 vis=True style=0x58000000 ex=0x00000004 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:55:06.1249938+08:00   child: hwnd=0x40340 class=WorkerW title='' pid=3420 vis=True style=0x58000000 ex=0x00000000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:55:06.1249938+08:00 
+2026-12-27T05:55:06.1968662+08:00 shot 02-wid-progman.png
+2026-12-27T05:55:07.7553654+08:00 shot 03-wid-progman-later.png
+2026-12-27T05:55:08.6655148+08:00 mode --wid=DefView started pid=5048
+2026-12-27T05:55:12.6705697+08:00   mpvwin: TOP hwnd=0x502C8 class=mpv-smtc title='mpv smtc' pid=5048 vis=False style=0x04CF0000 ex=0x00000100 rect=(26,26)-(1466,779) parent=0x0
+2026-12-27T05:55:12.6705697+08:00   mpvwin: CHILD hwnd=0x402E8 class=mpv title='ThemePackS2Mpv' pid=5048 vis=True style=0x58000000 ex=0x00000004 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:55:12.6705697+08:00 mode --wid=DefView chosen mpv=0x402E8
+2026-12-27T05:55:15.1860770+08:00 after z-order: hwnd=0x402E8 class=mpv title='ThemePackS2Mpv' pid=5048 vis=True style=0x58000000 ex=0x00000004 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:55:15.1860770+08:00 === tree during --wid=DefView ===
+2026-12-27T05:55:15.1860770+08:00 Progman: hwnd=0x10100 class=Progman title='Program Manager' pid=3420 vis=True style=0x96000000 ex=0x00200080 rect=(0,0)-(1920,1080) parent=0x0
+2026-12-27T05:55:15.1860770+08:00   child: hwnd=0x10104 class=SHELLDLL_DefView title='' pid=3420 vis=True style=0x56010000 ex=0x00080000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:55:15.1860770+08:00   child: hwnd=0x402E8 class=mpv title='ThemePackS2Mpv' pid=5048 vis=True style=0x58000000 ex=0x00000004 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:55:15.1860770+08:00   child: hwnd=0x10106 class=SysListView32 title='FolderView' pid=3420 vis=True style=0x56003A40 ex=0x00000000 rect=(0,0)-(1920,1080) parent=0x10104
+2026-12-27T05:55:15.1860770+08:00   child: hwnd=0x1010A class=SysHeader32 title='' pid=3420 vis=False style=0x400108C2 ex=0x00000000 rect=(0,0)-(0,0) parent=0x10106
+2026-12-27T05:55:15.1860770+08:00   child: hwnd=0x40340 class=WorkerW title='' pid=3420 vis=True style=0x58000000 ex=0x00000000 rect=(0,0)-(1920,1080) parent=0x10100
+2026-12-27T05:55:15.1860770+08:00 
+2026-12-27T05:55:15.2394278+08:00 shot 04-wid-defview.png
+2026-12-27T05:55:16.7990739+08:00 shot 05-wid-defview-later.png
+2026-12-27T05:55:17.8293602+08:00 shot 06-after-stop.png

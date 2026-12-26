@@ -1,0 +1,14 @@
+﻿2026-12-27T05:56:13.3907568+08:00 started mpv --wid=0 pid=2004
+2026-12-27T05:56:18.4022045+08:00 after launch foreground=Shell_TrayWnd | 
+2026-12-27T05:56:18.4022045+08:00 --- visible top windows
+2026-12-27T05:56:18.4062086+08:00   Progman | Program Manager
+2026-12-27T05:56:18.5920271+08:00 shot 01-video-under-icons.png
+2026-12-27T05:56:21.5686351+08:00 after double-click RecycleBin foreground=CabinetWClass | 回收站 - 文件资源管理器
+2026-12-27T05:56:21.5686351+08:00 --- visible top windows after icon click
+2026-12-27T05:56:21.5686351+08:00   CabinetWClass | 回收站 - 文件资源管理器
+2026-12-27T05:56:21.5686351+08:00   Progman | Program Manager
+2026-12-27T05:56:21.6219639+08:00 shot 02-after-icon-doubleclick.png
+2026-12-27T05:56:22.7477365+08:00 after alt+f4 foreground=Windows.UI.Core.CoreWindow | 新通知
+2026-12-27T05:56:23.6537868+08:00 --- visible top windows after mpv stop
+2026-12-27T05:56:23.6537868+08:00   Progman | Program Manager
+2026-12-27T05:56:23.7850824+08:00 shot 03-after-stop.png
