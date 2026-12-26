@@ -25,6 +25,7 @@
 | `s1-server-our-build-01` | VM；官方 data + **自研 WeaselServer（build-01 `db33fb0d…`）+ 自研 UI（`2b003892…`）**；WinForms 宿主 100% DPI | `nihao`→自研 Aurora 候选窗→空格 `你好`；server 进程/hash 核对；前景保持宿主 | `evidence/s1-server-our-build-01/` |
 | `s1-dpi-150-win32-01` / `s1-dpi-175-win32-01` | VM 1920×1080；DPI-aware Win32 EDIT host；PerMonitorV2；150%=144 DPI、175%=168 DPI（`DpiValue=2`/`4` + 重启） | 自研 Aurora 候选窗按真实 DPI 渲染：`dpi=144 px=694x223`、`dpi=168 px=809x260`；`nihao`→空格 `你好`；前景 host | `evidence/s1-dpi-150-win32-01/README.md`、`s1-dpi-175-win32-01/` |
 | `s1-host-matrix-notepad-01` | VM 100% DPI；**打包版 Microsoft.WindowsNotepad 11.2605.34.0**（MSIX WinUI；class=Notepad）；elevated 控制器 | 自研 Aurora 候选窗；`nihao`→空格→剪贴板 `你好`；Notepad modules custom DLL；panel `px=463x149` | `evidence/s1-host-matrix-notepad-01/` |
+| `s1-host-matrix-notepad-admin-01` | VM 100% DPI；官方 Weasel + 自研 UI；**elevated（admin/highIntegrity）打包版 Notepad**（`Start-Process notepad.exe -Verb RunAs`） | 控制器 admin=True highIntegrity=True；Notepad pid 10220 `elevation=elevated`（WindowsApps 11.2605.34.0）；`modules=Notepad[10220]:custom-ui.dll (1036288)`；`panel.log` render ok dpi=96 px=463x149 cands=5；自研 Aurora 候选窗截图；空格→剪贴板 **`你好`**，前景 `*你好 - Notepad`；VM restore clean | `evidence/s1-host-matrix-notepad-admin-01/README.md` |
 | `s1-uninstall-01`（+`s1-preuninstall-01`、`s1-after-uninstall-01`、`s1-after-uninstall-cn-01`） | VM clean；官方 Weasel 0.18.0 安装→自研 UI→**官方 `uninstall.exe /S`** | 卸载前自研候选→`你好`；uninstaller exit 0；`weasel-0.18.0` 目录消失、TSF InprocServer32 空、server/deployer procs 0、无卸载项；卸载后普通文本 `nihao` 正常、Shift 出现 **Microsoft Pinyin 系统候选条**（首启 Bing 提示抢焦点，中文提交未完成）；`C:\Program Files\Rime` 空父目录残留；VM restore clean | `evidence/s1-uninstall-01/README.md` |
 | `s1-host-matrix-edge-02` | VM 100% DPI；官方 Weasel + 自研 UI 已选中；**Microsoft Edge（Chromium）** 本地 `file:///` HTML textarea | 自研 Aurora 候选窗在 Edge 中显示（截图）；`modules=msedge[7044]:custom-ui.dll (1036288)`；空格→剪贴板 `你好`；前景保持 Edge；`panel.log` 缺失（Edge 未继承 UI 日志 env）；选择失败对照 `edge-01`（MS Pinyin） | `evidence/s1-host-matrix-edge-02/README.md` |
 | `s1-host-matrix-startsearch-01` | VM 100% DPI；Win 键开始→Windows 搜索（UWP `Windows.UI.Core.CoreWindow | 搜索`） | **负结果**：显示 **Microsoft Pinyin 系统候选条**+首启 Bing 提示，**不是自研 UI**；SearchHost/StartMenu/TextInputHost 均无 custom modules；`panel.log` 缺失 → Windows Search UWP 宿主未加载 Weasel 自研 TSF；打包宿主以 Notepad 为准 | `evidence/s1-host-matrix-startsearch-01/README.md` |
@@ -157,6 +158,12 @@
 - **Edge（Chromium）**：本轮托盘布局变化（多出图标）；旧 `select-weasel8` 点 1752 命中 Quick Settings（`edge-01` 负例：显示 Microsoft Pinyin，modules 空）；改 `select-weasel9`（拼 1715,1051；菜单小狼毫 1600,940）选中后，Edge 本地 `file:///` textarea 中 `nihao` → **自研 Aurora 候选窗**（`02-candidate-crop.png`），`modules=msedge[7044]:build-weaselx64-custom-ui-01.dll (1036288)`，空格→剪贴板 **`你好`**，前景保持 Edge；`panel.log` 缺失（Edge 未继承 UI 日志 env；截图/模块/剪贴板为证）。证据 `evidence/s1-host-matrix-edge-02/README.md`、`s1-host-matrix-edge-01/README.md`（负例）。
 - **Windows Search / 开始（UWP）**：Win 键→`Windows.UI.Core.CoreWindow | 搜索`，`nihao` → **Microsoft Pinyin 系统候选条**（`ni'hao`）+ 首启 Bing 提示，不是自研 UI；枚举 SearchHost/StartMenuExperienceHost/TextInputHost 均无 weasel/rime/custom-ui modules；`panel.log` 缺失。**结论：Windows Search UWP 未加载 Weasel 自研 TSF 候选 UI；不能算 UWP 宿主成功**；打包宿主以 MSIX Notepad 为证据；纯 UWP/AppContainer 仍未支持（原因未深究）。证据 `evidence/s1-host-matrix-startsearch-01/README.md`。
 - 限制：Edge 仅本地 file 单页 textarea、空格选择、未测地址栏/复杂网页/多标签/150-175% DPI；Start 搜索仅一次；**S1 仍不 go；D17 未触发**。
+
+### 5.10 管理员打包版 Notepad（elevated，round 23，2026-12-27）
+
+- `TP-S1-R23-NotepadAdmin`（RL HIGHEST）运行 `host-notepad-typing-admin.ps1`：控制器 `admin=True highIntegrity=True`；`Start-Process notepad.exe -Verb RunAs` → 两个 Notepad 进程（WindowsApps `Microsoft.WindowsNotepad 11.2605.34.0`）token 探针均 **`elevated`**；选 pid 10220。
+- `nihao` → `modules=Notepad[10220]:build-weaselx64-custom-ui-01.dll (1036288)`，panel.log `render ok=1 dpi=96 px=463x149 cands=5`，截图见自研 Aurora 候选；空格→剪贴板 **`你好`**、前景 `*你好 - Notepad`。
+- 证据 `evidence/s1-host-matrix-notepad-admin-01/README.md`；VM restore clean + probe。限制：单次、100% DPI、无翻页/点击；未测 UAC 提示交互、elevated Edge/UWP；**S1 仍不 go；D17 未触发**。
 
 ## 6. 边界与诚实声明
 

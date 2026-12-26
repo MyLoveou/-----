@@ -1,0 +1,39 @@
+﻿2026-12-27T07:14:43.0661399+08:00 session=1 user=THEMEPACKLAB\labadmin admin=True highIntegrity=True
+2026-12-27T07:14:43.9519853+08:00 launched notepad.exe -Verb RunAs
+2026-12-27T07:14:47.4631842+08:00 --- notepad processes (token elevation probe):
+2026-12-27T07:14:47.4947523+08:00   notepad pid=8744 name=Notepad session=1 elevation=elevated path=C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2605.34.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-27T07:14:47.4947523+08:00   notepad pid=10220 name=Notepad session=1 elevation=elevated path=C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2605.34.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-27T07:14:47.4947523+08:00 --- windows after launching notepad:
+2026-12-27T07:14:47.4947523+08:00   hwnd=262914|pid=10220|class=Notepad|title=无标题 - Notepad
+2026-12-27T07:14:47.4947523+08:00   hwnd=131632|pid=9640|class=Windows.UI.Core.CoreWindow|title=Windows 输入体验
+2026-12-27T07:14:47.4947523+08:00   hwnd=196698|pid=3392|class=Chrome_WidgetWin_1|title=小组件
+2026-12-27T07:14:47.4947523+08:00   hwnd=65792|pid=3420|class=Progman|title=Program Manager
+2026-12-27T07:14:47.4947523+08:00 chosen window: hwnd=262914|pid=10220|class=Notepad|title=无标题 - Notepad
+2026-12-27T07:14:49.0410020+08:00 after focus foreground=无标题 - Notepad
+2026-12-27T07:14:51.8189211+08:00 after typing foreground=无标题 - Notepad
+2026-12-27T07:14:51.9127076+08:00 shot 02-candidate.png ok
+2026-12-27T07:14:51.9668106+08:00 modules=Notepad[10220]:C:\ThemePack\build-weaselx64-custom-ui-01.dll (1036288)
+2026-12-27T07:14:51.9668106+08:00 panel.log-tail-before-space:
+2026-12-27T07:14:51.9890597+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=463x149 cands=5 preedit_len=5 page=1/1
+2026-12-27T07:14:51.9890597+08:00   [THEMEPACK_UI] panel.move x=74 y=163
+2026-12-27T07:14:51.9890597+08:00   [THEMEPACK_UI] panel.move x=74 y=163
+2026-12-27T07:14:51.9890597+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=383x149 cands=5 preedit_len=6 page=1/1
+2026-12-27T07:14:51.9890597+08:00   [THEMEPACK_UI] panel.move x=74 y=163
+2026-12-27T07:14:51.9890597+08:00   [THEMEPACK_UI] panel.move x=74 y=163
+2026-12-27T07:14:51.9890597+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=443x149 cands=5 preedit_len=7 page=1/1
+2026-12-27T07:14:51.9890597+08:00   [THEMEPACK_UI] panel.move x=74 y=163
+2026-12-27T07:14:53.7061979+08:00 shot 03-after-space.png ok
+2026-12-27T07:14:54.7608299+08:00 clipboard=[你好] foreground=*你好 - Notepad
+2026-12-27T07:14:54.7608299+08:00 panel.log-tail-final:
+2026-12-27T07:14:54.7608299+08:00   [THEMEPACK_UI] panel.move x=74 y=163
+2026-12-27T07:14:54.7608299+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=363x149 cands=5 preedit_len=3 page=1/1
+2026-12-27T07:14:54.7608299+08:00   [THEMEPACK_UI] panel.move x=74 y=163
+2026-12-27T07:14:54.7608299+08:00   [THEMEPACK_UI] panel.move x=74 y=163
+2026-12-27T07:14:54.7608299+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=463x149 cands=5 preedit_len=5 page=1/1
+2026-12-27T07:14:54.7608299+08:00   [THEMEPACK_UI] panel.move x=74 y=163
+2026-12-27T07:14:54.7608299+08:00   [THEMEPACK_UI] panel.move x=74 y=163
+2026-12-27T07:14:54.7608299+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=383x149 cands=5 preedit_len=6 page=1/1
+2026-12-27T07:14:54.7608299+08:00   [THEMEPACK_UI] panel.move x=74 y=163
+2026-12-27T07:14:54.7608299+08:00   [THEMEPACK_UI] panel.move x=74 y=163
+2026-12-27T07:14:54.7608299+08:00   [THEMEPACK_UI] render ok=1 dpi=96 px=443x149 cands=5 preedit_len=7 page=1/1
+2026-12-27T07:14:54.7608299+08:00   [THEMEPACK_UI] panel.move x=74 y=163

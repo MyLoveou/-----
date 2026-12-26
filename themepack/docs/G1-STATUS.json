@@ -24,7 +24,7 @@
       "status": "partial",
       "go": false,
       "evidence": "themepack/experiments/poc-s1/README.md",
-      "additions": "Edge browser success (msedge loads custom UI DLL); Windows Search UWP negative (MS Pinyin, no custom modules)"
+      "additions": "Edge browser success; elevated Notepad success (token=elevated, custom UI DLL); Windows Search UWP negative (MS Pinyin, no custom modules)"
     },
     "S2": {
       "status": "conditional",
