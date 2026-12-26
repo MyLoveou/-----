@@ -57,7 +57,7 @@
     "qualityGate": "203 C# / 65 C++ clean",
     "m1Run": "25 PASS / 0 FAIL",
     "contracts": "68 CONTRACTS_OK (round 27: +9 control result payloads)",
-    "docsLinks": "100 md, 0 broken (round 26)",
+    "docsLinks": "101 md, 0 broken (round 29)",
     "s2HostSha256": "77b8785bfb62c1d4940ae9f3b5575529d6e145980b521e37e5a3d4ef1463bb3f",
     "evidenceDirs": {
       "S0": 2,
@@ -78,5 +78,6 @@
       "vm": "26300.9457; Dotnet not installed; 102.06 GB free; clean"
     }
   },
-  "handoff": "设计/16-交付状态与交接.md"
+  "handoff": "设计/16-交付状态与交接.md",
+  "checklist": "设计/17-G1-评审检查表.md"
 }
