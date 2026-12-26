@@ -1,0 +1,11 @@
+﻿2026-12-27T05:41:14.0337260+08:00 session=1 rimeInstalled=False tsfInproc=
+2026-12-27T05:41:15.8558257+08:00 after-bing-dismiss foreground=选择 管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+2026-12-27T05:41:17.3218117+08:00 form focused foreground=ThemePack S1 Typing Host
+2026-12-27T05:41:17.4173051+08:00 shot 01-focused.png ok
+2026-12-27T05:41:20.0840787+08:00 after typing edit=[nihao] foreground=ThemePack S1 Typing Host
+2026-12-27T05:41:20.1562486+08:00 shot 02-custom-candidate.png ok
+2026-12-27T05:41:20.1663375+08:00 modules=
+2026-12-27T05:41:21.8069629+08:00 after space edit=[nihao ] foreground=ThemePack S1 Typing Host
+2026-12-27T05:41:21.8859035+08:00 shot 03-after-space.png ok
+
+

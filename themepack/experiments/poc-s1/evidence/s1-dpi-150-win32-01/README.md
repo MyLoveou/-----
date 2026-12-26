@@ -9,7 +9,7 @@
 | 100% | 96 | Win32 EDIT host | `render ok=1 dpi=96 px=463x149 cands=5` | `你好` | `s1-host-matrix-win32-01`（round 5） |
 | **150%** | **144** | **DPI-aware Win32 EDIT host** | `render ok=1 dpi=144 px=694x223 cands=5`（preedit 5 字符） | `你好` | 本目录 `02-candidate*.png`、`typing-log.txt`、`panel.log` |
 | **175%** | **168** | **DPI-aware Win32 EDIT host** | `render ok=1 dpi=168 px=809x260 cands=5`（preedit 5 字符） | `你好` | `../s1-dpi-175-win32-01/` |
-| 200% | — | — | **未达成**：本 VM 的 `DpiValue` 调整在 168 DPI 后不再升高（4→168、5→仍 168）；未找到可靠 200% 路径 | — | — |
+| 200% | — | — | **未达成**：本 VM 的 `DpiValue` 调整到 4/5/6/8 都停在 168 DPI（175%）；未找到可用的 200% 路径 | — | — |
 
 - 三个缩放下的**同一个自研 `weaselx64.dll`**（`2b003892…`）、同一 Aurora 主题 JSON；自研 `ThemePackPanel.Refresh` 用 `GetDpiForWindow(hwnd)` 取到 144/168，重新布局并以 1.5×/1.75× 像素渲染：候选窗文字/圆角/阴影清晰（非系统拉伸的位图），窗口物理尺寸按比例增大（≈463×149 → 694×223 → 809×260，受整像素取整影响）。
 - 输入 `nihao` → 自研 Aurora 候选窗 → 空格 → host EDIT 读回 **`你好`**；`foreground` 始终保持 `ThemePack S1 Win32 Host`；host modules 记录 `C:\ThemePack\build-weaselx64-custom-ui-01.dll`。
@@ -41,4 +41,5 @@
 - **200% 未达成**；仅验证 100/150/175% 三种离散缩放，且 150%/175% 只在 **DPI-aware Win32 EDIT host** 下验证；WinForms 宿主、Notepad/Edge/UWP/管理员宿主未在非 100% DPI 重测。
 - 未测多屏/混合 DPI、窗口跨屏拖动后的 `WM_DPICHANGED` 实时重排、外接显示器/不同缩放；`WM_DPICHANGED` 目前只有代码路径，无实测证据。
 - 未测焦点/owned/无障碍/性能长稳；未测完整 22 色/图标/tips/inline preedit/翻页滚轮；未测自研 Deployer；仍是部分 S1，**不是 S1 go / D17 结论**。
+- DpiValue=4/5/6/8 均 168（round 7 追加；`setdpi-6-reboot.txt`、`setdpi-8-reboot.txt`、`setdpi-200-reboot.txt`、`query-dpi-simple.txt`）。
 - SetDPI.exe 在本 VM 失效的原因未深究（可能 Hyper-V 显示栈/未公开 API 行为）；最终以注册表 + 重启生效，并在 probe 中确认实际 DPI，不是只看注册表值。

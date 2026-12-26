@@ -1,0 +1,114 @@
+﻿--- files
+
+Name                      Length 
+----                      ------ 
+data                             
+7-zip-license.txt         6031   
+7z.dll                    1294848
+7z.exe                    347136 
+COPYING-curl.txt          1110   
+curl-ca-bundle.crt        233235 
+curl.exe                  3124224
+LICENSE.txt               35821  
+README.txt                4642   
+rime-install-config.bat   650    
+rime-install.bat          11000  
+rime.dll                  4098560
+start_service.bat         37     
+stop_service.bat          33     
+uninstall.exe             96886  
+weasel.dll                935424 
+WeaselDeployer.exe        1200128
+WeaselLanguageProfile.ps1 5583   
+WeaselServer.exe          2232320
+WeaselSetup.exe           246272 
+weaselx64.dll             1076736
+WinSparkle.dll            2865664
+
+
+--- data count
+68
+--- reg 64
+--- reg 32
+
+
+InstallDir       : C:\Program Files\Rime
+WeaselRoot       : C:\Program Files\Rime\weasel-0.18.0
+ServerExecutable : WeaselServer.exe
+PSPath           : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\Software\WOW6432Node\Rime\Weasel
+PSParentPath     : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\Software\WOW6432Node\Rime
+PSChildName      : Weasel
+PSDrive          : HKLM
+PSProvider       : Microsoft.PowerShell.Core\Registry
+
+
+
+--- user rime
+
+
+Name           : build
+Length         : 
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 32df22f3-f1be-4316-ad0c-c43c92476b20
+
+Name           : default.custom.yaml
+Length         : 0
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 32df22f3-f1be-4316-ad0c-c43c92476b20
+
+Name           : installation.yaml
+Length         : 305
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 32df22f3-f1be-4316-ad0c-c43c92476b20
+
+Name           : user.yaml
+Length         : 35
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 32df22f3-f1be-4316-ad0c-c43c92476b20
+
+Name           : weasel.custom.yaml
+Length         : 0
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : 32df22f3-f1be-4316-ad0c-c43c92476b20
+
+--- langlist
+
+
+
+
+LanguageTag     : 
+InputMethodTips : 
+
+
+
+--- TIP subkeys
+
+PSChildName                            PSComputerName       RunspaceId                          
+-----------                            --------------       ----------                          
+{0000897b-83df-4b96-be07-0fb58b01c4a4} ThemePack-Win11-26H2 32df22f3-f1be-4316-ad0c-c43c92476b20
+{03b5835f-f03c-411b-9ce2-aa23e1171e36} ThemePack-Win11-26H2 32df22f3-f1be-4316-ad0c-c43c92476b20
+{07EB03D6-B001-41DF-9192-BF9B841EE71F} ThemePack-Win11-26H2 32df22f3-f1be-4316-ad0c-c43c92476b20
+{531fdebf-9b4c-4a43-a2aa-960e8fcdc732} ThemePack-Win11-26H2 32df22f3-f1be-4316-ad0c-c43c92476b20
+{6a498709-e00b-4c45-a018-8f9e4081ae40} ThemePack-Win11-26H2 32df22f3-f1be-4316-ad0c-c43c92476b20
+{78CB5B0E-26ED-4FCC-854C-77E8F3D1AA80} ThemePack-Win11-26H2 32df22f3-f1be-4316-ad0c-c43c92476b20
+{7C472071-36A7-4709-88CC-859513E583A9} ThemePack-Win11-26H2 32df22f3-f1be-4316-ad0c-c43c92476b20
+{81d4e9c9-1d3b-41bc-9e6c-4b40bf79e35e} ThemePack-Win11-26H2 32df22f3-f1be-4316-ad0c-c43c92476b20
+{81EA0A17-AA39-455B-BA20-EA79A8F98966} ThemePack-Win11-26H2 32df22f3-f1be-4316-ad0c-c43c92476b20
+{8613E14C-D0C0-4161-AC0F-1DD2563286BC} ThemePack-Win11-26H2 32df22f3-f1be-4316-ad0c-c43c92476b20
+--- CLSID weasel
+
+
+
+PSChildName                            N     
+-----------                            -     
+{A3F4CDED-B1E9-41EE-9CA6-7B4D0DE6CB0A} Weasel
+
+
+--- WeaselServer
+
+  Id Path                                                 StartTime         
+  -- ----                                                 ---------         
+6344 C:\Program Files\Rime\weasel-0.18.0\WeaselServer.exe 2026/12/27 5:34:04
+
+
+

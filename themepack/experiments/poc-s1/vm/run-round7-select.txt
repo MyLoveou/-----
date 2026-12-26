@@ -1,0 +1,9 @@
+﻿2026-12-27T05:34:27.9118019+08:00 session=1
+2026-12-27T05:34:29.1624881+08:00 after kill OneDrive foreground=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+2026-12-27T05:34:30.5800158+08:00 menu foreground=管理员: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+2026-12-27T05:34:30.7944013+08:00 shot 01-menu.png ok
+2026-12-27T05:34:32.4313591+08:00 selected foreground=Program Manager
+2026-12-27T05:34:32.5266477+08:00 shot 02-after-select.png ok
+2026-12-27T05:34:33.1061325+08:00 shot 03-after-esc.png ok
+
+

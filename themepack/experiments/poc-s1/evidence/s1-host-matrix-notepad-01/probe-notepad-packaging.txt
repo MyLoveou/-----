@@ -1,0 +1,29 @@
+﻿--- notepad exe
+
+
+Source  : C:\Windows\system32\notepad.exe
+Version : 10.0.26100.9278
+
+
+
+--- appx notepad
+
+
+Name            : Microsoft.WindowsNotepad
+PackageFullName : Microsoft.WindowsNotepad_11.2605.34.0_x64__8wekyb3d8bbwe
+InstallLocation : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2605.34.0_x64__8wekyb3d8bbwe
+Version         : 11.2605.34.0
+
+
+
+--- windows notepad path
+
+Name                                                                               PSComputerName       RunspaceId                          
+----                                                                               --------------       ----------                          
+Microsoft.WindowsNotepad_11.2605.34.0_neutral_split.language-zh-hans_8wekyb3d8bbwe ThemePack-Win11-26H2 1a8e2ea0-1882-4c03-ab27-1bc85b8a0e37
+Microsoft.WindowsNotepad_11.2605.34.0_neutral_split.scale-100_8wekyb3d8bbwe        ThemePack-Win11-26H2 1a8e2ea0-1882-4c03-ab27-1bc85b8a0e37
+Microsoft.WindowsNotepad_11.2605.34.0_neutral_split.scale-125_8wekyb3d8bbwe        ThemePack-Win11-26H2 1a8e2ea0-1882-4c03-ab27-1bc85b8a0e37
+--- notepad process paths
+
+
+

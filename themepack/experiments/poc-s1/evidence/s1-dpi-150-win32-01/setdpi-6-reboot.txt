@@ -1,0 +1,2 @@
+﻿set DpiValue=6 at HKCU:\Control Panel\Desktop\PerMonitorSettings\MSH062E0_00_07DB_C6^182FDC0875F0A76803E4A9848A8C1EA7
+

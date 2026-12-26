@@ -1,8 +1,8 @@
 # M0 S1 · 输入法 TSF 边界 + 自研候选 UI 接缝（第一切片）
 
-> **状态：S1 第一切片 + 原始 Weasel x64 构建 + VM 真实输入基线 + 自研候选窗首个 in-host 接缝 + 第二宿主（Win32 EDIT）+ 自研 WeaselServer 构建组合 + **150%（144 DPI）/175%（168 DPI）宿主内验证**（仍 partial）；不是 S1 完成，不是 D17/G1 结论。**
+> **状态：S1 第一切片 + 原始 Weasel x64 构建 + VM 真实输入基线 + 自研候选窗首个 in-host 接缝 + 第二宿主（Win32 EDIT）+ 自研 WeaselServer 构建组合 + 150%（144 DPI）/175%（168 DPI）宿主内验证 + **打包版 Notepad / elevated 管理员 Win32 host / clean 恢复后系统输入**（仍 partial）；不是 S1 完成，不是 D17/G1 结论。**
 > 2026-12-27 · 对应 [06 §2.2 S1](../../../设计/06-落地方案与验证计划.md) 与 [04 §5 输入法](../../../设计/04-各表面技术方案.md)。
-> 已做：①「**自研候选窗渲染器核心 + `WeaselThemePreview` 只读 harness 可行性**」；②**原始 WeaselTSF / WeaselServer / WeaselDeployer x64 Release 构建成功**（上游 WeaselUI）；③**VM 真实输入基线**：官方 Weasel 0.18.0 与我们的 build-01 `weaselx64.dll` 都被成功加载；选中小狼毫 → 输入 `nihao` → 宿主进程内候选窗 → 空格提交得到 `你好`；④**自研候选 UI 接缝（本轮）**：`ThemePackPanel` 替换 `WeaselUI/UIImpl` 的 `WeaselPanel`，在 VM 宿主进程内用 **`ThemePack.InputPreview` 渲染器**显示 Aurora 深色圆角候选窗（`ni hao`/候选），空格提交、鼠标点击第 3 候选提交 `逆號`、切到 Lumen 浅色竖向主题、hover 均可用，前景保持宿主；⑤**第二宿主**：经典 Win32 EDIT 独立进程（非 WinForms）内同样显示自研候选窗、空格提交 `你好`；⑥**自研 WeaselServer（build-01 `db33fb0d…`）+ 官方 data + 自研 UI** 组合跑通 `nihao`→候选→`你好`；⑦**DPI 矩阵**：DPI-aware Win32 host 在 **150%（144 DPI）** 与 **175%（168 DPI）** 下自研候选窗按 1.5×/1.75× 像素渲染（`px=694x223` / `809x260`），空格提交 `你好`；200% 未达成（VM `DpiValue` 映射到 168 后不再升）。**未做**：完整 22 色/图标/状态tips/inline preedit、翻页点击/滚轮实测、Notepad/浏览器/UWP/管理员宿主、200% DPI/多屏/混合 DPI、winForms 非100% DPI、owned 正式检查、`WeaselThemePreview` 接共享 renderer、自研 WeaselDeployer + 官方 data；见 `evidence/s1-custom-ui-01/README.md`、`evidence/s1-host-matrix-win32-01/README.md`、`evidence/s1-server-our-build-01/README.md`。
+> 已做：①「**自研候选窗渲染器核心 + `WeaselThemePreview` 只读 harness 可行性**」；②**原始 WeaselTSF / WeaselServer / WeaselDeployer x64 Release 构建成功**（上游 WeaselUI）；③**VM 真实输入基线**：官方 Weasel 0.18.0 与我们的 build-01 `weaselx64.dll` 都被成功加载；选中小狼毫 → 输入 `nihao` → 宿主进程内候选窗 → 空格提交得到 `你好`；④**自研候选 UI 接缝（本轮）**：`ThemePackPanel` 替换 `WeaselUI/UIImpl` 的 `WeaselPanel`，在 VM 宿主进程内用 **`ThemePack.InputPreview` 渲染器**显示 Aurora 深色圆角候选窗（`ni hao`/候选），空格提交、鼠标点击第 3 候选提交 `逆號`、切到 Lumen 浅色竖向主题、hover 均可用，前景保持宿主；⑤**第二宿主**：经典 Win32 EDIT 独立进程（非 WinForms）内同样显示自研候选窗、空格提交 `你好`；⑥**自研 WeaselServer（build-01 `db33fb0d…`）+ 官方 data + 自研 UI** 组合跑通 `nihao`→候选→`你好`；⑦**DPI 矩阵**：DPI-aware Win32 host 在 **150%（144 DPI）** 与 **175%（168 DPI）** 下自研候选窗按 1.5×/1.75× 像素渲染（`px=694x223` / `809x260`），空格提交 `你好`；200% 未达成（`DpiValue=4/5/6/8` 均停在 168）；⑧**打包版 Notepad**（`Microsoft.WindowsNotepad 11.2605.34.0`，MSIX 打包 WinUI 桌面应用；非纯 UWP）内自研候选窗、空格→剪贴板 `你好`；⑨**elevated 管理员 Win32 host**（`admin=True highIntegrity=True`）内候选窗/空格 `你好`；⑩**clean 恢复后**（无 Weasel TSF/server）普通文本输入正常、Microsoft Pinyin 候选条可显示（首启 Bing 提示抢焦点，中文提交未完成；未跑官方 uninstaller）。**未做**：完整 22 色/图标/状态tips/inline preedit、翻页点击/滚轮实测、**纯 UWP/AppContainer/Edge/Start 搜索、elevated Notepad**、200% DPI/多屏/混合 DPI、WinForms 非100% DPI、owned 正式检查、`WeaselThemePreview` 接共享 renderer、官方 uninstaller、自研 WeaselDeployer + 官方 data；见 `evidence/s1-custom-ui-01/README.md`、`evidence/s1-host-matrix-win32-01/README.md`、`evidence/s1-server-our-build-01/README.md`。
 
 ## 1. 结论先行
 
@@ -24,6 +24,9 @@
 | `s1-host-matrix-win32-01` | VM；**经典 Win32 EDIT 独立进程**（非 WinForms，C++ host）+ 自研 UI/官方 server/data；1920×1080/100% DPI | 自研 Aurora 候选窗；空格提交 `你好`；前景 host；modules custom DLL；面板日志 `render ok=1 … cands=5` | `evidence/s1-host-matrix-win32-01/`（+ [hosts/win32-edit-host/](hosts/win32-edit-host/)） |
 | `s1-server-our-build-01` | VM；官方 data + **自研 WeaselServer（build-01 `db33fb0d…`）+ 自研 UI（`2b003892…`）**；WinForms 宿主 100% DPI | `nihao`→自研 Aurora 候选窗→空格 `你好`；server 进程/hash 核对；前景保持宿主 | `evidence/s1-server-our-build-01/` |
 | `s1-dpi-150-win32-01` / `s1-dpi-175-win32-01` | VM 1920×1080；DPI-aware Win32 EDIT host；PerMonitorV2；150%=144 DPI、175%=168 DPI（`DpiValue=2`/`4` + 重启） | 自研 Aurora 候选窗按真实 DPI 渲染：`dpi=144 px=694x223`、`dpi=168 px=809x260`；`nihao`→空格 `你好`；前景 host | `evidence/s1-dpi-150-win32-01/README.md`、`s1-dpi-175-win32-01/` |
+| `s1-host-matrix-notepad-01` | VM 100% DPI；**打包版 Microsoft.WindowsNotepad 11.2605.34.0**（MSIX WinUI；class=Notepad）；elevated 控制器 | 自研 Aurora 候选窗；`nihao`→空格→剪贴板 `你好`；Notepad modules custom DLL；panel `px=463x149` | `evidence/s1-host-matrix-notepad-01/` |
+| `s1-host-matrix-admin-01` | VM 100% DPI；elevated 控制器（admin=True highIntegrity=True）启动 Win32 host | 自研候选窗；`nihao`→空格→`你好`；前景 host；modules custom DLL | `evidence/s1-host-matrix-admin-01/` |
+| `s1-restore-system-input-01..03` | VM clean 恢复后（无 Weasel）：`rimeInstalled=False`、TSF 未注册、无 custom modules | 普通文本 `nihao` 正常；切中文后 **Microsoft Pinyin 系统候选条**可见（首启提示抢焦点，中文提交未完成） | `evidence/s1-restore-system-input-01/README.md` |
 
 - **构建位置**：本切片用主机 **VS 2022 Build Tools / MSVC 14.44.35207** 构建（`/MT` 静态 CRT，native x64，无 .NET 依赖）；**运行证据在 VM**。完整 Weasel 的 C++ 构建仍必须在合适 build VM/工具链中完成（见 §5）。
 - **VM 复跑**：stage 原生 exe + inputs + matrix 脚本 → guest 运行 `run-s1-matrix.ps1 -RunContext vm` → 拉回 25 文件 → `Restore-VMCheckpoint -Name clean` → probe 核对（`Dotnet: not installed`、C: 空闲 ≈102 GB、IP 回 172.31.174.196、checkpoint 仅 clean）。VM 现为 clean；未改 VM/主机真实配置。
@@ -132,9 +135,17 @@
 - **结果**：同一个自研 `weaselx64.dll`（`2b003892…`）/Aurora 主题；150%：`panel.log render ok=1 dpi=144 px=694x223 cands=5 preedit_len=5`；175%：`dpi=168 px=809x260`；对应 100% 的 463×149 → 约 1.5×/1.75× 像素（整像素取整），截图文字/圆角/阴影清晰（非位图拉伸）；`nihao`→候选→空格→EDIT `你好`；前景始终 `ThemePack S1 Win32 Host`；host modules 记录 custom DLL。详见 `evidence/s1-dpi-150-win32-01/README.md`（含 150%/175% 截图、托盘/菜单坐标与脚本）及 `evidence/s1-dpi-175-win32-01/`。
 - **仍缺**：200%；WinForms 宿主/Notepad/Edge/UWP/管理员宿主在非 100% DPI；多屏/混合 DPI、跨屏拖动 `WM_DPICHANGED` 实时重排；owned/焦点/无障碍/性能；因此 S1 仍不 go / D17 未结论。VM 已恢复 clean 并 probe。
 
+### 5.7 宿主矩阵补测：打包 Notepad、管理员宿主、恢复后系统输入（round 7，2026-12-27）
+
+- **打包 Notepad**：`Microsoft.WindowsNotepad_11.2605.34.0_x64__8wekyb3d8bbwe`（MSIX 打包 WinUI 桌面应用，不是纯 UWP/AppContainer）；`EnumWindows` 找到 class=`Notepad`、title=`无标题 - Notepad` 窗口（`Get-Process.MainWindowHandle` 不可靠），聚焦文本区输入 `nihao` → 自研 Aurora 候选窗（`render ok=1 dpi=96 px=463x149 cands=5 preedit_len=5`）→ 空格 → Ctrl+A/C 剪贴板 **`你好`**；Notepad 进程 modules 含 `C:\ThemePack\build-weaselx64-custom-ui-01.dll`；前景 `*你好 - Notepad`。详见 `evidence/s1-host-matrix-notepad-01/README.md`。控制脚本 `hosts/notepad/host-notepad-typing.ps1` 需 UTF-8 BOM（PS 5.1 中文字符）。
+- **elevated 管理员 host**：计划任务 `/RL HIGHEST /IT` 的控制器日志 `user=THEMEPACKLAB\labadmin admin=True highIntegrity=True`（`whoami /groups` 含 `S-1-16-12288`）；其直接子进程 Win32 host 内自研候选窗、`nihao`→空格→`你好`、前景 host、modules custom UI DLL。见 `evidence/s1-host-matrix-admin-01/README.md`。这是 elevated Win32 host，不是 elevated Notepad/浏览器。
+- **clean 恢复后系统输入**：`Restore-VMCheckpoint -Name clean` 后 `rimeInstalled=False`、TSF `InprocServer32` 空、无 custom modules；WinForms 宿主普通 `nihao` 文本输入正常；Shift 切中文后 **Microsoft Pinyin 系统候选条**可见（`ni'hao`，1 你好…），但其首启“启用来自必应的建议”提示抢焦点 → 未完成中文提交；尝试点掉提示后回到英文模式。**未运行官方 uninstaller**，仅 restore clean；因此"卸载/恢复后系统输入可用"只得到部分证据。
+- **200% DPI**：`DpiValue=4/5/6/8` 均停在 168 DPI（175%）；本 VM 未找到 200% 路径（详见 `evidence/s1-dpi-150-win32-01/README.md`）。
+- 仍缺：纯 UWP/AppContainer、Edge/Start 搜索、elevated Notepad/浏览器；200%/多屏/混合 DPI/WM_DPICHANGED；完整 22 色/图标/inline preedit/翻页滚轮；官方 uninstaller；WeaselDeployer；owned/焦点/无障碍/性能；**S1 仍不 go，D17 未结论**。VM 最终已恢复 clean 并 probe。
+
 ## 6. 边界与诚实声明
 
-- 当前是 **S1 第一切片 + 原始 Weasel x64 构建 + VM 真实输入基线 + 首个 in-host 自研候选 UI 接缝 + 第二宿主 + 自研 WeaselServer 组合 + 150/175% DPI 宿主内验证**：完成了“自研候选窗渲染器 + 只读预览 harness”“原始 WeaselTSF/Server/Deployer 构建”“官方/原始构建在 VM 真实输入”“自研 ThemePackPanel 在宿主内绘制候选窗、键盘空格提交、鼠标点击提交、Aurora/Lumen 主题切换、hover”；**没有**完成完整 22 色/图标/inline preedit、翻页交互、Notepad/浏览器/UWP/管理员宿主、200% DPI/多屏、owned/焦点矩阵、自研 WeaselDeployer 组合；**不是 S1 go，不是 D17/G1 结论**。
+- 当前是 **S1 第一切片 + 原始 Weasel x64 构建 + VM 真实输入基线 + 首个 in-host 自研候选 UI 接缝 + 第二宿主 + 自研 WeaselServer 组合 + 150/175% DPI 宿主内验证 + 打包 Notepad / elevated host / clean 恢复输入采样**：完成了“自研候选窗渲染器 + 只读预览 harness”“原始 WeaselTSF/Server/Deployer 构建”“官方/原始构建在 VM 真实输入”“自研 ThemePackPanel 在宿主内绘制候选窗、键盘空格提交、鼠标点击提交、Aurora/Lumen 主题切换、hover”；**没有**完成完整 22 色/图标/inline preedit、翻页交互、纯 UWP/AppContainer/Edge/elevated Notepad、200% DPI/多屏、owned/焦点矩阵、官方 uninstaller、自研 WeaselDeployer 组合；**不是 S1 go，不是 D17/G1 结论**。
 - 构建在主机 BuildTools 上进行、运行在隔离 VM；没有修改主机真实壁纸/输入法/注册表/系统配置，没有修改 `小狼毫皮肤/`；VM 已恢复 clean。
 - VM 真实输入/候选窗/点击已测（官方 server/data + 自研 UI DLL）；没有性能/安全/许可结论；`preview-*` PNG 是同一渲染核心的离屏输出，`s1-custom-ui-*` 是真实屏幕截图。
 - 证据/脚本/输入均在本目录；构建产物 `artifacts/s1-preview/` 被 `.gitignore` 忽略，可用 `scripts\build-s1-preview.ps1` 重现（MSVC 14.44；exe SHA256 见 `summary.json`）。
@@ -157,6 +168,9 @@
 | `evidence/s1-custom-ui-02/`、`evidence/s1-custom-ui-03/` | 点击选择（`mouse.select index=2` → `逆號`）与 Lumen 浅色竖向主题切换截图/日志 |
 | `evidence/s1-host-matrix-win32-01/` | **第二宿主**：经典 Win32 EDIT 独立进程；自研 Aurora 候选窗/空格 `你好`；exe hash/日志/恢复探针 |
 | `evidence/s1-dpi-150-win32-01/`、`s1-dpi-175-win32-01/` | **DPI 矩阵**：150%=144 DPI、175%=168 DPI 宿主内渲染/提交；README、截图、面板日志、DPI probe、恢复探针 |
+| `evidence/s1-host-matrix-notepad-01/` | **打包版 Notepad** 内自研候选窗/空格 `你好`；打包信息、窗口枚举、modules、日志、截图 |
+| `evidence/s1-host-matrix-admin-01/` | **elevated 管理员 Win32 host**：admin/highIntegrity 日志、候选窗/`你好`、恢复探针 |
+| `evidence/s1-restore-system-input-01..03/` | **clean 恢复后系统输入采样**：普通文本正常、Microsoft Pinyin 系统候选条；未跑 uninstaller |
 | `evidence/s1-server-our-build-01/` | **自研 WeaselServer 构建 + 官方 data + 自研 UI**：server hash `db33fb0d…`、`nihao`→候选→`你好`、状态核对 |
 | `hosts/win32-edit-host/` | Win32 EDIT host 源码、`build-host.ps1`、`host-win32-typing.ps1` 控制器 |
 | `weasel-ui-01/` | `ThemePackPanel.{h,cpp}`、`weasel-ui.patch`、`build-custom-ui.ps1`（可复现构建） |
