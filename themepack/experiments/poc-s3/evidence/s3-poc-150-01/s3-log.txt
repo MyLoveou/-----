@@ -1,0 +1,91 @@
+﻿2026-12-27T06:25:16.2018221+08:00 start pid=10392 dpi=144 scale=1.500 workPx=(0,0)-(1920,1008)
+2026-12-27T06:25:16.7253834+08:00 owner hwnd=0x20292 ex=0x8080180
+2026-12-27T06:25:16.8036377+08:00 target hwnd=0x20376
+2026-12-27T06:25:16.8509598+08:00 widget hwnd=0x2027A style=0x16080000 ex=0x080800A0 showActivated=false
+2026-12-27T06:25:16.8519224+08:00 initial dip=(968.00,500.00) sizeDip=(280,140) offsetPx=(-48,-48)
+2026-12-27T06:25:16.9178505+08:00 ready
+2026-12-27T06:25:19.1461143+08:00 target.click count=1 x=1108.0 y=570.0
+2026-12-27T06:25:20.4560812+08:00 command=begin
+2026-12-27T06:25:20.4715900+08:00 reference hwnd=0x501E2 ex=0x80800A0 (visual layer, click-through, per-item)
+2026-12-27T06:25:20.5175050+08:00 handle hwnd=0x20274 ex=0x8080080 (interactive, noactivate, per-item)
+2026-12-27T06:25:20.5271424+08:00 layout.begin widget=0x2027A handle=0x20274 ref=0x501E2
+2026-12-27T06:25:21.3010800+08:00 layout.preview draftDip=(968.0,500.0) offsetPx=(-48,-48) inMemoryOnly=true
+2026-12-27T06:25:21.3038877+08:00 handle.down cursorPx=(1872,960) widgetDip=(968.0,500.0)
+2026-12-27T06:25:21.5101557+08:00 layout.preview draftDip=(958.0,505.3) offsetPx=(-63,-40) inMemoryOnly=true
+2026-12-27T06:25:21.5230085+08:00 layout.preview draftDip=(958.0,505.3) offsetPx=(-63,-40) inMemoryOnly=true
+2026-12-27T06:25:21.5581487+08:00 layout.preview draftDip=(948.0,510.0) offsetPx=(-78,-33) inMemoryOnly=true
+2026-12-27T06:25:21.5709555+08:00 layout.preview draftDip=(948.0,510.0) offsetPx=(-78,-33) inMemoryOnly=true
+2026-12-27T06:25:21.6195866+08:00 layout.preview draftDip=(938.0,514.7) offsetPx=(-93,-26) inMemoryOnly=true
+2026-12-27T06:25:21.6345591+08:00 layout.preview draftDip=(938.0,514.7) offsetPx=(-93,-26) inMemoryOnly=true
+2026-12-27T06:25:21.6853079+08:00 layout.preview draftDip=(928.0,520.0) offsetPx=(-108,-18) inMemoryOnly=true
+2026-12-27T06:25:21.6980694+08:00 layout.preview draftDip=(928.0,520.0) offsetPx=(-108,-18) inMemoryOnly=true
+2026-12-27T06:25:21.7472082+08:00 layout.preview draftDip=(918.0,525.3) offsetPx=(-123,-10) inMemoryOnly=true
+2026-12-27T06:25:21.7624287+08:00 layout.preview draftDip=(918.0,525.3) offsetPx=(-123,-10) inMemoryOnly=true
+2026-12-27T06:25:21.8125693+08:00 layout.preview draftDip=(908.0,530.0) offsetPx=(-138,-3) inMemoryOnly=true
+2026-12-27T06:25:21.8248882+08:00 layout.preview draftDip=(908.0,530.0) offsetPx=(-138,-3) inMemoryOnly=true
+2026-12-27T06:25:21.9218409+08:00 layout.preview draftDip=(898.0,532.0) offsetPx=(-153,0) inMemoryOnly=true
+2026-12-27T06:25:21.9374508+08:00 layout.preview draftDip=(898.0,532.0) offsetPx=(-153,0) inMemoryOnly=true
+2026-12-27T06:25:21.9852207+08:00 layout.preview draftDip=(888.0,532.0) offsetPx=(-168,0) inMemoryOnly=true
+2026-12-27T06:25:21.9992344+08:00 layout.preview draftDip=(888.0,532.0) offsetPx=(-168,0) inMemoryOnly=true
+2026-12-27T06:25:22.0488066+08:00 layout.preview draftDip=(878.0,532.0) offsetPx=(-183,0) inMemoryOnly=true
+2026-12-27T06:25:22.0629862+08:00 layout.preview draftDip=(878.0,532.0) offsetPx=(-183,0) inMemoryOnly=true
+2026-12-27T06:25:22.1126354+08:00 layout.preview draftDip=(868.0,532.0) offsetPx=(-198,0) inMemoryOnly=true
+2026-12-27T06:25:22.1268059+08:00 layout.preview draftDip=(868.0,532.0) offsetPx=(-198,0) inMemoryOnly=true
+2026-12-27T06:25:22.1758082+08:00 layout.preview draftDip=(858.0,532.0) offsetPx=(-213,0) inMemoryOnly=true
+2026-12-27T06:25:22.1903871+08:00 layout.preview draftDip=(858.0,532.0) offsetPx=(-213,0) inMemoryOnly=true
+2026-12-27T06:25:22.2393594+08:00 layout.preview draftDip=(848.0,532.0) offsetPx=(-228,0) inMemoryOnly=true
+2026-12-27T06:25:22.2535955+08:00 layout.preview draftDip=(848.0,532.0) offsetPx=(-228,0) inMemoryOnly=true
+2026-12-27T06:25:22.4777676+08:00 handle.up moved=True
+2026-12-27T06:25:22.8577390+08:00 command=commit
+2026-12-27T06:25:22.8595013+08:00 layout.commit outcome=commit profile.apply begin
+2026-12-27T06:25:22.8621775+08:00 profile.apply ok revision 1->2 active epoch 1->2 (minimal in-PoC chain; not Supervisor)
+2026-12-27T06:25:22.8645753+08:00 layout.end outcome=commit geometryDip=(848.0,532.0) offsetPx=(-228,0)
+2026-12-27T06:25:23.6046349+08:00 target.click count=2 x=988.0 y=602.0
+2026-12-27T06:25:24.6497231+08:00 command=begin
+2026-12-27T06:25:24.6522642+08:00 layout.begin widget=0x2027A handle=0x20274 ref=0x501E2
+2026-12-27T06:25:25.3342871+08:00 layout.preview draftDip=(848.0,532.0) offsetPx=(-228,0) inMemoryOnly=true
+2026-12-27T06:25:25.3364748+08:00 handle.down cursorPx=(1692,1008) widgetDip=(848.0,532.0)
+2026-12-27T06:25:25.5225561+08:00 layout.preview draftDip=(854.7,528.7) offsetPx=(-218,-5) inMemoryOnly=true
+2026-12-27T06:25:25.5256204+08:00 layout.preview draftDip=(854.7,528.7) offsetPx=(-218,-5) inMemoryOnly=true
+2026-12-27T06:25:25.5876703+08:00 layout.preview draftDip=(861.3,525.3) offsetPx=(-208,-10) inMemoryOnly=true
+2026-12-27T06:25:25.6004914+08:00 layout.preview draftDip=(861.3,525.3) offsetPx=(-208,-10) inMemoryOnly=true
+2026-12-27T06:25:25.6494137+08:00 layout.preview draftDip=(868.0,522.0) offsetPx=(-198,-15) inMemoryOnly=true
+2026-12-27T06:25:25.6641537+08:00 layout.preview draftDip=(868.0,522.0) offsetPx=(-198,-15) inMemoryOnly=true
+2026-12-27T06:25:25.7130013+08:00 layout.preview draftDip=(874.7,518.7) offsetPx=(-188,-20) inMemoryOnly=true
+2026-12-27T06:25:25.7278174+08:00 layout.preview draftDip=(874.7,518.7) offsetPx=(-188,-20) inMemoryOnly=true
+2026-12-27T06:25:25.7793683+08:00 layout.preview draftDip=(881.3,515.3) offsetPx=(-178,-25) inMemoryOnly=true
+2026-12-27T06:25:25.7912457+08:00 layout.preview draftDip=(881.3,515.3) offsetPx=(-178,-25) inMemoryOnly=true
+2026-12-27T06:25:25.8404467+08:00 layout.preview draftDip=(888.0,512.0) offsetPx=(-168,-30) inMemoryOnly=true
+2026-12-27T06:25:25.8553920+08:00 layout.preview draftDip=(888.0,512.0) offsetPx=(-168,-30) inMemoryOnly=true
+2026-12-27T06:25:25.9038692+08:00 layout.preview draftDip=(894.7,508.7) offsetPx=(-158,-35) inMemoryOnly=true
+2026-12-27T06:25:25.9195751+08:00 layout.preview draftDip=(894.7,508.7) offsetPx=(-158,-35) inMemoryOnly=true
+2026-12-27T06:25:25.9680349+08:00 layout.preview draftDip=(901.3,505.3) offsetPx=(-148,-40) inMemoryOnly=true
+2026-12-27T06:25:25.9829373+08:00 layout.preview draftDip=(901.3,505.3) offsetPx=(-148,-40) inMemoryOnly=true
+2026-12-27T06:25:26.0335432+08:00 layout.preview draftDip=(908.0,502.0) offsetPx=(-138,-45) inMemoryOnly=true
+2026-12-27T06:25:26.0462148+08:00 layout.preview draftDip=(908.0,502.0) offsetPx=(-138,-45) inMemoryOnly=true
+2026-12-27T06:25:26.0948132+08:00 layout.preview draftDip=(914.7,498.7) offsetPx=(-128,-50) inMemoryOnly=true
+2026-12-27T06:25:26.1103731+08:00 layout.preview draftDip=(914.7,498.7) offsetPx=(-128,-50) inMemoryOnly=true
+2026-12-27T06:25:26.1761493+08:00 layout.preview draftDip=(921.3,495.3) offsetPx=(-118,-55) inMemoryOnly=true
+2026-12-27T06:25:26.1895326+08:00 layout.preview draftDip=(921.3,495.3) offsetPx=(-118,-55) inMemoryOnly=true
+2026-12-27T06:25:26.2249615+08:00 layout.preview draftDip=(928.0,492.0) offsetPx=(-108,-60) inMemoryOnly=true
+2026-12-27T06:25:26.2372178+08:00 layout.preview draftDip=(928.0,492.0) offsetPx=(-108,-60) inMemoryOnly=true
+2026-12-27T06:25:26.4607484+08:00 handle.up moved=True
+2026-12-27T06:25:26.7467848+08:00 command=cancel
+2026-12-27T06:25:26.7494679+08:00 layout.cancel restoringDip=(848.0,532.0) profileRevision=2 activeEpoch=2
+2026-12-27T06:25:26.7544625+08:00 layout.end outcome=cancelled profileUnchanged=true
+2026-12-27T06:25:27.4144955+08:00 command=begin
+2026-12-27T06:25:27.4191297+08:00 layout.begin widget=0x2027A handle=0x20274 ref=0x501E2
+2026-12-27T06:25:28.0521894+08:00 layout.preview draftDip=(848.0,532.0) offsetPx=(-228,0) inMemoryOnly=true
+2026-12-27T06:25:28.0550247+08:00 handle.down cursorPx=(1692,1008) widgetDip=(848.0,532.0)
+2026-12-27T06:25:28.2606774+08:00 layout.preview draftDip=(914.7,532.0) offsetPx=(-128,0) inMemoryOnly=true
+2026-12-27T06:25:28.2752643+08:00 layout.preview draftDip=(914.7,532.0) offsetPx=(-128,0) inMemoryOnly=true
+2026-12-27T06:25:28.3081654+08:00 layout.preview draftDip=(981.3,532.0) offsetPx=(-28,0) inMemoryOnly=true
+2026-12-27T06:25:28.3230783+08:00 layout.preview draftDip=(981.3,532.0) offsetPx=(-28,0) inMemoryOnly=true
+2026-12-27T06:25:28.3727066+08:00 layout.preview draftDip=(999.3,532.0) offsetPx=(-1,0) inMemoryOnly=true
+2026-12-27T06:25:28.3869323+08:00 layout.preview draftDip=(999.3,532.0) offsetPx=(-1,0) inMemoryOnly=true
+2026-12-27T06:25:29.1855713+08:00 handle.up moved=True
+2026-12-27T06:25:29.5046871+08:00 command=cancel
+2026-12-27T06:25:29.5065187+08:00 layout.cancel restoringDip=(848.0,532.0) profileRevision=2 activeEpoch=2
+2026-12-27T06:25:29.5120114+08:00 layout.end outcome=cancelled profileUnchanged=true
+2026-12-27T06:25:29.9518088+08:00 command=quit
+2026-12-27T06:25:29.9533621+08:00 quit

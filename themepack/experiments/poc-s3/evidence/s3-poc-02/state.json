@@ -1,0 +1,34 @@
+{
+  "phase": "quitting",
+  "editMode": false,
+  "dpi": 96,
+  "scale": 1,
+  "workAreaPx": [
+    0,
+    0,
+    1920,
+    1032
+  ],
+  "widgetDip": [
+    1412,
+    892,
+    280,
+    140
+  ],
+  "widgetRectPx": [
+    1412,
+    892,
+    1692,
+    1032
+  ],
+  "handleRectPx": null,
+  "referenceRectPx": null,
+  "targetClicks": 2,
+  "profileRevision": 2,
+  "activeEpoch": 2,
+  "widgetHwnd": 197570,
+  "handleHwnd": 197408,
+  "ownerHwnd": 132024,
+  "foreground": "hwnd=0x203B8 class=HwndWrapper[ThemePack.S3PoC;;930ad11a-c5ba-4d6c-a263-7523ebc833e9] title=\u0027ThemePack S3 Target\u0027",
+  "targetHwnd": 132024
+}

@@ -1,0 +1,3 @@
+﻿AppliedDPI=144
+explorer=5528
+

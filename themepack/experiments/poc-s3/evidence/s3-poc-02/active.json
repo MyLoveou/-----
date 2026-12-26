@@ -1,0 +1,19 @@
+{
+  "epoch": 2,
+  "surface": "widgets",
+  "geometry": {
+    "displayId": "primary",
+    "anchor": "bottom-right",
+    "offset": {
+      "x": -228,
+      "y": 0,
+      "unit": "px"
+    },
+    "size": {
+      "width": 280,
+      "height": 140,
+      "unit": "px"
+    },
+    "opacity": 1
+  }
+}
