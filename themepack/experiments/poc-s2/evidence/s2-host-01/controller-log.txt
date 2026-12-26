@@ -1,0 +1,22 @@
+﻿2026-12-27T06:00:52.7025794+08:00 host started pid=7308
+2026-12-27T06:00:52.8514234+08:00 phase=starting time_pos=0.000 mpv=0 fg=Shell_TrayWnd | 
+2026-12-27T06:00:52.8534744+08:00 after-starting tops=Progman | Program Manager fg=Shell_TrayWnd | 
+2026-12-27T06:01:08.6568440+08:00 phase=playing time_pos=0.300 mpv=1 fg=Shell_TrayWnd | 
+2026-12-27T06:01:09.8192386+08:00 shot 01-playing-a.png
+2026-12-27T06:01:11.3171367+08:00 shot 02-playing-b.png
+2026-12-27T06:01:11.3171367+08:00 after-playing tops=Progman | Program Manager fg=Shell_TrayWnd | 
+2026-12-27T06:01:15.5351660+08:00 phase=paused time_pos=0.600 mpv=1 fg=Shell_TrayWnd | 
+2026-12-27T06:01:16.5009820+08:00 shot 03-paused-a.png
+2026-12-27T06:01:18.1632130+08:00 shot 04-paused-b.png
+2026-12-27T06:01:18.1632130+08:00 after-paused tops=Progman | Program Manager fg=Shell_TrayWnd | 
+2026-12-27T06:01:22.3966486+08:00 phase=resumed time_pos=0.967 mpv=1 fg=Shell_TrayWnd | 
+2026-12-27T06:01:23.2674571+08:00 shot 05-resumed.png
+2026-12-27T06:01:23.2674571+08:00 after-resumed tops=Progman | Program Manager fg=Shell_TrayWnd | 
+2026-12-27T06:01:26.3548131+08:00 phase=stopping time_pos=5.033 mpv=1 fg=Shell_TrayWnd | 
+2026-12-27T06:01:26.3548131+08:00 after-stopping tops=Progman | Program Manager fg=Shell_TrayWnd | 
+2026-12-27T06:01:26.6378329+08:00 phase=stopped time_pos=5.033 mpv=0 fg=Shell_TrayWnd | 
+2026-12-27T06:01:27.5626720+08:00 shot 06-stopped.png
+2026-12-27T06:01:27.5626720+08:00 after-stopped tops=Progman | Program Manager fg=Shell_TrayWnd | 
+2026-12-27T06:01:27.5761421+08:00 host exited=True exitCode=0
+2026-12-27T06:01:28.1038255+08:00 mpv procs after=0
+2026-12-27T06:01:28.1038255+08:00 tops after=Progman | Program Manager fg=Shell_TrayWnd | 

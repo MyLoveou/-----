@@ -1,0 +1,16 @@
+﻿2026-12-27T06:08:53.7181513+08:00 registry wallpaper before=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+2026-12-27T06:08:53.9540677+08:00 shot 01-baseline.png
+2026-12-27T06:09:09.2656565+08:00 static-set exit=0
+2026-12-27T06:09:11.0695001+08:00 registry wallpaper after-set=
+2026-12-27T06:09:11.1011695+08:00 shot 02-static-set.png
+2026-12-27T06:09:12.1329579+08:00 static-restore exit=0
+2026-12-27T06:09:13.9497269+08:00 registry wallpaper after-restore=
+2026-12-27T06:09:13.9971363+08:00 shot 03-restored.png
+
+--- static log
+2026-12-27T06:09:08.3225967+08:00 set: current(IDesktopWallpaper(empty)-registry-fallback)=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+2026-12-27T06:09:08.3989740+08:00 set: requested=C:\ThemePack\s2\test-pattern.png; after(IDesktopWallpaper(empty)-registry-fallback)=C:\ThemePack\s2\test-pattern.png
+2026-12-27T06:09:11.1440730+08:00 restore: baseline=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+2026-12-27T06:09:11.3133140+08:00 restore: after(IDesktopWallpaper(empty)-registry-fallback)=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+
+

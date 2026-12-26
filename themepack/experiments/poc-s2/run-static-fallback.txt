@@ -1,0 +1,18 @@
+﻿2026-12-27T06:02:29.6725521+08:00 registry wallpaper before=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+2026-12-27T06:02:29.8304723+08:00 shot 01-baseline.png
+2026-12-27T06:02:44.3913671+08:00 static-set exit=0
+2026-12-27T06:02:46.1952134+08:00 registry wallpaper after-set=C:\ThemePack\s2\test-pattern.png
+2026-12-27T06:02:46.2429166+08:00 shot 02-static-set.png
+2026-12-27T06:02:47.2516421+08:00 static-restore exit=0
+2026-12-27T06:02:49.0682395+08:00 registry wallpaper after-restore=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+2026-12-27T06:02:49.1940250+08:00 shot 03-restored.png
+
+--- static log
+2026-12-27T06:02:43.4016866+08:00 set: current(registry-fallback (COMException))=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+2026-12-27T06:02:43.6361314+08:00 set: requested=C:\ThemePack\s2\test-pattern.png; after(registry-fallback (COMException))=C:\ThemePack\s2\test-pattern.png
+2026-12-27T06:02:46.2736668+08:00 restore: baseline=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+2026-12-27T06:02:46.4659963+08:00 restore: after(registry-fallback (COMException))=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+
+--- baseline
+{"wallpaper":"C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\DesktopSpotlight\\Assets\\Images\\image_1.jpg","capturedAt":"2026-12-27T06:02:43.4048022+08:00"}
+

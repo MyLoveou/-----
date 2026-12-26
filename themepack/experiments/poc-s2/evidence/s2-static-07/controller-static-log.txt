@@ -1,0 +1,8 @@
+﻿2026-12-27T06:12:12.0459608+08:00 registry wallpaper before=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+2026-12-27T06:12:12.4488303+08:00 shot 01-baseline.png
+2026-12-27T06:12:15.4873698+08:00 static-set exit=0
+2026-12-27T06:12:17.3031220+08:00 registry wallpaper after-set=C:\ThemePack\s2\test-pattern.png
+2026-12-27T06:12:17.3667963+08:00 shot 02-static-set.png
+2026-12-27T06:12:18.3831935+08:00 static-restore exit=0
+2026-12-27T06:12:20.1955391+08:00 registry wallpaper after-restore=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+2026-12-27T06:12:20.3222888+08:00 shot 03-restored.png

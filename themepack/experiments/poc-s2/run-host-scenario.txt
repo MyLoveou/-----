@@ -1,0 +1,63 @@
+﻿no controller log
+
+
+Name           : 01-playing-a.png
+Length         : 874587
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : f4695c7f-c516-48dc-88fd-6aa5671dd031
+
+Name           : 02-playing-b.png
+Length         : 982378
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : f4695c7f-c516-48dc-88fd-6aa5671dd031
+
+Name           : 03-paused-a.png
+Length         : 903672
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : f4695c7f-c516-48dc-88fd-6aa5671dd031
+
+Name           : 04-paused-b.png
+Length         : 903695
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : f4695c7f-c516-48dc-88fd-6aa5671dd031
+
+Name           : 05-resumed.png
+Length         : 868702
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : f4695c7f-c516-48dc-88fd-6aa5671dd031
+
+Name           : host-log.txt
+Length         : 1148
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : f4695c7f-c516-48dc-88fd-6aa5671dd031
+
+Name           : state.txt
+Length         : 78
+PSComputerName : ThemePack-Win11-26H2
+RunspaceId     : f4695c7f-c516-48dc-88fd-6aa5671dd031
+
+--- host log
+2026-12-27T06:00:52.7243204+08:00 host start pid=7308 mpv=C:\ThemePack\s2\mpv.exe video=C:\ThemePack\s2\test-pattern.mp4
+2026-12-27T06:01:07.1626960+08:00 mpv started pid=7304
+2026-12-27T06:01:07.8568166+08:00 ipc connected
+2026-12-27T06:01:07.8638749+08:00 mpv-out: 鈼?Video  --vid=1  (h264 1280x720 30 fps 1414 kbps) [default]
+2026-12-27T06:01:07.8723085+08:00 mpv-out: [vo/gpu-next/d3d11] Using a software adapter
+2026-12-27T06:01:07.9182344+08:00 mpv-out: VO: [gpu-next] 1280x720 yuv420p
+2026-12-27T06:01:08.4386276+08:00 first frame observed time-pos=0.300 after 6500ms plan
+2026-12-27T06:01:08.5491551+08:00 phase=playing start time-pos=0.300
+2026-12-27T06:01:15.0707106+08:00 phase=playing end time-pos=0.600 delta=0.300
+2026-12-27T06:01:15.0756418+08:00 ipc set_property pause=True -> {"request_id":6,"error":"success"}
+2026-12-27T06:01:15.4418081+08:00 phase=paused start time-pos=0.600
+2026-12-27T06:01:21.9504231+08:00 phase=paused end time-pos=0.600 delta=0.000
+2026-12-27T06:01:21.9598022+08:00 ipc set_property pause=False -> {"request_id":9,"error":"success"}
+2026-12-27T06:01:22.3219782+08:00 phase=resumed start time-pos=0.967
+
+--- state
+phase=resumed
+pid=7308
+time_pos=0.967
+ts=2026-12-27T06:01:22.3206759+08:00
+
+
+
+

@@ -1,0 +1,3 @@
+﻿False
+restored wallpaper=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+

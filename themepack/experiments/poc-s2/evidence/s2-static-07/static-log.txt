@@ -1,0 +1,4 @@
+﻿2026-12-27T06:12:14.4991864+08:00 set: current(registry+SPI)=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+2026-12-27T06:12:14.6352184+08:00 set: requested=C:\ThemePack\s2\test-pattern.png; after(registry+SPI)=C:\ThemePack\s2\test-pattern.png
+2026-12-27T06:12:17.3989389+08:00 restore: baseline=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg
+2026-12-27T06:12:17.5589399+08:00 restore: after(registry+SPI)=C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_1.jpg

@@ -1,6 +1,6 @@
 # M0 S2 · 壁纸：目标 build 26300.9457 桌面树 + 真实 mpv 表面判别（第 1 轮，未成立）
 
-> 状态：**S2 进行中（桌面树 + H1/H2/A′ 首探未成立；随后发现并验证 `mpv --wid=0` 原生桌面模式 H3 在 26300.9457 上真实视频位于图标之下且图标可操作；薄 Host、静态 IDesktopWallpaper 兜底、Explorer 重启/清理/暂停恢复仍未做）**。**不是 S2 go；D04 暂不触发（存在可行动态路线）；H3 偏离设计 H1/H2 需 ADR/评审。**
+> 状态：**S2 进行中（H3 `mpv --wid=0` 成立；自研薄 Host PoC 已实现启动/私有 IPC/播放/暂停/恢复/停止并验证；静态兜底以 registry+SPI 验证 set/restore；IDesktopWallpaper 在 Desktop Spotlight 下失败；Explorer 重启/锁屏/全屏/长稳、Supervisor/Job/Baseline 接线、H3 ADR 仍未做）**。**不是 S2 go；D04 暂不触发（存在可行动态路线）；H3 偏离设计 H1/H2 需 ADR/评审。**
 
 ## 本轮做了什么
 
@@ -35,6 +35,19 @@
 - **路线偏离**：设计首选 H1（mpv 顶层 + Host SetParent）/H2（Host 容器 + `--wid`）；本轮成立的是 **H3 = mpv 自带 `--wid=0` desktop mode**，Host 只做启动/私有 IPC/暂停恢复/清理/检测。需记 ADR/评审；后续薄 Host 将围绕 H3 实现并再评估 H1/H2（或 DComp）是否有必要。
 - **还没做（不是 S2 go）**：自研薄 Host（.NET 10 + Win32：隐藏消息窗、mpv 子进程/IPC、Start/Stop/pause/resume、事件、cleanup、Explorer 重启恢复）；静态 `IDesktopWallpaper` 设置/读取/恢复兜底；Explorer 重启/锁屏/全屏/睡眠/多屏/DPR/长跑；与 Supervisor/Job/Baseline 接线；真实“桌面图标点击/右键/框选”矩阵（本轮只测双击回收站）；性能/GPU 记录。`WorkerW` 残留（mpv 退出后 Explorer 拥有的空 WorkerW）是否长期无害待 Host 测试。
 - 证据：`evidence/s2-wid-01/README.md`、`evidence/s2-wid-02/README.md`；脚本 `mpv-wid-probe.ps1`、`mpv-wid-icons.ps1`。
+
+## 2026-12-27 round 3 · 薄 Host PoC（H3）+ 静态兜底
+
+- **薄 Host PoC**：`host/ThemePack.S2Host/`（C#/.NET 10 win-x64，WinExe；无 WPF/无面板；真实 mpv `--wid=0` + 私有 named pipe JSON IPC + `time-pos`/`pause`/`quit` + 状态文件/日志；单文件自包含 73.5 MB，VM 未装 .NET）。`controller-host.ps1` 启动并轮询 `state.txt` 截图。
+  - `evidence/s2-host-01/`：`phase=playing → paused → resumed → stopped`；`pause=True` 后 time-pos delta **0.000**，恢复后 delta **4.067**；截图差分 playing-a/b **6.665**、paused-a/b **0.000**、paused→resumed **4.414**；全程前景 `Shell_TrayWnd`、可见顶层仅 `Progman`、无 mpv 顶层/任务栏按钮；`quit` 后 mpv 正常退出 exit=0；`mpv procs after=0`；停止后默认壁纸恢复。**H3 动态路线通过薄 Host 复验。**
+  - 冷启动约 14.4s（单文件自包含首次启动/解压）；未优化/未测热启动；`time-pos` 6s 循环会回绕（playing delta 0.3 不代表暂停/静止，用截图差分与 paused delta 0 判定）。
+  - 限制：PoC 在 experiments；未接 Supervisor/Job/协议/Baseline；未测 Explorer 重启/锁屏/全屏/Win+D/多屏/长跑；未 dump WorkerW 子窗树。**不是产品 worker，不是 S2 go。**
+- **静态兜底**：`evidence/s2-static-07/`（`controller-static.ps1` + host `--static-set`/`--static-restore`）：
+  - **registry baseline + `SystemParametersInfo(SPI_SETDESKWALLPAPER)`** 设置/恢复成功：baseline/default Spotlight → test-pattern（`02-static-set.png` 图标之下可见；baseline vs set diff **116.7**）→ restore 原 Spotlight 壁纸（diff **3.845**）；registry after-set/restore 正确；`static-baseline.json` 首写不覆盖。
+  - **IDesktopWallpaper 在 Desktop Spotlight 下失败**：修正 CLSID（`C2CF3110-460E-4FC1-B9D0-8A1C0C9CC4BD`）后 COM 可创建；`GetWallpaper` 空串；`SetWallpaper` 返回 S_OK 但屏幕变黑（static-02..06 失败尝试已删除，记录见 README）；最后用 SPI 保证静态路径。**IDesktopWallpaper 未成立**，需后续或 ADR 接受 SPI。
+  - 最终 host exe 73,557,755 B sha256 `46cac0e4…`（含静态模式）；host-01 使用的初版 exe 73,553,659 B sha256 `f151aea8…`（动态路径后未改）。
+  - 限制：静态只 1 个 PNG、未接 theme pack/Supervisor/Baseline、未测多屏/HDR/幻灯片/Explorer 重启/与动态切换。
+- VM 最终恢复 clean 并 probe（`s2-host-01/vm-after-restore-probe.txt`）；主机真实壁纸/输入法/注册表未动，`小狼毫皮肤/` 未动。
 
 ## 结论（当前）
 

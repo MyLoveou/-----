@@ -1,0 +1,263 @@
+using System.Diagnostics;
+using System.IO.Pipes;
+using System.Text;
+using System.Text.Json;
+
+namespace ThemePack.S2Host;
+
+/// <summary>
+/// S2 PoC thin host: launches real mpv in its native desktop mode (--wid=0),
+/// controls it over a private named-pipe IPC, and records a play/pause/resume/stop
+/// scenario. This is a probe host for H3 evaluation, not yet the product worker.
+/// </summary>
+internal static class Program
+{
+    private static readonly object LogLock = new();
+    private static string LogPath => Path.Combine(StateDir, "host-log.txt");
+    private static string StateDir = ".";
+    private static int _requestId;
+    private static StreamReader? _reader;
+    private static StreamWriter? _writer;
+
+    private static int Main(string[] args)
+    {
+        var options = ParseArgs(args);
+        StateDir = options.StateDir;
+        Directory.CreateDirectory(StateDir);
+        File.WriteAllText(LogPath, string.Empty, Encoding.UTF8);
+        if (options.StaticAction != null)
+        {
+            return options.StaticAction == "set"
+                ? StaticWallpaper.Set(StateDir, options.StaticImage ?? "")
+                : StaticWallpaper.Restore(StateDir);
+        }
+        WriteState("starting", 0);
+        Log($"host start pid={Environment.ProcessId} mpv={options.MpvPath} video={options.VideoPath}");
+        try
+        {
+            RunScenario(options);
+            return 0;
+        }
+        catch (Exception ex)
+        {
+            Log($"ERROR: {ex.GetType().Name}: {ex.Message}");
+            WriteState("error", 0);
+            return 1;
+        }
+    }
+
+    private static void RunScenario(HostOptions options)
+    {
+        var pipeName = "themepack-wallpaper-" + Environment.ProcessId;
+        var pipePath = @"\\.\pipe\" + pipeName;
+        using var mpv = StartMpv(options, pipePath);
+        ConnectIpc(pipeName);
+        WaitForFirstFrame(options);
+        var playingStart = RequireTimePos();
+        WriteState("playing", playingStart);
+        Log($"phase=playing start time-pos={playingStart:F3}");
+        Thread.Sleep(options.PlayingMs);
+        var playingEnd = RequireTimePos();
+        Log($"phase=playing end time-pos={playingEnd:F3} delta={playingEnd - playingStart:F3}");
+        SetPaused(true);
+        Thread.Sleep(350);
+        var pauseStart = RequireTimePos();
+        WriteState("paused", pauseStart);
+        Log($"phase=paused start time-pos={pauseStart:F3}");
+        Thread.Sleep(options.PausedMs);
+        var pauseEnd = RequireTimePos();
+        Log($"phase=paused end time-pos={pauseEnd:F3} delta={pauseEnd - pauseStart:F3}");
+        SetPaused(false);
+        Thread.Sleep(350);
+        var resumeStart = RequireTimePos();
+        WriteState("resumed", resumeStart);
+        Log($"phase=resumed start time-pos={resumeStart:F3}");
+        Thread.Sleep(options.ResumedMs);
+        var resumeEnd = RequireTimePos();
+        Log($"phase=resumed end time-pos={resumeEnd:F3} delta={resumeEnd - resumeStart:F3}");
+        WriteState("stopping", resumeEnd);
+        SendCommandNoWait("quit");
+        if (!mpv.WaitForExit(5000))
+        {
+            Log("mpv did not exit after IPC quit; killing");
+            mpv.Kill(true);
+            mpv.WaitForExit(3000);
+        }
+        Log($"phase=stopped mpv exit={mpv.ExitCode} alive={!mpv.HasExited}");
+        WriteState("stopped", resumeEnd);
+        CloseIpc();
+    }
+
+    private static Process StartMpv(HostOptions options, string pipePath)
+    {
+        var psi = new ProcessStartInfo
+        {
+            FileName = options.MpvPath,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            WorkingDirectory = StateDir,
+        };
+        foreach (var a in new[]
+        {
+            "--wid=0", "--no-config", "--loop-file=inf", "--no-osc",
+            "--no-input-default-bindings", "--no-border", "--force-window=yes",
+            "--volume=0", "--mute=yes", "--title=ThemePackS2Host",
+            "--geometry=1920x1080+0+0", "--input-ipc-server=" + pipePath,
+            "--msg-level=all=info", options.VideoPath,
+        })
+        {
+            psi.ArgumentList.Add(a);
+        }
+        var process = new Process { StartInfo = psi, EnableRaisingEvents = true };
+        process.OutputDataReceived += (_, e) => { if (e.Data != null) Log("mpv-out: " + e.Data); };
+        process.ErrorDataReceived += (_, e) => { if (e.Data != null) Log("mpv-err: " + e.Data); };
+        if (!process.Start())
+        {
+            throw new InvalidOperationException("mpv failed to start");
+        }
+        process.BeginOutputReadLine();
+        process.BeginErrorReadLine();
+        Log($"mpv started pid={process.Id}");
+        return process;
+    }
+
+    private static void ConnectIpc(string pipeName)
+    {
+        var pipe = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
+        pipe.Connect(10000);
+        _reader = new StreamReader(pipe, Encoding.UTF8);
+        _writer = new StreamWriter(pipe, new UTF8Encoding(false)) { AutoFlush = true };
+        Log("ipc connected");
+    }
+
+    private static void WaitForFirstFrame(HostOptions options)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(15);
+        while (DateTime.UtcNow < deadline)
+        {
+            var t = TryGetTimePos();
+            if (t.HasValue && t.Value > 0.15)
+            {
+                Log($"first frame observed time-pos={t.Value:F3} after {options.PlayingMs}ms plan");
+                return;
+            }
+            Thread.Sleep(200);
+        }
+        throw new TimeoutException("no first frame (time-pos > 0.15) within 15s");
+    }
+
+    private static void SetPaused(bool paused)
+    {
+        var response = SendCommand("set_property", "pause", paused);
+        Log($"ipc set_property pause={paused} -> {response}");
+    }
+
+    private static string SendCommand(params object[] command)
+    {
+        _requestId++;
+        _writer!.WriteLine(BuildPayload(command, _requestId));
+        while (true)
+        {
+            var line = _reader!.ReadLine() ?? throw new IOException("IPC closed");
+            using var doc = JsonDocument.Parse(line);
+            if (doc.RootElement.TryGetProperty("request_id", out var rid) && rid.GetInt32() == _requestId)
+            {
+                return line;
+            }
+        }
+    }
+
+    private static void SendCommandNoWait(params object[] command)
+    {
+        _requestId++;
+        _writer!.WriteLine(BuildPayload(command, _requestId));
+    }
+
+    private static string BuildPayload(object[] command, int requestId)
+    {
+        return JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["command"] = command,
+            ["request_id"] = requestId,
+        });
+    }
+
+    private static double? TryGetTimePos()
+    {
+        try
+        {
+            var response = SendCommand("get_property", "time-pos");
+            using var doc = JsonDocument.Parse(response);
+            if (doc.RootElement.TryGetProperty("data", out var data) && data.ValueKind == JsonValueKind.Number)
+            {
+                return data.GetDouble();
+            }
+        }
+        catch (Exception ex)
+        {
+            Log($"time-pos probe failed: {ex.Message}");
+        }
+        return null;
+    }
+
+    private static double RequireTimePos()
+    {
+        return TryGetTimePos() ?? throw new InvalidOperationException("time-pos unavailable");
+    }
+
+    private static void CloseIpc()
+    {
+        try { _writer?.Dispose(); } catch { }
+        try { _reader?.Dispose(); } catch { }
+    }
+
+    private static HostOptions ParseArgs(string[] args)
+    {
+        var result = new HostOptions();
+        for (var i = 0; i < args.Length; i++)
+        {
+            switch (args[i])
+            {
+                case "--mpv": result.MpvPath = args[++i]; break;
+                case "--video": result.VideoPath = args[++i]; break;
+                case "--state-dir": result.StateDir = args[++i]; break;
+                case "--playing-ms": result.PlayingMs = int.Parse(args[++i]); break;
+                case "--paused-ms": result.PausedMs = int.Parse(args[++i]); break;
+                case "--resumed-ms": result.ResumedMs = int.Parse(args[++i]); break;
+                case "--static-set": result.StaticAction = "set"; result.StaticImage = args[++i]; break;
+                case "--static-restore": result.StaticAction = "restore"; break;
+            }
+        }
+        return result;
+    }
+
+    private static void WriteState(string phase, double timePos)
+    {
+        var tmp = Path.Combine(StateDir, "state.tmp");
+        var dst = Path.Combine(StateDir, "state.txt");
+        File.WriteAllText(tmp, $"phase={phase}\npid={Environment.ProcessId}\ntime_pos={timePos:F3}\nts={DateTimeOffset.Now:O}\n", Encoding.UTF8);
+        File.Move(tmp, dst, true);
+    }
+
+    private static void Log(string message)
+    {
+        lock (LogLock)
+        {
+            File.AppendAllText(LogPath, $"{DateTimeOffset.Now:O} {message}\n", Encoding.UTF8);
+        }
+    }
+}
+
+internal sealed class HostOptions
+{
+    public string MpvPath { get; set; } = @"C:\ThemePack\s2\mpv.exe";
+    public string VideoPath { get; set; } = @"C:\ThemePack\s2\test-pattern.mp4";
+    public string StateDir { get; set; } = @"C:\ThemePack\evidence\s2-host-01";
+    public int PlayingMs { get; set; } = 6000;
+    public int PausedMs { get; set; } = 6000;
+    public int ResumedMs { get; set; } = 4000;
+    public string? StaticAction { get; set; }
+    public string? StaticImage { get; set; }
+}
