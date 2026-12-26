@@ -1,6 +1,6 @@
 # M0 S2 · 壁纸：目标 build 26300.9457 桌面树 + 真实 mpv 表面判别（第 1 轮，未成立）
 
-> 状态：**S2 进行中（H3 `mpv --wid=0` 成立；自研薄 Host PoC 已实现启动/私有 IPC/播放/暂停/恢复/停止并验证；静态兜底以 registry+SPI 验证 set/restore；IDesktopWallpaper 在 Desktop Spotlight 下失败；Explorer 重启/锁屏/全屏/长稳、Supervisor/Job/Baseline 接线、H3 ADR 仍未做）**。**不是 S2 go；D04 暂不触发（存在可行动态路线）；H3 偏离设计 H1/H2 需 ADR/评审。**
+> 状态：**S2 进行中（H3 `mpv --wid=0` 成立；薄 Host PoC 启动/私有 IPC/播放/暂停/恢复/停止已验证；Explorer 重启后旧 mpv 退出、Host watch 自动重启 mpv 并恢复视频；静态兜底 registry+SPI set/restore 验证；IDesktopWallpaper 在 Desktop Spotlight 下失败；锁屏/全屏/长稳、Supervisor/Job/Baseline 接线、H3/SPI ADR 仍未做）**。**不是 S2 go；D04 暂不触发（存在可行动态路线）；H3 偏离设计 H1/H2 需 ADR/评审。**
 
 ## 本轮做了什么
 
@@ -48,6 +48,14 @@
   - 最终 host exe 73,557,755 B sha256 `46cac0e4…`（含静态模式）；host-01 使用的初版 exe 73,553,659 B sha256 `f151aea8…`（动态路径后未改）。
   - 限制：静态只 1 个 PNG、未接 theme pack/Supervisor/Baseline、未测多屏/HDR/幻灯片/Explorer 重启/与动态切换。
 - VM 最终恢复 clean 并 probe（`s2-host-01/vm-after-restore-probe.txt`）；主机真实壁纸/输入法/注册表未动，`小狼毫皮肤/` 未动。
+
+## 2026-12-27 round 4 · Explorer 重启行为 + Host 自动恢复（watch）
+
+- **探针** `evidence/s2-explorer-01/`（`explorer-restart-probe.ps1`）：杀 Explorer（pid 3420）→ 新 Explorer pid 6332、新 Progman 0x600CE；**旧 mpv 自动退出**（`mpv procs=0`）；期间 `02/03` 截图默认壁纸。重新启动 mpv `--wid=0` → 新树 `WorkerW(pid 6332)+mpv(pid 8436)`，`05-after-relaunch.png` 视频重新在图标下；停止后默认壁纸。→ Explorer 重启会带走旧 mpv，**必须由 Host 检测并重新拉起**；重挂 `--wid=0` 在新 Explorer 下成立。
+- **Host watch 自动恢复** `evidence/s2-recover-01/`（`controller-recover.ps1`；host `--watch-seconds 28 --recovered-hold-seconds 5`；最新 build 73,561,851 B sha256 `dfb35b9f…`）：playing（launch=1 pid 10912）→ 杀 Explorer → 旧 mpv exit=0、host 检测 `mpv exited unexpectedly` → `phase=recovering` → 新 mpv（pid 9156，launch=2）→ `phase=recovered` → 保持 5s → quit → stopped、host exit 0、`mpv procs after=0`、tops 仅 Shell_TrayWnd/Progman。
+  - 截图：`01-playing-before`（视频）→ `02-after-explorer-restart`（**默认壁纸，恢复窗口**）→ `04-recovered`（**视频在图标下**）→ `06-stopped`（默认壁纸）；差分：before↔recovered 3.87、after-restart↔recovered 117.185、recovered↔later 6.064、recovered↔stopped 117.185。
+  - 恢复窗口约 2–3s（02 默认壁纸），无预挂载/双代/无感切换；只处理“mpv 退出→重拉”，未处理挂住/Explorer 重建但 mpv 存活；固定 700ms、最多 5 次重拉；无 Supervisor/Job/Baseline 状态机；只杀一次 Explorer（单屏/100%）。
+- VM 最终恢复 clean 并 probe（`s2-recover-01/vm-after-restore-probe.txt`）；主机真实壁纸/输入法/注册表未动，`小狼毫皮肤/` 未动。
 
 ## 结论（当前）
 

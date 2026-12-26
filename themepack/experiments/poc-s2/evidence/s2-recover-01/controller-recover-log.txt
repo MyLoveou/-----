@@ -1,0 +1,17 @@
+﻿2026-12-27T06:16:50.4183634+08:00 host started pid=8396 watch=28s
+2026-12-27T06:16:50.5640624+08:00 phase=starting time_pos=0.000 mpv=1 fg=Shell_TrayWnd| tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:16:51.0371597+08:00 phase=playing time_pos=0.333 mpv=1 fg=Shell_TrayWnd| tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:16:52.0933097+08:00 shot 01-playing-before.png
+2026-12-27T06:16:52.1138144+08:00 killing explorer pids=6332
+2026-12-27T06:16:53.4045502+08:00 new explorer pids=8892
+2026-12-27T06:16:54.6143219+08:00 after-explorer-restart mpv=1 fg=Progman|Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:16:55.0943797+08:00 shot 02-after-explorer-restart.png
+2026-12-27T06:16:55.1979024+08:00 phase=recovered time_pos=0.433 mpv=1 fg=Progman|Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:16:56.1144833+08:00 recovered-now mpv=1 fg=Progman|Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:16:56.2109907+08:00 shot 04-recovered.png
+2026-12-27T06:16:57.6800642+08:00 shot 05-recovered-later.png
+2026-12-27T06:17:00.2785791+08:00 phase=stopping time_pos=5.633 mpv=1 fg=Progman|Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:17:00.5930346+08:00 phase=stopped time_pos=0.000 mpv=0 fg=Progman|Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:17:01.5353327+08:00 shot 06-stopped.png
+2026-12-27T06:17:01.5353327+08:00 host exited=True exitCode=0
+2026-12-27T06:17:02.0481557+08:00 mpv procs after=0 fg=Progman|Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager

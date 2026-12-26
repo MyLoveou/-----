@@ -1,0 +1,64 @@
+﻿2026-12-27T06:15:02.6679507+08:00 initial explorer pids=3420
+2026-12-27T06:15:05.3849175+08:00 started mpv pid=7888
+2026-12-27T06:15:10.3933405+08:00 mpv procs=1 pids=7888
+2026-12-27T06:15:10.4010963+08:00 --- tree before explorer restart
+2026-12-27T06:15:10.4286156+08:00 Progman=0x10100 pid=3420
+2026-12-27T06:15:10.4286156+08:00   child class=SHELLDLL_DefView pid=3420 vis=True title=''
+2026-12-27T06:15:10.4286156+08:00   child class=SysListView32 pid=3420 vis=True title='FolderView'
+2026-12-27T06:15:10.4286156+08:00   child class=SysHeader32 pid=3420 vis=False title=''
+2026-12-27T06:15:10.4286156+08:00   child class=WorkerW pid=3420 vis=True title=''
+2026-12-27T06:15:10.4286156+08:00   child class=mpv pid=7888 vis=True title='ThemePackS2Mpv'
+2026-12-27T06:15:10.4286156+08:00 tops: Shell_TrayWnd(pid=3420,vis=True) WorkerW(pid=7124,vis=False) WorkerW(pid=3420,vis=False) WorkerW(pid=3420,vis=False) WorkerW(pid=3420,vis=False) WorkerW(pid=3420,vis=False) WorkerW(pid=3420,vis=False) WorkerW(pid=3420,vis=False) WorkerW(pid=3420,vis=False) WorkerW(pid=3420,vis=False) WorkerW(pid=3420,vis=False)
+2026-12-27T06:15:10.4286156+08:00 
+2026-12-27T06:15:10.4306210+08:00 fg=Shell_TrayWnd | 
+2026-12-27T06:15:10.5971297+08:00 shot 01-before.png
+2026-12-27T06:15:10.5991319+08:00 killing explorer pids=3420
+2026-12-27T06:15:11.5931370+08:00 new explorer pids=6332 after -19s
+2026-12-27T06:15:15.6030227+08:00 mpv procs=0 pids=
+2026-12-27T06:15:15.6030227+08:00 --- tree after explorer restart
+2026-12-27T06:15:15.6030227+08:00 Progman=0x600CE pid=6332
+2026-12-27T06:15:15.6030227+08:00   child class=SHELLDLL_DefView pid=6332 vis=True title=''
+2026-12-27T06:15:15.6030227+08:00   child class=SysListView32 pid=6332 vis=True title='FolderView'
+2026-12-27T06:15:15.6030227+08:00   child class=SysHeader32 pid=6332 vis=False title=''
+2026-12-27T06:15:15.6030227+08:00   child class=WorkerW pid=6332 vis=True title=''
+2026-12-27T06:15:15.6030227+08:00 tops: Shell_TrayWnd(pid=6332,vis=True) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=4948,vis=False) WorkerW(pid=7124,vis=False)
+2026-12-27T06:15:15.6030227+08:00 
+2026-12-27T06:15:15.6050278+08:00 fg=Progman | Program Manager
+2026-12-27T06:15:15.7404221+08:00 shot 02-after-explorer-restart.png
+2026-12-27T06:15:17.8811308+08:00 shot 03-after-explorer-restart-later.png
+2026-12-27T06:15:17.8846324+08:00 mpv procs=0 pids=
+2026-12-27T06:15:19.0907457+08:00 --- after killing old mpv
+2026-12-27T06:15:19.0907457+08:00 --- tree after old mpv kill
+2026-12-27T06:15:19.0907457+08:00 Progman=0x600CE pid=6332
+2026-12-27T06:15:19.0907457+08:00   child class=SHELLDLL_DefView pid=6332 vis=True title=''
+2026-12-27T06:15:19.0907457+08:00   child class=SysListView32 pid=6332 vis=True title='FolderView'
+2026-12-27T06:15:19.0907457+08:00   child class=SysHeader32 pid=6332 vis=False title=''
+2026-12-27T06:15:19.0907457+08:00   child class=WorkerW pid=6332 vis=True title=''
+2026-12-27T06:15:19.0907457+08:00 tops: Shell_TrayWnd(pid=6332,vis=True) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=4948,vis=False) WorkerW(pid=7124,vis=False)
+2026-12-27T06:15:19.0907457+08:00 
+2026-12-27T06:15:19.2144627+08:00 shot 04-after-old-mpv-kill.png
+2026-12-27T06:15:19.2207981+08:00 started mpv pid=8436
+2026-12-27T06:15:24.2246218+08:00 mpv procs=1 pids=8436
+2026-12-27T06:15:24.2246218+08:00 --- tree after mpv relaunch
+2026-12-27T06:15:24.2266238+08:00 Progman=0x600CE pid=6332
+2026-12-27T06:15:24.2266238+08:00   child class=SHELLDLL_DefView pid=6332 vis=True title=''
+2026-12-27T06:15:24.2266238+08:00   child class=SysListView32 pid=6332 vis=True title='FolderView'
+2026-12-27T06:15:24.2266238+08:00   child class=SysHeader32 pid=6332 vis=False title=''
+2026-12-27T06:15:24.2266238+08:00   child class=WorkerW pid=6332 vis=True title=''
+2026-12-27T06:15:24.2266238+08:00   child class=mpv pid=8436 vis=True title='ThemePackS2Mpv'
+2026-12-27T06:15:24.2266238+08:00 tops: Shell_TrayWnd(pid=6332,vis=True) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=4948,vis=False) WorkerW(pid=7124,vis=False)
+2026-12-27T06:15:24.2266238+08:00 
+2026-12-27T06:15:24.2266238+08:00 fg=Progman | Program Manager
+2026-12-27T06:15:24.2940933+08:00 shot 05-after-relaunch.png
+2026-12-27T06:15:26.3670004+08:00 shot 06-relaunch-later.png
+2026-12-27T06:15:27.3712806+08:00 --- tree after final stop
+2026-12-27T06:15:27.3712806+08:00 Progman=0x600CE pid=6332
+2026-12-27T06:15:27.3712806+08:00   child class=SHELLDLL_DefView pid=6332 vis=True title=''
+2026-12-27T06:15:27.3712806+08:00   child class=SysListView32 pid=6332 vis=True title='FolderView'
+2026-12-27T06:15:27.3712806+08:00   child class=SysHeader32 pid=6332 vis=False title=''
+2026-12-27T06:15:27.3712806+08:00   child class=WorkerW pid=6332 vis=True title=''
+2026-12-27T06:15:27.3712806+08:00 tops: Shell_TrayWnd(pid=6332,vis=True) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=6332,vis=False) WorkerW(pid=7124,vis=False)
+2026-12-27T06:15:27.3712806+08:00 
+2026-12-27T06:15:27.4866406+08:00 shot 07-after-final-stop.png
+
+

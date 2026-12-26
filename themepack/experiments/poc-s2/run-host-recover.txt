@@ -1,0 +1,41 @@
+﻿2026-12-27T06:16:50.4183634+08:00 host started pid=8396 watch=28s
+2026-12-27T06:16:50.5640624+08:00 phase=starting time_pos=0.000 mpv=1 fg=Shell_TrayWnd| tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:16:51.0371597+08:00 phase=playing time_pos=0.333 mpv=1 fg=Shell_TrayWnd| tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:16:52.0933097+08:00 shot 01-playing-before.png
+2026-12-27T06:16:52.1138144+08:00 killing explorer pids=6332
+2026-12-27T06:16:53.4045502+08:00 new explorer pids=8892
+2026-12-27T06:16:54.6143219+08:00 after-explorer-restart mpv=1 fg=Progman|Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:16:55.0943797+08:00 shot 02-after-explorer-restart.png
+2026-12-27T06:16:55.1979024+08:00 phase=recovered time_pos=0.433 mpv=1 fg=Progman|Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:16:56.1144833+08:00 recovered-now mpv=1 fg=Progman|Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:16:56.2109907+08:00 shot 04-recovered.png
+2026-12-27T06:16:57.6800642+08:00 shot 05-recovered-later.png
+2026-12-27T06:17:00.2785791+08:00 phase=stopping time_pos=5.633 mpv=1 fg=Progman|Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:17:00.5930346+08:00 phase=stopped time_pos=0.000 mpv=0 fg=Progman|Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager
+2026-12-27T06:17:01.5353327+08:00 shot 06-stopped.png
+2026-12-27T06:17:01.5353327+08:00 host exited=True exitCode=0
+2026-12-27T06:17:02.0481557+08:00 mpv procs after=0 fg=Progman|Program Manager tops=Shell_TrayWnd |  ; Progman | Program Manager
+
+--- host log
+2026-12-27T06:16:50.4585332+08:00 host start pid=8396 mpv=C:\ThemePack\s2\mpv.exe video=C:\ThemePack\s2\test-pattern.mp4
+2026-12-27T06:16:50.4725734+08:00 mpv started pid=10912
+2026-12-27T06:16:50.4865508+08:00 ipc connected
+2026-12-27T06:16:50.4874632+08:00 mpv-out: 鈼?Video  --vid=1  (h264 1280x720 30 fps 1414 kbps) [default]
+2026-12-27T06:16:50.4960326+08:00 mpv-out: [vo/gpu-next/d3d11] Using a software adapter
+2026-12-27T06:16:50.5174383+08:00 mpv-out: VO: [gpu-next] 1280x720 yuv420p
+2026-12-27T06:16:50.9449211+08:00 first frame observed time-pos=0.233 after 6000ms plan
+2026-12-27T06:16:50.9483072+08:00 phase=playing launch=1 pid=10912 time-pos=0.333
+2026-12-27T06:16:52.1633639+08:00 mpv-out: Exiting... (Quit)
+2026-12-27T06:16:53.7225281+08:00 mpv exited unexpectedly launch=1 exit=0; scheduling relaunch
+2026-12-27T06:16:54.4433580+08:00 mpv started pid=9156
+2026-12-27T06:16:54.4644654+08:00 mpv-out: client removed during hook handling
+2026-12-27T06:16:54.4652543+08:00 ipc connected
+2026-12-27T06:16:54.4681645+08:00 mpv-out: 鈼?Video  --vid=1  (h264 1280x720 30 fps 1414 kbps) [default]
+2026-12-27T06:16:54.4743797+08:00 mpv-out: [vo/gpu-next/d3d11] Using a software adapter
+2026-12-27T06:16:54.4924783+08:00 mpv-out: VO: [gpu-next] 1280x720 yuv420p
+2026-12-27T06:16:55.0317924+08:00 first frame observed time-pos=0.333 after 6000ms plan
+2026-12-27T06:16:55.0590714+08:00 phase=recovered launch=2 pid=9156 time-pos=0.433
+2026-12-27T06:17:00.2939073+08:00 mpv-out: Exiting... (Quit)
+2026-12-27T06:17:00.5388230+08:00 phase=stopped mpv exit=0 alive=False
+
+

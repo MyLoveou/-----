@@ -35,7 +35,14 @@ internal static class Program
         Log($"host start pid={Environment.ProcessId} mpv={options.MpvPath} video={options.VideoPath}");
         try
         {
-            RunScenario(options);
+            if (options.WatchSeconds > 0)
+            {
+                RunWatch(options);
+            }
+            else
+            {
+                RunScenario(options);
+            }
             return 0;
         }
         catch (Exception ex)
@@ -86,6 +93,57 @@ internal static class Program
         Log($"phase=stopped mpv exit={mpv.ExitCode} alive={!mpv.HasExited}");
         WriteState("stopped", resumeEnd);
         CloseIpc();
+    }
+
+    /// <summary>
+    /// Explorer-restart watch mode: keep mpv attached, detect unexpected mpv exit
+    /// (Explorer restart tears down the WorkerW and the old mpv exits), relaunch it
+    /// with --wid=0, reconnect IPC, and emit recovering/recovered states.
+    /// </summary>
+    private static void RunWatch(HostOptions options)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(options.WatchSeconds);
+        for (var launch = 1; launch <= 5; launch++)
+        {
+            var pipeName = $"themepack-wallpaper-{Environment.ProcessId}-{launch}";
+            using var mpv = StartMpv(options, @"\\.\pipe\" + pipeName);
+            ConnectIpc(pipeName);
+            WaitForFirstFrame(options);
+            var timePos = RequireTimePos();
+            var phase = launch == 1 ? "playing" : "recovered";
+            WriteState(phase, timePos);
+            Log($"phase={phase} launch={launch} pid={mpv.Id} time-pos={timePos:F3}");
+            var recoveredAt = launch == 1 ? (DateTime?)null : DateTime.UtcNow;
+            while (DateTime.UtcNow < deadline && !mpv.HasExited)
+            {
+                if (recoveredAt != null && (DateTime.UtcNow - recoveredAt.Value).TotalSeconds >= options.RecoveredHoldSeconds)
+                {
+                    break;
+                }
+                Thread.Sleep(150);
+            }
+            var holdElapsed = recoveredAt != null && (DateTime.UtcNow - recoveredAt.Value).TotalSeconds >= options.RecoveredHoldSeconds;
+            if (DateTime.UtcNow >= deadline || holdElapsed)
+            {
+                WriteState("stopping", TryGetTimePos() ?? 0);
+                SendCommandNoWait("quit");
+                if (!mpv.WaitForExit(5000))
+                {
+                    Log("mpv did not exit after IPC quit; killing");
+                    mpv.Kill(true);
+                    mpv.WaitForExit(3000);
+                }
+                Log($"phase=stopped mpv exit={(mpv.HasExited ? mpv.ExitCode : -1)} alive={!mpv.HasExited}");
+                WriteState("stopped", 0);
+                CloseIpc();
+                return;
+            }
+            Log($"mpv exited unexpectedly launch={launch} exit={mpv.ExitCode}; scheduling relaunch");
+            CloseIpc();
+            WriteState("recovering", 0);
+            Thread.Sleep(700);
+        }
+        throw new InvalidOperationException("too many mpv relaunches");
     }
 
     private static Process StartMpv(HostOptions options, string pipePath)
@@ -228,6 +286,8 @@ internal static class Program
                 case "--resumed-ms": result.ResumedMs = int.Parse(args[++i]); break;
                 case "--static-set": result.StaticAction = "set"; result.StaticImage = args[++i]; break;
                 case "--static-restore": result.StaticAction = "restore"; break;
+                case "--watch-seconds": result.WatchSeconds = int.Parse(args[++i]); break;
+                case "--recovered-hold-seconds": result.RecoveredHoldSeconds = double.Parse(args[++i]); break;
             }
         }
         return result;
@@ -260,4 +320,6 @@ internal sealed class HostOptions
     public int ResumedMs { get; set; } = 4000;
     public string? StaticAction { get; set; }
     public string? StaticImage { get; set; }
+    public int WatchSeconds { get; set; }
+    public double RecoveredHoldSeconds { get; set; } = 5;
 }
